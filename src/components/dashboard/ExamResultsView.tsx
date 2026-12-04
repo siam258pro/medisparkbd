@@ -7,6 +7,7 @@ import type {
   StudentExamResultGroup,
   StudentExamResultRow,
 } from "@/lib/my-exam-results";
+import { formatResultAvailableAt } from "@/lib/exam-result-policy";
 
 type LoadState = "loading" | "error" | "ready";
 
@@ -119,21 +120,30 @@ function ResultTable({
                   {result.totalMarks}
                 </td>
                 <td className="px-3 py-3 text-center font-extrabold text-primary-400">
-                  {result.obtainedMarks}
+                  {result.resultLocked ? <span className="text-xs font-bold text-amber-300">Pending</span> : result.obtainedMarks}
                 </td>
                 <td className="px-3 py-3 text-center font-semibold text-neutral-300">
-                  {result.highestMark ?? "—"}
+                  {result.resultLocked ? "—" : (result.highestMark ?? "—")}
                 </td>
                 <td className="px-3 py-3 text-center">
-                  <RankText position={result.meritPosition} />
+                  {result.resultLocked ? <span className="text-neutral-500">—</span> : <RankText position={result.meritPosition} />}
                 </td>
                 <td className="px-4 py-3 text-right">
-                  <Link
-                    href={`/dashboard/exam-result/${encodeURIComponent(result.examId)}`}
-                    className="inline-block rounded-lg bg-primary-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-md shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
-                  >
-                    View Result
-                  </Link>
+                  {result.resultLocked ? (
+                    <span
+                      className="inline-block rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-[11px] font-bold text-amber-200"
+                      title={formatResultAvailableAt(result.resultAvailableAt) ? `Available after ${formatResultAvailableAt(result.resultAvailableAt)} BST` : "Available after exam ends"}
+                    >
+                      Result Pending
+                    </span>
+                  ) : (
+                    <Link
+                      href={`/dashboard/exam-result/${encodeURIComponent(result.examId)}`}
+                      className="inline-block rounded-lg bg-primary-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-md shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+                    >
+                      View Result
+                    </Link>
+                  )}
                 </td>
               </tr>
             ))}
@@ -166,19 +176,25 @@ function ResultTable({
               </div>
               <div className="rounded-lg bg-primary-600/10 px-1 py-1.5">
                 <dt className="text-[10px] font-semibold uppercase text-neutral-500">Obtained</dt>
-                <dd className="text-sm font-extrabold text-primary-400">{result.obtainedMarks}</dd>
+                <dd className="text-sm font-extrabold text-primary-400">{result.resultLocked ? "Pending" : result.obtainedMarks}</dd>
               </div>
               <div className="rounded-lg bg-ink/5 px-1 py-1.5">
                 <dt className="text-[10px] font-semibold uppercase text-neutral-500">Highest</dt>
-                <dd className="text-sm font-bold text-neutral-300">{result.highestMark ?? "—"}</dd>
+                <dd className="text-sm font-bold text-neutral-300">{result.resultLocked ? "—" : (result.highestMark ?? "—")}</dd>
               </div>
             </dl>
-            <Link
-              href={`/dashboard/exam-result/${encodeURIComponent(result.examId)}`}
-              className="mt-3 block rounded-lg bg-primary-600 py-2 text-center text-xs font-bold text-white transition hover:bg-primary-700 active:scale-[0.98]"
-            >
-              View Result →
-            </Link>
+            {result.resultLocked ? (
+              <div className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 py-2 text-center text-xs font-bold text-amber-200">
+                Result Pending{formatResultAvailableAt(result.resultAvailableAt) ? ` · After ${formatResultAvailableAt(result.resultAvailableAt)}` : ""}
+              </div>
+            ) : (
+              <Link
+                href={`/dashboard/exam-result/${encodeURIComponent(result.examId)}`}
+                className="mt-3 block rounded-lg bg-primary-600 py-2 text-center text-xs font-bold text-white transition hover:bg-primary-700 active:scale-[0.98]"
+              >
+                View Result →
+              </Link>
+            )}
           </li>
         ))}
       </ul>

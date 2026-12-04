@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 import type { StudentExamResultDetail } from "@/lib/my-exam-results";
+import { formatResultAvailableAt } from "@/lib/exam-result-policy";
 
 type LoadState = "loading" | "error" | "missing" | "ready";
 
@@ -130,6 +131,38 @@ export default function ExamResultDetailView({ examId }: { examId: string }) {
           >
             Back to Exam Results
           </Link>
+        </div>
+      </section>
+    );
+  }
+
+  if (result.resultLocked) {
+    const until = formatResultAvailableAt(result.resultAvailableAt);
+    return (
+      <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-8 text-center">
+          <span className="inline-flex rounded-full border border-amber-500/30 bg-amber-500/15 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-amber-200">
+            Result Locked Until Exam Ends
+          </span>
+          <h1 className="mt-4 text-xl font-extrabold text-heading sm:text-2xl">
+            {result.examName}
+          </h1>
+          <p className="mx-auto mt-2 max-w-md text-sm text-neutral-300">
+            Your exam submission has been saved. Marks, merit position, and the answer sheet will unlock once the exam window closes.
+          </p>
+          {until && (
+            <p className="mt-4 inline-block rounded-xl border border-amber-500/30 bg-dark-900/70 px-4 py-2 text-xs font-bold text-amber-200">
+              Available After: {until} (BST)
+            </p>
+          )}
+          <div className="mt-6">
+            <Link
+              href="/dashboard/exam-result"
+              className="inline-block rounded-xl bg-primary-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+            >
+              Back to Exam Results
+            </Link>
+          </div>
         </div>
       </section>
     );

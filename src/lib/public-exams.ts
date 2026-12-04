@@ -77,6 +77,8 @@ export type PublicExam = {
   scheduledAt: string | null;
   /** Scheduled end time (ISO string). */
   endsAt: string | null;
+  /** Admin-controlled result release policy ("immediate" | "after_exam_end"). */
+  resultReleasePolicy?: "immediate" | "after_exam_end";
   examDate: string;
   examTime: string;
   status: ExamStatus;

@@ -1,4 +1,6 @@
 import { query } from "@/lib/mysql";
+import { ensureExamTables } from "@/lib/exams-admin";
+import { isExamResultLocked } from "@/lib/exam-result-policy";
 
 // Student Exam Results — real data from the existing `exam_results` table.
 // Grouping: an exam belongs to a course through
@@ -16,6 +18,8 @@ export type StudentExamResultRow = {
   meritPosition: number | null;
   timeTakenSeconds: number | null;
   submittedAt: string;
+  resultLocked?: boolean;
+  resultAvailableAt?: string | null;
 };
 
 export type StudentExamResultGroup = {
@@ -37,6 +41,9 @@ type ResultRow = {
   submitted_at: Date | string;
   course_slug: string | null;
   course_name: string | null;
+  result_release_policy?: string | null;
+  ends_at?: Date | string | null;
+  exam_status?: string | null;
 };
 
 function num(value: unknown): number {
@@ -54,9 +61,11 @@ export async function getStudentExamResultGroups(
   uid: string,
 ): Promise<StudentExamResultGroup[]> {
   try {
+    await ensureExamTables().catch(() => {});
     const rows = await query<ResultRow[]>(
       `SELECT r.exam_id, ex.title, r.score, r.total_marks, r.merit_position,
               r.time_taken_seconds, r.submitted_at,
+              ex.result_release_policy, ex.ends_at, ex.status AS exam_status,
               cc.slug AS course_slug, cc.name AS course_name
          FROM exam_results r
          JOIN exams ex ON ex.id = r.exam_id
@@ -95,25 +104,45 @@ export async function getStudentExamResultGroups(
         };
         groups.set(key, group);
       }
-      const obtained = num(row.score);
-      group.results.push({
-        examId: row.exam_id,
-        examName: row.title,
-        totalMarks: num(row.total_marks),
-        obtainedMarks: obtained,
-        highestMark: bestByExam.get(row.exam_id) ?? null,
-        meritPosition:
-          row.merit_position === null || row.merit_position === undefined
-            ? null
-            : Number(row.merit_position),
-        timeTakenSeconds:
-          row.time_taken_seconds === null || row.time_taken_seconds === undefined
-            ? null
-            : Number(row.time_taken_seconds),
-        submittedAt: toIso(row.submitted_at),
+      const lock = isExamResultLocked({
+        resultReleasePolicy: row.result_release_policy,
+        endsAt: row.ends_at,
+        status: row.exam_status,
       });
-      group.totalMarks += num(row.total_marks);
-      group.obtainedMarks += obtained;
+      const obtained = num(row.score);
+      if (lock.locked) {
+        group.results.push({
+          examId: row.exam_id,
+          examName: row.title,
+          totalMarks: num(row.total_marks),
+          obtainedMarks: 0,
+          highestMark: null,
+          meritPosition: null,
+          timeTakenSeconds: null,
+          submittedAt: toIso(row.submitted_at),
+          resultLocked: true,
+          resultAvailableAt: lock.availableAt,
+        });
+      } else {
+        group.results.push({
+          examId: row.exam_id,
+          examName: row.title,
+          totalMarks: num(row.total_marks),
+          obtainedMarks: obtained,
+          highestMark: bestByExam.get(row.exam_id) ?? null,
+          meritPosition:
+            row.merit_position === null || row.merit_position === undefined
+              ? null
+              : Number(row.merit_position),
+          timeTakenSeconds:
+            row.time_taken_seconds === null || row.time_taken_seconds === undefined
+              ? null
+              : Number(row.time_taken_seconds),
+          submittedAt: toIso(row.submitted_at),
+        });
+        group.totalMarks += num(row.total_marks);
+        group.obtainedMarks += obtained;
+      }
     }
 
     return [...groups.values()];
@@ -143,6 +172,8 @@ export type StudentResultCardData = {
   meritPosition: number | null;
   highestMark: number | null;
   submittedAt: string;
+  resultLocked?: boolean;
+  resultAvailableAt?: string | null;
 };
 
 type CardRow = {
@@ -158,6 +189,9 @@ type CardRow = {
   is_second_timer: number | null;
   details: string | null;
   submitted_at: Date | string;
+  result_release_policy?: string | null;
+  ends_at?: Date | string | null;
+  exam_status?: string | null;
 };
 
 /**
@@ -179,11 +213,13 @@ export async function getStudentResultCards(
       kind === "course"
         ? `AND ex.kind = 'enrolled'`
         : `AND (ex.kind IS NULL OR ex.kind <> 'enrolled')`;
+    await ensureExamTables().catch(() => {});
     const rows = await query<CardRow[]>(
       `SELECT r.id AS result_id, r.exam_id, ex.title, ex.kind,
               r.score, r.total_marks, r.merit_position,
               r.negative_deduction, r.timer_penalty, r.is_second_timer,
-              r.details, r.submitted_at
+              r.details, r.submitted_at,
+              ex.result_release_policy, ex.ends_at, ex.status AS exam_status
          FROM exam_results r
          JOIN exams ex ON ex.id = r.exam_id
         WHERE r.student_uid = ? ${kindFilter}
@@ -213,6 +249,33 @@ export async function getStudentResultCards(
     };
 
     return rows.map((row) => {
+      const lock = isExamResultLocked({
+        resultReleasePolicy: row.result_release_policy,
+        endsAt: row.ends_at,
+        status: row.exam_status,
+      });
+      if (lock.locked) {
+        return {
+          resultId: Number(row.result_id),
+          examId: row.exam_id,
+          examName: row.title,
+          kind,
+          correctCount: 0,
+          wrongCount: 0,
+          unansweredCount: 0,
+          score: 0,
+          totalMarks: num(row.total_marks),
+          correctMarks: 0,
+          negativeDeduction: 0,
+          timerPenalty: 0,
+          secondTimer: false,
+          meritPosition: null,
+          highestMark: null,
+          submittedAt: toIso(row.submitted_at),
+          resultLocked: true,
+          resultAvailableAt: lock.availableAt,
+        };
+      }
       let rawDetails: unknown = null;
       try {
         rawDetails = row.details ? JSON.parse(row.details) : null;
@@ -287,6 +350,8 @@ export type StudentExamResultDetail = {
   submittedAt: string;
   /** Question-wise answer sheet (student's locked language version). */
   questions: StudentAnswerSheetQuestion[];
+  resultLocked?: boolean;
+  resultAvailableAt?: string | null;
 };
 
 export type StudentAnswerSheetQuestion = {
@@ -317,6 +382,9 @@ type DetailRow = {
   details: string | null;
   submitted_at: Date | string;
   course_name: string | null;
+  result_release_policy?: string | null;
+  ends_at?: Date | string | null;
+  exam_status?: string | null;
 };
 
 /**
@@ -330,8 +398,10 @@ export async function getStudentExamResultDetail(
 ): Promise<StudentExamResultDetail | null> {
   try {
     if (!examId || examId.length > 64) return null;
+    await ensureExamTables().catch(() => {});
     const rows = await query<DetailRow[]>(
       `SELECT r.exam_id, ex.title, ex.course_type, ex.rule_template, ex.negative_enabled, ex.negative_per_wrong,
+              ex.result_release_policy, ex.ends_at, ex.status AS exam_status,
               r.score, r.total_marks,
               r.merit_position, r.time_taken_seconds, r.details, r.submitted_at,
               cc.name AS course_name
@@ -346,6 +416,34 @@ export async function getStudentExamResultDetail(
     );
     const row = rows[0];
     if (!row) return null;
+
+    const lock = isExamResultLocked({
+      resultReleasePolicy: row.result_release_policy,
+      endsAt: row.ends_at,
+      status: row.exam_status,
+    });
+    if (lock.locked) {
+      return {
+        examId: row.exam_id,
+        examName: row.title,
+        courseName: row.course_name ?? null,
+        totalMarks: num(row.total_marks),
+        obtainedMarks: 0,
+        highestMark: null,
+        meritPosition: null,
+        correctCount: 0,
+        wrongCount: 0,
+        unansweredCount: 0,
+        totalQuestions: 0,
+        timeTakenSeconds: null,
+        negativePerWrong: 0,
+        finalScore: 0,
+        submittedAt: toIso(row.submitted_at),
+        questions: [],
+        resultLocked: true,
+        resultAvailableAt: lock.availableAt,
+      };
+    }
 
     // Highest mark across all participants of this exam.
     const bestRows = await query<{ best: string | number | null }[]>(

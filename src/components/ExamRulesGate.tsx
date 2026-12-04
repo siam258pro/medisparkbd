@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
+import { formatResultAvailableAt } from "@/lib/exam-result-policy";
 
 type Rule = { id: number | null; title: string; text: string };
 
@@ -29,6 +30,8 @@ export default function ExamRulesGate({ examId }: { examId: string }) {
   const [secondTimerDeduction, setSecondTimerDeduction] = useState<number>(3);
   const [alreadyAttempted, setAlreadyAttempted] = useState(false);
   const [canPracticeRetake, setCanPracticeRetake] = useState(false);
+  const [resultLocked, setResultLocked] = useState(false);
+  const [resultAvailableAt, setResultAvailableAt] = useState<string | null>(null);
   // Question Version — student must pick Bangla or English before starting.
   // Locked after Agree & Continue; cannot be switched during the exam.
   const [questionVersion, setQuestionVersion] = useState<"bangla" | "english" | null>(null);
@@ -90,10 +93,12 @@ export default function ExamRulesGate({ examId }: { examId: string }) {
           headers: token ? { Authorization: `Bearer ${token}` } : undefined,
           cache: "no-store",
         });
-        const priorData = (await priorRes.json().catch(() => null)) as { hasPriorAttempt?: boolean; canPracticeRetake?: boolean } | null;
+        const priorData = (await priorRes.json().catch(() => null)) as { hasPriorAttempt?: boolean; canPracticeRetake?: boolean; resultLocked?: boolean; resultAvailableAt?: string | null } | null;
         if (!cancelled && priorRes.ok && priorData?.hasPriorAttempt) {
           setAlreadyAttempted(true);
           setCanPracticeRetake(Boolean(priorData?.canPracticeRetake));
+          setResultLocked(Boolean(priorData?.resultLocked));
+          setResultAvailableAt(priorData?.resultAvailableAt ?? null);
         }
       } catch {
         // ignore prior check failure
@@ -278,13 +283,20 @@ export default function ExamRulesGate({ examId }: { examId: string }) {
                 Practice Again →
               </button>
             )}
-            <button
-              type="button"
-              onClick={() => router.push(`/dashboard/exam-result/${encodeURIComponent(examId)}`)}
-              className="rounded-xl bg-emerald-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-emerald-900/30 transition hover:bg-emerald-700 active:scale-[0.98]"
-            >
-              View Result →
-            </button>
+            {resultLocked ? (
+              <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-5 py-3 text-xs font-bold text-amber-200">
+                Result will be available after the exam ends
+                {formatResultAvailableAt(resultAvailableAt) ? ` (${formatResultAvailableAt(resultAvailableAt)} BST)` : ""}.
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => router.push(`/dashboard/exam-result/${encodeURIComponent(examId)}`)}
+                className="rounded-xl bg-emerald-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-emerald-900/30 transition hover:bg-emerald-700 active:scale-[0.98]"
+              >
+                View Result →
+              </button>
+            )}
           </div>
         </div>
       )}

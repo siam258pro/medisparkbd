@@ -7,6 +7,7 @@ import {
   type ExamStatus,
   type PublicExam,
 } from "@/lib/public-exams";
+import { formatResultAvailableAt, isExamResultLocked } from "@/lib/exam-result-policy";
 
 /**
  * Exam Card — single premium design shared by ALL states.
@@ -461,12 +462,38 @@ export default function ExamCard({
               View Result
             </Link>
           ) : showSubmitted ? (
-            <Link
-              href={`/dashboard/exam-result/${encodeURIComponent(exam.id)}`}
-              className={`${buttonBase} flex items-center justify-center border border-emerald-500/50 bg-emerald-600/15`}
-            >
-              View Result
-            </Link>
+            (() => {
+              const lock = isExamResultLocked({
+                resultReleasePolicy: exam.resultReleasePolicy,
+                endsAt: exam.endsAt,
+                status: exam.status === "Archived" ? "closed" : "published",
+              });
+              if (lock.locked) {
+                const until = formatResultAvailableAt(lock.availableAt);
+                return (
+                  <div
+                    className={`${buttonBase} flex cursor-not-allowed flex-col items-center justify-center border border-amber-500/30 bg-amber-500/10 text-amber-200`}
+                    aria-disabled="true"
+                    title={until ? `Result available after ${until} (BST)` : "Result available after exam ends"}
+                  >
+                    <span>Submitted · Result Pending</span>
+                    {until && (
+                      <span className="mt-0.5 text-[10px] font-semibold tracking-normal text-amber-300/80">
+                        After {until}
+                      </span>
+                    )}
+                  </div>
+                );
+              }
+              return (
+                <Link
+                  href={`/dashboard/exam-result/${encodeURIComponent(exam.id)}`}
+                  className={`${buttonBase} flex items-center justify-center border border-emerald-500/50 bg-emerald-600/15`}
+                >
+                  View Result
+                </Link>
+              );
+            })()
           ) : isUpcoming || isClosed || phase === "idle" ? (
             <div
               className={`${buttonBase} flex cursor-not-allowed items-center justify-center ${meta.disabledBtn}`}

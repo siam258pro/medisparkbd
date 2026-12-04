@@ -53,6 +53,7 @@ export type Exam = {
   status: "draft" | "published" | "closed";
   scheduledAt: string | null;
   endsAt: string | null;
+  resultReleasePolicy?: "immediate" | "after_exam_end";
   answerKey: Record<string, number> | null;
   courseIds: string[];
   chapterId: string | null;
@@ -100,6 +101,7 @@ const EMPTY = {
   status: "draft" as "draft" | "published" | "closed",
   scheduledAt: "",
   endsAt: "",
+  resultReleasePolicy: "immediate" as "immediate" | "after_exam_end",
   ruleTemplate: "academic" as string,
   questionCount: "30",
   marksPerQuestion: "1",
@@ -453,6 +455,7 @@ export default function ExamManager({
       status: exam.status,
       scheduledAt: toDhakaInputValue(exam.scheduledAt),
       endsAt: toDhakaInputValue(exam.endsAt),
+      resultReleasePolicy: (exam.resultReleasePolicy ?? "immediate") as "immediate" | "after_exam_end",
       ruleTemplate: tpl || "academic",
       questionCount: String(qc || 30),
       marksPerQuestion: String(mpq ?? 1),
@@ -576,6 +579,7 @@ export default function ExamManager({
           status: form.status,
           scheduledAt: form.scheduledAt ? new Date(form.scheduledAt).toISOString() : null,
           endsAt: form.endsAt ? new Date(form.endsAt).toISOString() : null,
+          resultReleasePolicy: form.resultReleasePolicy,
           bannerUrl: form.bannerUrl || null,
           chapterId: isPublicScope ? null : chapterId,
           // Strict source separation: PUBLIC exams keep the fixed category
@@ -631,6 +635,7 @@ export default function ExamManager({
           totalMarks: form.totalMarks ? Number(form.totalMarks) : undefined,
           scheduledAt: form.scheduledAt ? new Date(form.scheduledAt).toISOString() : null,
           endsAt: form.endsAt ? new Date(form.endsAt).toISOString() : null,
+          resultReleasePolicy: form.resultReleasePolicy,
         };
       }
       const response = await fetch("/api/admin/exams", {
@@ -1243,9 +1248,17 @@ export default function ExamManager({
                       onChange={(event) => setForm({ ...form, scheduledAt: event.target.value })} />
                   </div>
                   <div>
-                    <label className={labelClass} htmlFor="ex-ends">End Time</label>
+                    <label className={labelClass} htmlFor="ex-ends">End Time {form.resultReleasePolicy === "after_exam_end" ? "(required)" : ""}</label>
                     <input id="ex-ends" type="datetime-local" className={inputClass} value={form.endsAt}
                       onChange={(event) => setForm({ ...form, endsAt: event.target.value })} />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className={labelClass} htmlFor="ex-result-policy">Result Visibility Policy</label>
+                    <select id="ex-result-policy" className={inputClass} value={form.resultReleasePolicy}
+                      onChange={(event) => setForm({ ...form, resultReleasePolicy: event.target.value as "immediate" | "after_exam_end" })}>
+                      <option value="immediate">Immediate — Show result right after submission (Default)</option>
+                      <option value="after_exam_end">After Exam Ends — Hold result until End Time (Mega / Paid / Gift Exam)</option>
+                    </select>
                   </div>
                   {/* Rules auto-drive marking — no manual toggles. EditingId still shows ExamRulesEditor for rule text. */}
                   {editingId && (
@@ -1516,9 +1529,17 @@ export default function ExamManager({
                       onChange={(event) => setForm({ ...form, scheduledAt: event.target.value })} />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className={labelClass} htmlFor="ex-ends">End time (optional — exam closes after this)</label>
+                    <label className={labelClass} htmlFor="ex-ends">End time {form.resultReleasePolicy === "after_exam_end" ? "(required for After Exam Ends policy)" : "(optional — exam closes after this)"}</label>
                     <input id="ex-ends" type="datetime-local" className={inputClass} value={form.endsAt}
                       onChange={(event) => setForm({ ...form, endsAt: event.target.value })} />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className={labelClass} htmlFor="ex-result-policy-course">Result Visibility Policy</label>
+                    <select id="ex-result-policy-course" className={inputClass} value={form.resultReleasePolicy}
+                      onChange={(event) => setForm({ ...form, resultReleasePolicy: event.target.value as "immediate" | "after_exam_end" })}>
+                      <option value="immediate">Immediate — Show result right after submission (Default)</option>
+                      <option value="after_exam_end">After Exam Ends — Hold result until End Time (Mega / Paid / Gift Exam)</option>
+                    </select>
                   </div>
                   {editingId && (
                     <ExamRulesEditor examId={editingId} authHeaders={gate.headers} />

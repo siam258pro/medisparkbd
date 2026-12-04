@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 import ts from "typescript";
 import type { BaseQuestionRow, QuestionVersion, VariantRow } from "../src/lib/exam-variants.ts";
 import * as language from "../src/lib/exam-result-language.ts";
+import * as resultPolicy from "../src/lib/exam-result-policy.ts";
 import * as parser from "../src/lib/paste-mcq-parser.ts";
 
 // Execute the actual server modules with DB/auth boundaries mocked. TypeScript
@@ -108,6 +109,7 @@ function harness(
     "@/lib/exam-variants": { ...variantModule, ensureVariantTables: async () => {}, fetchVariantMap: async () => variants },
     "@/lib/paste-mcq-parser": parser,
     "@/lib/exam-result-language": language,
+    "@/lib/exam-result-policy": resultPolicy,
     "@/lib/exam-lifecycle": { isPublicPostLivePractice: () => false },
     "@/lib/enrolled-exam-lifecycle": { isEnrolledExam: async () => false },
   });
@@ -270,6 +272,8 @@ describe("GET result API", () => {
       "@/lib/auth-api": { getFirebaseUser: async () => user },
       "@/lib/exam-taking": taking,
       "@/lib/exam-result-language": language,
+      "@/lib/exam-result-policy": resultPolicy,
+      "@/lib/exams-admin": { fetchExamById: async () => null },
     });
   }
   const request = (query = "") => ({ nextUrl: new URL(`https://example.test/api/exams/exam-1/result${query}`) }) as Parameters<ReturnType<typeof route>["GET"]>[0];

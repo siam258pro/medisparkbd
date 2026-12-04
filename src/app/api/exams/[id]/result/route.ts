@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { getFirebaseUser } from "@/lib/auth-api";
 import { getExamResultScript } from "@/lib/exam-taking";
 import { parseExamVersion } from "@/lib/exam-result-language";
+import { fetchExamById } from "@/lib/exams-admin";
+import { isExamResultLocked } from "@/lib/exam-result-policy";
 
 export const dynamic = "force-dynamic";
 
@@ -32,6 +34,19 @@ export async function GET(
   }
 
   const { id } = await context.params;
+  const exam = await fetchExamById(id).catch(() => null);
+  const lock = isExamResultLocked(exam);
+  if (lock.locked) {
+    return NextResponse.json(
+      {
+        error: "Result and answer sheet will be available after the exam ends.",
+        resultLocked: true,
+        resultAvailableAt: lock.availableAt,
+        examName: exam?.title ?? null,
+      },
+      { status: 403, headers: { "Cache-Control": "no-store" } },
+    );
+  }
   const script = await getExamResultScript(id, user.uid, requestedVersion);
   if (!script) {
     return NextResponse.json(

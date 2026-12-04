@@ -11,7 +11,9 @@ import {
   type ExamRulesData,
 } from "@/components/ExamRules";
 import { answerIndexToLetter } from "@/lib/paste-mcq-parser";
+import Link from "next/link";
 import { examResultApiPath } from "@/lib/exam-result-language";
+import { formatResultAvailableAt } from "@/lib/exam-result-policy";
 
 type TakingExam = ExamRulesData & {
   id: string;
@@ -45,6 +47,8 @@ type SubmissionOutcome = {
   highestMark?: number | null;
   examName?: string;
   questionVersion?: "bangla" | "english" | null;
+  resultLocked?: boolean;
+  resultAvailableAt?: string | null;
 };
 
 type ScriptQuestion = {
@@ -583,17 +587,41 @@ export default function ExamParticipationArea({
         // starting practice. Same for enrolled-archived and static-practice
         // exams (server allows unlimited practice retakes for both).
         try {
-          const priorData = (await priorRes.json().catch(() => ({}))) as { hasPriorAttempt?: boolean; canPracticeRetake?: boolean };
+          const priorData = (await priorRes.json().catch(() => ({}))) as { hasPriorAttempt?: boolean; canPracticeRetake?: boolean; resultLocked?: boolean; resultAvailableAt?: string | null };
           if (!cancelled && priorRes.ok && priorData.hasPriorAttempt && !data.exam.isPostLivePractice && !priorData.canPracticeRetake) {
-            // Already appeared — fetch existing result and show View Result instead of Start Exam
+            // Already appeared — if result is locked until exam ends, show locked confirmation directly.
             setAlreadyAttempted(true);
+            if (priorData.resultLocked) {
+              setOutcome({
+                score: 0,
+                totalMarks: data.exam.totalMarks ?? 0,
+                correctCount: 0,
+                wrongCount: 0,
+                skippedCount: 0,
+                examName: data.exam.name,
+                resultLocked: true,
+                resultAvailableAt: priorData.resultAvailableAt ?? null,
+              } as SubmissionOutcome);
+              return;
+            }
             try {
               const resultRes = await fetch(`/api/exams/${encodeURIComponent(examId)}/result`, {
                 headers: token ? { Authorization: `Bearer ${token}` } : undefined,
                 cache: "no-store",
               });
-              const resultData = (await resultRes.json().catch(() => ({}))) as SubmissionOutcome & { error?: string };
-              if (!cancelled && resultRes.ok && "score" in resultData) {
+              const resultData = (await resultRes.json().catch(() => ({}))) as SubmissionOutcome & { error?: string; resultLocked?: boolean; resultAvailableAt?: string | null };
+              if (!cancelled && resultData.resultLocked) {
+                setOutcome({
+                  score: 0,
+                  totalMarks: data.exam.totalMarks ?? 0,
+                  correctCount: 0,
+                  wrongCount: 0,
+                  skippedCount: 0,
+                  examName: data.exam.name,
+                  resultLocked: true,
+                  resultAvailableAt: resultData.resultAvailableAt ?? null,
+                } as SubmissionOutcome);
+              } else if (!cancelled && resultRes.ok && "score" in resultData) {
                 setOutcome(resultData as SubmissionOutcome);
               } else {
                 // Fallback: show already attempted notice even if result fetch fails
@@ -1066,6 +1094,42 @@ export default function ExamParticipationArea({
   /* ── Result Card ─────────────────────────────────────────────────────── */
 
   if (outcome) {
+    if (outcome.resultLocked) {
+      const availableLabel = formatResultAvailableAt(outcome.resultAvailableAt);
+      return (
+        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5 text-center sm:p-8">
+          {outcome.autoSubmitted && (
+            <p className="mb-4 rounded-xl border border-sky-500/30 bg-sky-500/10 px-4 py-3 text-center text-sm font-semibold text-sky-300">
+              Time is up. Your exam has been submitted automatically.
+            </p>
+          )}
+          <div className="mx-auto max-w-xl rounded-2xl border border-ink/10 bg-dark-900 p-6 sm:p-8">
+            <span className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-300">
+              Exam Submitted
+            </span>
+            <h3 className="mt-3 text-lg font-extrabold text-heading sm:text-xl">
+              {outcome.examName ?? exam?.name ?? "Exam"}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-neutral-300">
+              Your answers have been safely recorded. Result and Answer Sheet will be available after the exam window ends.
+            </p>
+            {availableLabel && (
+              <p className="mt-3 inline-block rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs font-bold text-amber-200">
+                Result Available After: {availableLabel} (BST)
+              </p>
+            )}
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Link
+                href="/dashboard/exam-result"
+                className="rounded-xl bg-primary-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+              >
+                Go to Dashboard
+              </Link>
+            </div>
+          </div>
+        </div>
+      );
+    }
     if (scriptOpen && script) {
       return (
         <div className="space-y-4">

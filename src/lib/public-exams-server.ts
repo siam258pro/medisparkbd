@@ -55,6 +55,7 @@ function toPublicExam(exam: Exam): PublicExam {
     negativePerWrong: exam.negativePerWrong ?? 0.25,
     scheduledAt: scheduledIso,
     endsAt: endsAtIso,
+    resultReleasePolicy: exam.resultReleasePolicy ?? "immediate",
     secondTimerEnabled: exam.secondTimerEnabled ?? false,
     secondTimerDeduction: exam.secondTimerDeduction ?? 3,
     ruleTemplate: exam.ruleTemplate ?? null,

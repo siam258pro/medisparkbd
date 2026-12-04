@@ -28,6 +28,7 @@ type CourseExamRow = {
   second_timer_deduction: number | string | null;
   scheduled_at: Date | string | null;
   ends_at: Date | string | null;
+  result_release_policy?: string | null;
   rule_template: string | null;
 };
 
@@ -67,6 +68,7 @@ function toShortcut(
     negativePerWrong,
     scheduledAt,
     endsAt,
+    resultReleasePolicy: row.result_release_policy === "after_exam_end" ? "after_exam_end" : "immediate",
     examDate: toDhakaDateKey(scheduledAt),
     examTime: scheduledAt ? formatExamTime(scheduledAt) : "",
     status: phase === "upcoming" ? "Upcoming" : phase === "archived" || phase === "practice" ? "Archived" : "Live",
@@ -101,7 +103,7 @@ export async function fetchFreshCourseExamShortcuts(
             ex.batch_id, ex.subject, ex.course_type, ex.duration_minutes,
             ex.total_marks, ex.question_count, ex.negative_enabled,
             ex.negative_per_wrong, ex.second_timer_enabled,
-            ex.second_timer_deduction, ex.scheduled_at, ex.ends_at, ex.rule_template
+            ex.second_timer_deduction, ex.scheduled_at, ex.ends_at, ex.result_release_policy, ex.rule_template
        FROM exams ex
       WHERE ex.kind = 'enrolled' AND ex.status = 'published'
         AND (
@@ -178,7 +180,7 @@ export async function fetchAllLiveCourseExams(): Promise<CourseExamShortcut[]> {
             ex.batch_id, ex.subject, ex.course_type, ex.duration_minutes,
             ex.total_marks, ex.question_count, ex.negative_enabled,
             ex.negative_per_wrong, ex.second_timer_enabled,
-            ex.second_timer_deduction, ex.scheduled_at, ex.ends_at, ex.rule_template
+            ex.second_timer_deduction, ex.scheduled_at, ex.ends_at, ex.result_release_policy, ex.rule_template
        FROM exams ex
       WHERE ex.kind = 'enrolled' AND ex.status = 'published'
         AND (

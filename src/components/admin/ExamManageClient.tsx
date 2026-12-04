@@ -48,6 +48,7 @@ type Exam = {
   status: "draft" | "published" | "closed";
   scheduledAt: string | null;
   endsAt: string | null;
+  resultReleasePolicy?: "immediate" | "after_exam_end";
   categoryId?: string | null;
   ruleTemplate?: string | null;
   chapterId?: string | null;
@@ -103,6 +104,7 @@ function InfoTab({
     status: exam.status,
     scheduledAt: toDhakaInputValue(exam.scheduledAt),
     endsAt: toDhakaInputValue(exam.endsAt),
+    resultReleasePolicy: (exam.resultReleasePolicy ?? "immediate") as "immediate" | "after_exam_end",
   });
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
@@ -122,6 +124,7 @@ function InfoTab({
       status: exam.status,
       scheduledAt: toDhakaInputValue(exam.scheduledAt),
       endsAt: toDhakaInputValue(exam.endsAt),
+      resultReleasePolicy: (exam.resultReleasePolicy ?? "immediate") as "immediate" | "after_exam_end",
     });
   }, [exam]);
 
@@ -186,6 +189,7 @@ function InfoTab({
           status: form.status,
           scheduledAt: form.scheduledAt ? new Date(form.scheduledAt).toISOString() : null,
           endsAt: form.endsAt ? new Date(form.endsAt).toISOString() : null,
+          resultReleasePolicy: form.resultReleasePolicy,
           // keep sort and other fields stable via existing exam
           courseIds: exam.courseIds ?? [],
           chapterId: exam.chapterId ?? null,
@@ -291,8 +295,16 @@ function InfoTab({
           <input id="em-sched" type="datetime-local" className={inputClass} value={form.scheduledAt} onChange={(e) => setForm({ ...form, scheduledAt: e.target.value })} />
         </div>
         <div>
-          <label className={labelClass} htmlFor="em-ends">End time (optional)</label>
+          <label className={labelClass} htmlFor="em-ends">End time {form.resultReleasePolicy === "after_exam_end" ? "(required)" : "(optional)"}</label>
           <input id="em-ends" type="datetime-local" className={inputClass} value={form.endsAt} onChange={(e) => setForm({ ...form, endsAt: e.target.value })} />
+        </div>
+        <div className="sm:col-span-2">
+          <label className={labelClass} htmlFor="em-result-policy">Result Visibility Policy</label>
+          <select id="em-result-policy" className={inputClass} value={form.resultReleasePolicy} onChange={(e) => setForm({ ...form, resultReleasePolicy: e.target.value as "immediate" | "after_exam_end" })}>
+            <option value="immediate">Immediate — Show result right after submission (Default)</option>
+            <option value="after_exam_end">After Exam Ends — Hold result until End Time (Mega / Paid / Gift Exam)</option>
+          </select>
+          <p className="mt-1 text-[11px] text-slate-500">When set to After Exam Ends, students cannot view marks or answer sheets until End Time passes or the exam is closed. Admins can always view live results.</p>
         </div>
       </div>
 

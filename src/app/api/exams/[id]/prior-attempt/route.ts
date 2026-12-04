@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getFirebaseUser } from "@/lib/auth-api";
 import { hasPriorExamAttempt } from "@/lib/exam-taking";
 import { fetchExamPageById } from "@/lib/public-exams-server";
+import { isExamResultLocked } from "@/lib/exam-result-policy";
 
 export const dynamic = "force-dynamic";
 
@@ -32,10 +33,15 @@ export async function GET(
   // unlimited times as unranked practice — the rules gate must offer that
   // path instead of a dead-end "already appeared" wall.
   let canPracticeRetake = false;
+  let resultLocked = false;
+  let resultAvailableAt: string | null = null;
   try {
     const { fetchExamById } = await import("@/lib/exams-admin");
     const adminExam = await fetchExamById(id);
     if (adminExam) {
+      const lock = isExamResultLocked(adminExam);
+      resultLocked = lock.locked;
+      resultAvailableAt = lock.availableAt;
       if (adminExam.kind === "enrolled") {
         const { getEnrolledExamPhase, isEnrolledPracticePhase } = await import(
           "@/lib/enrolled-exam-lifecycle"
@@ -70,6 +76,7 @@ export async function GET(
       negativePerWrong: exam.negativePerWrong,
       scheduledAt: exam.scheduledAt,
       endsAt: exam.endsAt,
+      resultReleasePolicy: exam.resultReleasePolicy ?? "immediate",
       examDate: exam.examDate,
       examTime: exam.examTime,
       status: exam.status,
@@ -79,5 +86,7 @@ export async function GET(
     },
     hasPriorAttempt: hasPrior,
     canPracticeRetake,
+    resultLocked,
+    resultAvailableAt,
   });
 }

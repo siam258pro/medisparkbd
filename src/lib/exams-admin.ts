@@ -1,4 +1,8 @@
 import { exec, parseJsonColumn, query, ensureColumn, withTransaction } from "@/lib/mysql";
+import {
+  normalizeResultReleasePolicy,
+  type ResultReleasePolicy,
+} from "@/lib/exam-result-policy";
 import type { PoolConnection } from "mysql2/promise";
 import { randomUUID } from "node:crypto";
 import { buildDefaultExamRules } from "@/lib/exam-rules";
@@ -120,6 +124,8 @@ export type Exam = {
   featured: boolean;
   scheduledAt: string | null;
   endsAt: string | null;
+  /** Admin-controlled policy: "immediate" (default) or "after_exam_end" (mega/paid/gift exams). */
+  resultReleasePolicy?: ResultReleasePolicy;
   answerKey: Record<string, number> | null;
   /** Courses whose enrolled students may take this exam (kind = "enrolled"). */
   courseIds: string[];
@@ -210,6 +216,7 @@ type ExamRow = {
   featured?: number | boolean;
   scheduled_at: Date | string | null;
   ends_at?: Date | string | null;
+  result_release_policy?: string | null;
   answer_key: string | null;
   chapter_id: string | null;
   sort_order?: string | number | null;
@@ -298,6 +305,7 @@ function rowToExam(row: ExamRow): Exam {
     featured: Boolean(row.featured),
     scheduledAt: toIso(row.scheduled_at),
     endsAt: toIso(row.ends_at),
+    resultReleasePolicy: normalizeResultReleasePolicy(row.result_release_policy),
     answerKey,
     courseIds: [],
     chapterId: row.chapter_id ?? null,
@@ -404,6 +412,10 @@ export async function ensureQuestionSlots(examId: string, count: number): Promis
   invalidateExamsCache();
 }
 
+export async function ensureExamTables(): Promise<void> {
+  return ensureTables();
+}
+
 async function ensureTables(): Promise<void> {
   if (ensureTablesReady) return;
   await exec(`CREATE TABLE IF NOT EXISTS exams (
@@ -429,6 +441,11 @@ async function ensureTables(): Promise<void> {
   // Exams created before end-time support need the column added.
   try {
     await ensureColumn("exams", "ends_at", "DATETIME NULL AFTER scheduled_at");
+  } catch {
+    // Best effort — column may already exist.
+  }
+  try {
+    await ensureColumn("exams", "result_release_policy", "`result_release_policy` VARCHAR(32) NOT NULL DEFAULT 'immediate' AFTER ends_at");
   } catch {
     // Best effort — column may already exist.
   }
@@ -652,7 +669,7 @@ const EXAM_COLUMNS = `id, title, description, banner_url, kind, exam_mode, batch
   subject, chapter_id, sort_order, course_type, exam_format, topic_subject, duration_minutes,
   total_marks, marks_per_question, negative_marks, negative_enabled, negative_per_wrong,
   second_timer_enabled, second_timer_deduction, question_count, status,
-  featured, scheduled_at, ends_at, answer_key, category_id, rule_template`;
+  featured, scheduled_at, ends_at, result_release_policy, answer_key, category_id, rule_template`;
 
 const MAX_EXAM_QUESTIONS = 500;
 
@@ -964,6 +981,11 @@ export async function saveExam(
     endsAt = endDate.toISOString().slice(0, 19).replace("T", " ");
   }
 
+  const resultReleasePolicy = normalizeResultReleasePolicy(input.resultReleasePolicy);
+  if (resultReleasePolicy === "after_exam_end" && !endsAt) {
+    throw new Error("End time is required when Result Policy is set to After Exam Ends.");
+  }
+
   let answerKeyJson: string | null = null;
   if (input.answerKey && typeof input.answerKey === "object") {
     answerKeyJson = JSON.stringify(input.answerKey);
@@ -1189,13 +1211,14 @@ export async function saveExam(
     featured ? 1 : 0,
     scheduledAt,
     endsAt,
+    resultReleasePolicy,
     answerKeyJson,
     categoryId,
     resolvedRuleTemplate,
     adminUid,
   ];
   const examUpsertSql = `INSERT INTO exams (${EXAM_COLUMNS}, created_by)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON DUPLICATE KEY UPDATE title = VALUES(title), description = VALUES(description),
        banner_url = VALUES(banner_url),
        kind = VALUES(kind), exam_mode = VALUES(exam_mode), batch_id = VALUES(batch_id),
@@ -1212,6 +1235,7 @@ export async function saveExam(
        question_count = VALUES(question_count), status = VALUES(status),
        featured = VALUES(featured),
        scheduled_at = VALUES(scheduled_at), ends_at = VALUES(ends_at),
+       result_release_policy = VALUES(result_release_policy),
        answer_key = VALUES(answer_key), created_by = VALUES(created_by)`;
     await conn.query(examUpsertSql, examParams);
 

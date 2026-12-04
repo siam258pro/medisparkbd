@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { StudentResultCardData } from "@/lib/my-exam-results";
+import { formatResultAvailableAt } from "@/lib/exam-result-policy";
 
 /**
  * Simplified student Exam Result Card — the same required structure used
@@ -16,6 +17,27 @@ export default function StudentResultCard({
 }: {
   result: StudentResultCardData;
 }) {
+  if (result.resultLocked) {
+    const until = formatResultAvailableAt(result.resultAvailableAt);
+    return (
+      <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 sm:p-6">
+        <div className="mx-auto max-w-2xl rounded-2xl border border-ink/10 bg-dark-900 p-5 text-center sm:p-6">
+          <span className="inline-flex rounded-full border border-amber-500/30 bg-amber-500/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-200">
+            Result Pending
+          </span>
+          <p className="mt-3 text-base font-extrabold text-heading">{result.examName}</p>
+          <p className="mt-2 text-xs leading-relaxed text-neutral-400">
+            Your submission is recorded. Result and answer sheet will be published after the exam ends.
+          </p>
+          {until && (
+            <p className="mt-3 inline-block rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-1.5 text-xs font-bold text-amber-200">
+              Available After: {until} (BST)
+            </p>
+          )}
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="rounded-2xl border border-primary-600/30 bg-primary-600/10 p-4 sm:p-6">
       <div className="mx-auto max-w-2xl rounded-2xl border border-ink/10 bg-dark-900 p-5 sm:p-6">

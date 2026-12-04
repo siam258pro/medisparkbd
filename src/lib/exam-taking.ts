@@ -2,6 +2,10 @@ import { randomUUID } from "node:crypto";
 import { ensureColumn, exec, parseJsonColumn, query, withTransaction } from "@/lib/mysql";
 import { fetchExams, hasEnrolledExamAccess, type Exam } from "@/lib/exams-admin";
 import {
+  redactLockedSubmissionOutcome,
+  type ResultReleasePolicy,
+} from "@/lib/exam-result-policy";
+import {
   assignSetForExam,
   ensureVariantTables,
   fetchVariantMap,
@@ -45,6 +49,8 @@ export type TakingExam = {
   isPostLivePractice?: boolean;
   /** True when this is a Flow 4 Exam Batch exam */
   isFlow4?: boolean;
+  endsAt?: string | null;
+  resultReleasePolicy?: ResultReleasePolicy;
 };
 
 /** MediSpark rule: negative marking only for Medical Admission exams. */
@@ -135,6 +141,10 @@ export type SubmissionOutcome = {
   examName?: string;
   questionVersion?: QuestionVersion | null;
   autoSubmitted?: boolean;
+  /** True when admin enabled after_exam_end policy and the exam window is still open. */
+  resultLocked?: boolean;
+  /** ISO timestamp when result becomes visible to students. */
+  resultAvailableAt?: string | null;
 };
 
 type ResultDetail = {
@@ -774,7 +784,10 @@ export async function saveExamAnswer(
   // Return the stored outcome so the client shows the result.
   if (!attempt || attempt.status !== "active") {
     const outcome = await latestOutcome(examId, uid).catch(() => null);
-    return { accepted: false, terminated: true, outcome: outcome ?? undefined };
+    if (!outcome) return { accepted: false, terminated: true };
+    const exams = await fetchExams().catch(() => []);
+    const foundExam = exams.find((e) => e.id === examId);
+    return { accepted: false, terminated: true, outcome: redactLockedSubmissionOutcome(outcome, foundExam) };
   }
   // Same attempt resumed on another tab/device shares the token (resume
   // model). Only a truly different live session is impossible now — but keep
@@ -798,7 +811,7 @@ export async function saveExamAnswer(
         if (outcome) {
           return {
             accepted: false,
-            outcome: { ...outcome, autoSubmitted: true },
+            outcome: redactLockedSubmissionOutcome({ ...outcome, autoSubmitted: true }, found),
             autoSubmitted: true,
           };
         }
@@ -1733,6 +1746,8 @@ export async function getExamForTaking(
       phase,
       isPostLivePractice,
       isFlow4: isEnrolled,
+      endsAt: found.endsAt ?? null,
+      resultReleasePolicy: (found.resultReleasePolicy ?? "immediate") as ResultReleasePolicy,
     },
     questions,
     sessionToken,
@@ -1768,10 +1783,11 @@ export async function finalizeAbandonedAttempt(
     if (!attempt || attempt.status !== "active") return null;
     // Duration needed for legacy rows without expires_at.
     let durationMin = 30;
+    let foundExam: Exam | undefined;
     try {
       const exams = await fetchExams();
-      const f = exams.find((e) => e.id === examId);
-      if (f && Number.isFinite(f.durationMinutes)) durationMin = f.durationMinutes;
+      foundExam = exams.find((e) => e.id === examId);
+      if (foundExam && Number.isFinite(foundExam.durationMinutes)) durationMin = foundExam.durationMinutes;
     } catch {}
     // Backfill fixed expiry for legacy rows, then check.
     if (!attempt.expires_at) await backfillExpiresAt(examId, uid);
@@ -1784,7 +1800,7 @@ export async function finalizeAbandonedAttempt(
     if (!isAttemptExpired(cur, durationMin)) return null;
     const outcome = await finalizeAttempt(examId, uid, studentName, {}, true);
     if (!outcome) return null;
-    return { ...outcome, autoSubmitted: true };
+    return redactLockedSubmissionOutcome({ ...outcome, autoSubmitted: true }, foundExam);
   } catch {
     return null;
   }
@@ -1881,7 +1897,7 @@ export async function submitExamAttempt(
       const hasCompleted = await hasPriorExamAttempt(examId, uid);
       if (hasCompleted) {
         const existing = await latestOutcome(examId, uid);
-        if (existing) return existing;
+        if (existing) return redactLockedSubmissionOutcome(existing, found);
       }
     } catch {
       // best-effort
@@ -1899,7 +1915,7 @@ export async function submitExamAttempt(
     const existing = await latestOutcome(examId, uid);
     if (existing) {
       const wasAuto = attempts[0].status === "auto_submitted" || attempts[0].status === "expired";
-      return wasAuto ? { ...existing, autoSubmitted: true } : existing;
+      return redactLockedSubmissionOutcome(wasAuto ? { ...existing, autoSubmitted: true } : existing, found);
     }
     return null;
   }
@@ -1910,16 +1926,17 @@ export async function submitExamAttempt(
     try {
       if (isAttemptExpired(attempts[0], found.durationMinutes)) {
         const outcome = await finalizeAttempt(examId, uid, studentName, answers, true, expectedToken);
-        if (outcome) return { ...outcome, autoSubmitted: true };
+        if (outcome) return redactLockedSubmissionOutcome({ ...outcome, autoSubmitted: true }, found);
         const latest = await latestOutcome(examId, uid);
-        if (latest) return { ...latest, autoSubmitted: true };
+        if (latest) return redactLockedSubmissionOutcome({ ...latest, autoSubmitted: true }, found);
       }
     } catch {
       // Ignore expiry check errors and proceed to normal finalize
     }
   }
 
-  return finalizeAttempt(examId, uid, studentName, answers, false, expectedToken);
+  const outcome = await finalizeAttempt(examId, uid, studentName, answers, false, expectedToken);
+  return outcome ? redactLockedSubmissionOutcome(outcome, found) : null;
 }
 
 export type AnswerScriptQuestion = {
