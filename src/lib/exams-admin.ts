@@ -1370,7 +1370,7 @@ export async function deleteExam(id: string): Promise<void> {
     for (const table of ["exam_question_variants", "question_translations", "exam_question_options"]) {
       await optionalTableQuery(conn, "DELETE child FROM " + table + " child INNER JOIN exam_questions q ON q.id = child.question_id WHERE q.exam_id = ?", [id]);
     }
-    for (const table of ["exam_attempt_answers", "exam_attempts", "exam_sessions", "exam_rankings", "exam_sets", "exam_enrollments", "exam_results", "exam_rules"]) {
+    for (const table of ["exam_attempt_answers", "exam_attempts", "exam_sessions", "exam_rankings", "manual_exam_rankings", "manual_exam_ranking_settings", "exam_sets", "exam_enrollments", "exam_results", "exam_rules"]) {
       await optionalTableQuery(conn, "DELETE FROM " + table + " WHERE exam_id = ?", [id]);
     }
     await conn.query(`DELETE FROM exam_questions WHERE exam_id = ?`, [id]);

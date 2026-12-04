@@ -111,8 +111,22 @@ export default function ResultControlPage() {
         Public Exam results and the Course Exam Result sheet.
       </p>
 
-      {/* Public exam results */}
+      {/* Manual Exam Ranking */}
       <div className="mt-8 rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6 shadow-lg shadow-black/20">
+        <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Manual Exam Ranking</h2>
+        <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
+          Create, edit, search, and publish exam-wise manual merit lists with automatic tie ranking.
+        </p>
+        <Link
+          href="/admin/result-control/manual-ranking"
+          className="mt-4 inline-flex items-center rounded-xl bg-primary-600 px-4 py-2 text-xs font-extrabold text-white transition hover:bg-primary-700"
+        >
+          Open Manual Exam Ranking →
+        </Link>
+      </div>
+
+      {/* Public exam results */}
+      <div className="mt-6 rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6 shadow-lg shadow-black/20">
         <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Public Exam Result</h2>
         <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
           All submitted public exam results with scores and answer sheets.

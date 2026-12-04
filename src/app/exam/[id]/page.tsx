@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import Link from "next/link";
 import { fetchExamPageById } from "@/lib/public-exams-server";
+import { isManualRankingEnabled } from "@/lib/manual-ranking";
 import { categoryLabels, type ExamCategory } from "@/lib/public-exams";
 import ExamParticipationArea from "@/components/auth/ExamParticipationArea";
 import ExamDetailInfo from "@/components/ExamDetailInfo";
@@ -36,6 +38,7 @@ export default async function ExamDetailPage({ params }: ExamPageProps) {
   if (!exam) {
     notFound();
   }
+  const hasManualRanking = await isManualRankingEnabled(exam.id).catch(() => false);
 
   const canStart =
     exam.status === "Live" ||
@@ -85,6 +88,16 @@ export default async function ExamDetailPage({ params }: ExamPageProps) {
                   </span>
                 )}
               </div>
+              {hasManualRanking && (
+                <div className="mt-4">
+                  <Link
+                    href={`/exam/${encodeURIComponent(exam.id)}/ranking`}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-primary-500/40 bg-primary-600/15 px-4 py-2 text-xs font-extrabold text-primary-300 transition hover:bg-primary-600/25"
+                  >
+                    View Official Ranking →
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
 
