@@ -6,7 +6,12 @@ import { AccessLoading, AccessMessage } from "@/components/auth/AccessGuard";
 import {
   useAdminGate,
   cardClass,
+  inputClass,
+  labelClass,
+  noticeClass,
+  buttonPrimaryClass,
   buttonSecondaryClass,
+  type Notice,
 } from "@/components/admin/admin-ui";
 import type {
   PublicExamResultHeader,
@@ -91,6 +96,19 @@ export default function PublicExamResultDetailView({
   const [detail, setDetail] = useState<PublicExamStudentResult | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState(false);
+  const [showManualForm, setShowManualForm] = useState(false);
+  const [editingManualId, setEditingManualId] = useState<number | null>(null);
+  const [manualBusy, setManualBusy] = useState(false);
+  const [manualNotice, setManualNotice] = useState<Notice | null>(null);
+  const [manualForm, setManualForm] = useState({
+    studentName: "",
+    institution: "",
+    rollNumber: "",
+    obtainedMarks: "",
+    totalMarks: "",
+    manualRank: "",
+    additionalInfo: "",
+  });
 
   const load = useCallback(async () => {
     setError(false);
@@ -150,6 +168,104 @@ export default function PublicExamResultDetailView({
     },
     [gate.headers, examId],
   );
+
+  function openAddManual() {
+    setEditingManualId(null);
+    setManualForm({
+      studentName: "",
+      institution: "",
+      rollNumber: "",
+      obtainedMarks: "",
+      totalMarks: exam?.totalMarks ? String(exam.totalMarks) : "",
+      manualRank: "",
+      additionalInfo: "",
+    });
+    setManualNotice(null);
+    setShowManualForm(true);
+  }
+
+  function openEditManual(row: PublicExamResultRow) {
+    if (!row.manualEntryId) return;
+    setEditingManualId(row.manualEntryId);
+    setManualForm({
+      studentName: row.studentName,
+      institution: row.institution ?? "",
+      rollNumber: row.studentId ?? "",
+      obtainedMarks: String(row.obtained),
+      totalMarks: String(row.totalMarks),
+      manualRank: row.manualRank != null ? String(row.manualRank) : "",
+      additionalInfo: row.additionalInfo ?? "",
+    });
+    setManualNotice(null);
+    setShowManualForm(true);
+  }
+
+  async function saveManualEntry(event: React.FormEvent) {
+    event.preventDefault();
+    if (manualBusy) return;
+    setManualBusy(true);
+    setManualNotice(null);
+    try {
+      const payload = {
+        ...(editingManualId ? { id: editingManualId } : { examId }),
+        studentName: manualForm.studentName.trim(),
+        institution: manualForm.institution.trim() || null,
+        rollNumber: manualForm.rollNumber.trim() || null,
+        obtainedMarks: manualForm.obtainedMarks === "" ? "" : Number(manualForm.obtainedMarks),
+        totalMarks: manualForm.totalMarks === "" ? null : Number(manualForm.totalMarks),
+        manualRank: manualForm.manualRank === "" ? null : Number(manualForm.manualRank),
+        additionalInfo: manualForm.additionalInfo.trim() || null,
+      };
+      const res = await fetch("/api/admin/manual-ranking", {
+        method: editingManualId ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json", ...gate.headers },
+        body: JSON.stringify(payload),
+      });
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) {
+        setManualNotice({ kind: "error", text: data.error ?? "Failed to save manual student." });
+        return;
+      }
+      setShowManualForm(false);
+      setEditingManualId(null);
+      setManualNotice({
+        kind: "success",
+        text: editingManualId
+          ? "Manual student updated and ranks recalculated."
+          : "Manual student added and ranks recalculated.",
+      });
+      await load();
+    } catch {
+      setManualNotice({ kind: "error", text: "Failed to save manual student." });
+    } finally {
+      setManualBusy(false);
+    }
+  }
+
+  async function deleteManualEntry(row: PublicExamResultRow) {
+    if (!row.manualEntryId || manualBusy) return;
+    if (!window.confirm(`Remove "${row.studentName}" from this ranking list?`)) return;
+    setManualBusy(true);
+    setManualNotice(null);
+    try {
+      const res = await fetch("/api/admin/manual-ranking", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json", ...gate.headers },
+        body: JSON.stringify({ id: row.manualEntryId }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) {
+        setManualNotice({ kind: "error", text: data.error ?? "Failed to delete entry." });
+        return;
+      }
+      setManualNotice({ kind: "success", text: `Removed "${row.studentName}" and recalculated ranks.` });
+      await load();
+    } catch {
+      setManualNotice({ kind: "error", text: "Failed to delete entry." });
+    } finally {
+      setManualBusy(false);
+    }
+  }
 
   const visible = useMemo(() => {
     if (!results) return [];
@@ -220,15 +336,24 @@ export default function PublicExamResultDetailView({
       {/* Exam-level summary — MASTER PROMPT §42 */}
       {exam && (
         <div className={`${cardClass} mt-4 p-5`}>
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-xl font-extrabold text-[#0b1e3a] admin-dark:text-white">
-              {exam.title}
-            </h1>
-            {exam.categoryName && (
-              <span className="rounded-full bg-primary-600/10 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-600">
-                {exam.categoryName}
-              </span>
-            )}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-xl font-extrabold text-[#0b1e3a] admin-dark:text-white">
+                {exam.title}
+              </h1>
+              {exam.categoryName && (
+                <span className="rounded-full bg-primary-600/10 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-primary-600">
+                  {exam.categoryName}
+                </span>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={openAddManual}
+              className={buttonPrimaryClass}
+            >
+              + Add Manual Student
+            </button>
           </div>
           <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs font-semibold text-slate-500 sm:grid-cols-4 lg:grid-cols-4">
             {[
@@ -252,6 +377,73 @@ export default function PublicExamResultDetailView({
             ))}
           </dl>
         </div>
+      )}
+
+      {manualNotice && (
+        <p role="status" className={`mt-4 ${noticeClass(manualNotice)}`}>
+          {manualNotice.text}
+        </p>
+      )}
+
+      {showManualForm && exam && (
+        <form onSubmit={saveManualEntry} className={`${cardClass} mt-4 p-5`}>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-base font-extrabold text-[#0b1e3a] admin-dark:text-white">
+              {editingManualId ? "Edit Manual Student" : "Add Manual Student to Merit List"}
+            </h2>
+            <button
+              type="button"
+              onClick={() => {
+                setShowManualForm(false);
+                setEditingManualId(null);
+              }}
+              className="text-xs font-bold text-slate-500 hover:text-slate-800 admin-dark:text-slate-400 admin-dark:hover:text-white"
+            >
+              Close ✕
+            </button>
+          </div>
+          <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
+            Adding a student automatically recalculates ranks so lower-scoring entries shift down.
+          </p>
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div>
+              <label className={labelClass} htmlFor="pub-mr-name">Student Name *</label>
+              <input id="pub-mr-name" required className={inputClass} placeholder="e.g. Tanvir Ahmed" value={manualForm.studentName} onChange={(e) => setManualForm({ ...manualForm, studentName: e.target.value })} />
+            </div>
+            <div>
+              <label className={labelClass} htmlFor="pub-mr-marks">Obtained Marks *</label>
+              <input id="pub-mr-marks" type="number" step="0.01" required className={inputClass} placeholder="e.g. 95.5" value={manualForm.obtainedMarks} onChange={(e) => setManualForm({ ...manualForm, obtainedMarks: e.target.value })} />
+            </div>
+            <div>
+              <label className={labelClass} htmlFor="pub-mr-total">Total Marks</label>
+              <input id="pub-mr-total" type="number" step="0.01" min="0" className={inputClass} value={manualForm.totalMarks} onChange={(e) => setManualForm({ ...manualForm, totalMarks: e.target.value })} />
+            </div>
+            <div>
+              <label className={labelClass} htmlFor="pub-mr-roll">Student ID / Roll (Optional)</label>
+              <input id="pub-mr-roll" className={inputClass} placeholder="e.g. MS-1024" value={manualForm.rollNumber} onChange={(e) => setManualForm({ ...manualForm, rollNumber: e.target.value })} />
+            </div>
+            <div>
+              <label className={labelClass} htmlFor="pub-mr-inst">Institution / Email (Optional)</label>
+              <input id="pub-mr-inst" className={inputClass} placeholder="e.g. Dhaka College" value={manualForm.institution} onChange={(e) => setManualForm({ ...manualForm, institution: e.target.value })} />
+            </div>
+            <div>
+              <label className={labelClass} htmlFor="pub-mr-rank">Pin Rank (Optional — auto if blank)</label>
+              <input id="pub-mr-rank" type="number" min="1" step="1" className={inputClass} placeholder="Auto by marks" value={manualForm.manualRank} onChange={(e) => setManualForm({ ...manualForm, manualRank: e.target.value })} />
+            </div>
+            <div className="sm:col-span-2 lg:col-span-3">
+              <label className={labelClass} htmlFor="pub-mr-info">Additional Info (Optional)</label>
+              <input id="pub-mr-info" className={inputClass} placeholder="Optional note" value={manualForm.additionalInfo} onChange={(e) => setManualForm({ ...manualForm, additionalInfo: e.target.value })} />
+            </div>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <button type="submit" disabled={manualBusy} className={buttonPrimaryClass}>
+              {manualBusy ? "Saving…" : editingManualId ? "Update Student" : "Add to Merit List"}
+            </button>
+            <button type="button" onClick={() => { setShowManualForm(false); setEditingManualId(null); }} className={buttonSecondaryClass}>
+              Cancel
+            </button>
+          </div>
+        </form>
       )}
 
       {/* Filters — MASTER PROMPT §43: search, rank/marks/time sort, timer & submission filters */}
@@ -389,14 +581,47 @@ export default function PublicExamResultDetailView({
                   >
                     {row.obtained}/{row.totalMarks}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => void openDetail(row.studentUid)}
-                    className={buttonSecondaryClass}
-                  >
-                    View Answer Sheet
-                  </button>
+                  {row.isManual ? (
+                    <div className="inline-flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => openEditManual(row)}
+                        className={buttonSecondaryClass}
+                      >
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void deleteManualEntry(row)}
+                        className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-bold text-red-600 transition hover:bg-red-100 admin-dark:border-red-500/30 admin-dark:bg-red-500/10 admin-dark:text-red-300"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => void openDetail(row.studentUid)}
+                      className={buttonSecondaryClass}
+                    >
+                      View Answer Sheet
+                    </button>
+                  )}
                 </div>
+                {row.isManual ? (
+                  <div className="flex flex-wrap gap-2 text-[11px] font-semibold">
+                    {row.institution && (
+                      <span className="rounded-full bg-zinc-500/10 px-2 py-0.5 text-slate-600 admin-dark:text-slate-300">
+                        {row.institution}
+                      </span>
+                    )}
+                    {row.additionalInfo && (
+                      <span className="rounded-full bg-sky-500/10 px-2 py-0.5 text-sky-600 admin-dark:text-sky-400">
+                        {row.additionalInfo}
+                      </span>
+                    )}
+                  </div>
+                ) : (
                 <div className="flex flex-wrap gap-2 text-[11px] font-semibold">
                   <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-emerald-700 admin-dark:text-emerald-400">
                     ✓ {row.correctCount >= 0 ? row.correctCount : "?"} Correct
@@ -429,6 +654,7 @@ export default function PublicExamResultDetailView({
                     </span>
                   )}
                 </div>
+                )}
               </li>
             ))}
           </ul>

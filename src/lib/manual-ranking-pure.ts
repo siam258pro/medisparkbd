@@ -166,3 +166,70 @@ export function formatOrdinalRank(rank: number): string {
       return `${rank}th`;
   }
 }
+
+export type MergeableResultRow = {
+  obtained: number;
+  timeTakenSeconds: number | null;
+  submittedAt: string;
+  rank: number | null;
+  manualRank?: number | null;
+  isManual?: boolean;
+};
+
+/**
+ * Merges automatic exam results with manual ranking entries and recalculates
+ * 1-based ranks so inserting a higher-scoring (or pinned-rank) manual student
+ * automatically shifts lower-ranked participants down.
+ *
+ * Rules:
+ * - Entries with an explicit positive `manualRank` are pinned to their requested
+ *   1-based slot (clamped to [1, totalCount]).
+ * - Remaining entries (auto + auto-ranked manual) are sorted by `obtained` DESC,
+ *   then `timeTakenSeconds` ASC (nulls last), then `submittedAt` ASC, and fill
+ *   the remaining slots in order.
+ */
+export function mergeAndRankExamResults<T extends MergeableResultRow>(rows: T[]): T[] {
+  if (rows.length === 0) return [];
+
+  const pinned = rows
+    .filter((r) => typeof r.manualRank === "number" && Number.isInteger(r.manualRank) && r.manualRank >= 1)
+    .sort((a, b) => (a.manualRank! - b.manualRank!) || (roundMarks(b.obtained) - roundMarks(a.obtained)));
+
+  const unpinned = rows
+    .filter((r) => !(typeof r.manualRank === "number" && Number.isInteger(r.manualRank) && r.manualRank >= 1))
+    .sort((a, b) => {
+      const scoreDiff = roundMarks(b.obtained) - roundMarks(a.obtained);
+      if (scoreDiff !== 0) return scoreDiff;
+      const ta = a.timeTakenSeconds ?? Number.MAX_SAFE_INTEGER;
+      const tb = b.timeTakenSeconds ?? Number.MAX_SAFE_INTEGER;
+      if (ta !== tb) return ta - tb;
+      return a.submittedAt.localeCompare(b.submittedAt);
+    });
+
+  const ordered: (T | null)[] = new Array(rows.length).fill(null);
+
+  // Place pinned manual entries at their requested 1-based positions (or next free slot if taken).
+  for (const item of pinned) {
+    let idx = Math.min(Math.max(item.manualRank! - 1, 0), ordered.length - 1);
+    while (idx < ordered.length && ordered[idx] !== null) idx += 1;
+    if (idx >= ordered.length) {
+      idx = ordered.findIndex((slot) => slot === null);
+    }
+    if (idx !== -1) ordered[idx] = item;
+  }
+
+  // Fill remaining slots with score-sorted unpinned rows.
+  let uIdx = 0;
+  for (let i = 0; i < ordered.length; i += 1) {
+    if (ordered[i] === null && uIdx < unpinned.length) {
+      ordered[i] = unpinned[uIdx++];
+    }
+  }
+
+  return ordered
+    .filter((item): item is T => item !== null)
+    .map((item, index) => ({
+      ...item,
+      rank: index + 1,
+    }));
+}

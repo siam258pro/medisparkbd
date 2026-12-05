@@ -52,6 +52,14 @@ export type PublicExamResultRow = {
   submittedAt: string;
   /** Derived from is_second_timer + store; auto flag optional for older rows. */
   submissionType: "manual" | "auto";
+  /** True for admin-added manual ranking entries merged into this exam list. */
+  isManual?: boolean;
+  /** Primary key in manual_exam_rankings when isManual is true. */
+  manualEntryId?: number;
+  /** Optional pinned rank override when isManual is true. */
+  manualRank?: number | null;
+  /** Optional extra note when isManual is true. */
+  additionalInfo?: string | null;
 };
 
 export type AnswerSheetQuestion = {

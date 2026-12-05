@@ -4,6 +4,7 @@ import {
   computeManualRankings,
   filterManualRankings,
   formatOrdinalRank,
+  mergeAndRankExamResults,
   type ManualRankingEntryRaw,
 } from "../src/lib/manual-ranking-pure.ts";
 
@@ -105,5 +106,41 @@ describe("manual-ranking-pure", () => {
     assert.equal(formatOrdinalRank(12), "12th");
     assert.equal(formatOrdinalRank(13), "13th");
     assert.equal(formatOrdinalRank(21), "21st");
+  });
+
+  it("merges manual entries into automatic results and shifts lower ranks down", () => {
+    const autoRows = [
+      { id: "a1", obtained: 91.25, timeTakenSeconds: 1311, submittedAt: "2026-12-04T10:00:00Z", rank: 1 },
+      { id: "a2", obtained: 89.5, timeTakenSeconds: 1337, submittedAt: "2026-12-04T10:05:00Z", rank: 2 },
+    ];
+    const manualRows = [
+      { id: "m1", obtained: 95, timeTakenSeconds: null, submittedAt: "2026-12-04T11:00:00Z", rank: null, isManual: true, manualRank: null },
+    ];
+    const merged = mergeAndRankExamResults([...autoRows, ...manualRows]);
+    assert.deepEqual(
+      merged.map((r) => ({ id: r.id, rank: r.rank })),
+      [
+        { id: "m1", rank: 1 },
+        { id: "a1", rank: 2 },
+        { id: "a2", rank: 3 },
+      ],
+    );
+  });
+
+  it("pins a manual entry to manualRank=1 and pushes existing #1 down to #2", () => {
+    const rows = [
+      { id: "a1", obtained: 91.25, timeTakenSeconds: 1000, submittedAt: "2026-12-04T10:00:00Z", rank: 1 },
+      { id: "a2", obtained: 89.5, timeTakenSeconds: 1200, submittedAt: "2026-12-04T10:05:00Z", rank: 2 },
+      { id: "m1", obtained: 85, timeTakenSeconds: null, submittedAt: "2026-12-04T11:00:00Z", rank: null, isManual: true, manualRank: 1 },
+    ];
+    const merged = mergeAndRankExamResults(rows);
+    assert.deepEqual(
+      merged.map((r) => ({ id: r.id, rank: r.rank })),
+      [
+        { id: "m1", rank: 1 },
+        { id: "a1", rank: 2 },
+        { id: "a2", rank: 3 },
+      ],
+    );
   });
 });

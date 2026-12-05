@@ -7,7 +7,10 @@ import {
   fetchPublicExamResultStats,
   fetchPublicExamResultSummaries,
   fetchPublicExamStudentResult,
+  type PublicExamResultRow,
 } from "@/lib/public-exam-results";
+import { getManualRankingForExam } from "@/lib/manual-ranking";
+import { mergeAndRankExamResults } from "@/lib/manual-ranking-pure";
 
 export const dynamic = "force-dynamic";
 
@@ -55,16 +58,69 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    const [header, stats, results] = await Promise.all([
+    const [header, stats, results, manualData] = await Promise.all([
       fetchPublicExamResultHeader(examId),
       fetchPublicExamResultStats(examId),
       fetchPublicExamRankedResults(examId),
+      getManualRankingForExam(examId).catch(() => ({ exam: null, enabled: false, entries: [] })),
     ]);
     if (!header) {
       return NextResponse.json({ error: "Exam not found." }, { status: 404 });
     }
+
+    let finalResults = results;
+    let finalStats = stats;
+    if (manualData.entries.length > 0) {
+      const manualRows: PublicExamResultRow[] = manualData.entries.map((entry) => ({
+        resultId: -entry.id,
+        rank: entry.manualRank ?? null,
+        studentUid: `manual-${entry.id}`,
+        studentName: entry.studentName,
+        studentId: entry.rollNumber,
+        email: entry.institution,
+        profilePictureUrl: null,
+        institution: entry.institution,
+        obtained: entry.obtainedMarks,
+        totalMarks: entry.totalMarks ?? header.totalMarks,
+        rawMarks: entry.obtainedMarks,
+        negativeDeduction: 0,
+        timerPenalty: 0,
+        isSecondTimer: false,
+        correctCount: -1,
+        wrongCount: -1,
+        unansweredCount: -1,
+        timeTakenSeconds: null,
+        startedAt: null,
+        submittedAt: entry.createdAt,
+        submissionType: "manual",
+        isManual: true,
+        manualEntryId: entry.id,
+        manualRank: entry.manualRank,
+        additionalInfo: entry.additionalInfo,
+      }));
+      finalResults = mergeAndRankExamResults([...results, ...manualRows]);
+      const scores = finalResults.map((r) => r.obtained);
+      const maxScore = scores.length > 0 ? Math.max(...scores) : null;
+      const minScore = scores.length > 0 ? Math.min(...scores) : null;
+      const avgScore =
+        scores.length > 0
+          ? Math.round((scores.reduce((s, v) => s + v, 0) / scores.length) * 100) / 100
+          : null;
+      finalStats = {
+        participants: finalResults.length,
+        completed: finalResults.length,
+        autoSubmitted: stats?.autoSubmitted ?? 0,
+        firstTimers: (stats?.firstTimers ?? 0) + manualRows.length,
+        secondTimers: stats?.secondTimers ?? 0,
+        highestMark: maxScore,
+        lowestMark: minScore,
+        averageMark: avgScore,
+        averageTimeSeconds: stats?.averageTimeSeconds ?? null,
+      };
+    }
+
     return NextResponse.json(
-      { exam: header, stats, results },
+      { exam: header, stats: finalStats, results: finalResults },
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch {
