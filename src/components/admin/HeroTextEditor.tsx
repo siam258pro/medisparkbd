@@ -125,7 +125,7 @@ export default function HeroTextEditor() {
                   type="text"
                   value={line1}
                   maxLength={250}
-                  placeholder="Learn Smarter. Prepare Better."
+                  placeholder="From Learning to Healing,"
                   disabled={loading}
                   onChange={(event) => setLine1(event.target.value)}
                   className={inputClass}
@@ -139,7 +139,7 @@ export default function HeroTextEditor() {
                   type="text"
                   value={line2}
                   maxLength={250}
-                  placeholder="Achieve Your Dream."
+                  placeholder="We Spark Excellence."
                   disabled={loading}
                   onChange={(event) => setLine2(event.target.value)}
                   className={inputClass}
@@ -154,7 +154,7 @@ export default function HeroTextEditor() {
                   rows={4}
                   disabled={loading}
                   onChange={(event) => setDescription(event.target.value)}
-                  placeholder="পড়াশোনা হোক আরও সহজ…"
+                  placeholder="Medical Admission Test Preparation এবং MBBS Academic Learning-এর জন্য প্রয়োজনীয় কোর্স, পরীক্ষা, স্টাডি রিসোর্স ও অভিজ্ঞ মেন্টরদের গাইডলাইন—সবকিছু এক প্ল্যাটফর্মে।"
                   className={inputClass}
                 />
               </label>

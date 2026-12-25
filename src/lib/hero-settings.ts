@@ -3,6 +3,9 @@ import { revalidatePath } from "next/cache";
 import { saveFile, removeFile } from "@/lib/storage";
 import {
   DEFAULT_HERO_SETTINGS,
+  LEGACY_BRAND_NAME_PATTERN,
+  LEGACY_HERO_DESCRIPTION,
+  LEGACY_HERO_HEADLINES,
   MAX_HERO_IMAGE_FILE_SIZE,
   ALLOWED_HERO_IMAGE_EXTENSIONS,
   type HeroSettings,
@@ -60,11 +63,35 @@ function withCacheBust(url: string, updatedAt: number): string {
   return `${url}${sep}v=${updatedAt}`;
 }
 
+function resolveLegacyHeroText(row: HeroRow): {
+  headline: string;
+  description: string;
+} {
+  const rawHeadline = row.headline ?? "";
+  const headline = rawHeadline.replace(/\r/g, "").trim();
+  const description = row.description?.trim() ?? "";
+  const hasLegacyHeadline = (LEGACY_HERO_HEADLINES as readonly string[]).includes(headline);
+  const hasLegacyDescription =
+    !description ||
+    description === LEGACY_HERO_DESCRIPTION ||
+    LEGACY_BRAND_NAME_PATTERN.test(description) ||
+    description.includes("পড়াশোনা হোক আরও সহজ");
+  return {
+    headline: !headline || hasLegacyHeadline
+      ? DEFAULT_HERO_SETTINGS.headline
+      : rawHeadline,
+    description: hasLegacyDescription
+      ? DEFAULT_HERO_SETTINGS.description
+      : (row.description ?? ""),
+  };
+}
+
 function rowToSettings(row: HeroRow): HeroSettings {
   const updatedAt = row.updated_at ? new Date(row.updated_at).getTime() : 0;
+  const text = resolveLegacyHeroText(row);
   return {
-    headline: row.headline || DEFAULT_HERO_SETTINGS.headline,
-    description: row.description ?? "",
+    headline: text.headline,
+    description: text.description,
     buttonText: row.button_text || DEFAULT_HERO_SETTINGS.buttonText,
     buttonLink: row.button_link || DEFAULT_HERO_SETTINGS.buttonLink,
     isActive: Boolean(row.is_active),
