@@ -36,15 +36,17 @@ let courseMentorsReady = false;
 // is used as fallback so the live site keeps working before migration.
 
 export type CatalogCourseCategory =
+  | "MBBS Academic"
   | "SSC Academic"
   | "HSC Academic"
   | "Medical Admission"
   | "Varsity Admission";
 
 const CATALOG_COURSE_CATEGORIES: CatalogCourseCategory[] = [
-  "SSC Academic",
-  "HSC Academic",
+  "MBBS Academic",
   "Medical Admission",
+  "HSC Academic",
+  "SSC Academic",
   "Varsity Admission",
 ];
 
@@ -280,7 +282,7 @@ async function ensureTables(): Promise<void> {
   await exec(`CREATE TABLE IF NOT EXISTS catalog_courses (
     slug VARCHAR(191) NOT NULL PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
-    category ENUM('SSC Academic','HSC Academic','Medical Admission','Varsity Admission') NOT NULL DEFAULT 'HSC Academic',
+    category ENUM('MBBS Academic','SSC Academic','HSC Academic','Medical Admission','Varsity Admission') NOT NULL DEFAULT 'HSC Academic',
     batch_id VARCHAR(32) NOT NULL DEFAULT 'hsc-28',
     image_url VARCHAR(1024) NULL,
     short_description TEXT NULL,
@@ -398,11 +400,11 @@ async function ensureTables(): Promise<void> {
   // Databases created by older migrations have the legacy enum
   // ('Academic','Admission') which rejects the current category values
   // with "Data truncated for column 'category'" on every save. Widen the
-  // enum first, migrate any legacy rows, then shrink back to 3 values.
+  // enum first, migrate any legacy rows, then shrink back to the current 5 values.
   // Each statement is idempotent and fails harmlessly once applied.
   try {
     await exec(
-      `ALTER TABLE catalog_courses MODIFY COLUMN category ENUM('SSC Academic','HSC Academic','Medical Admission','Varsity Admission','Academic','Admission') NOT NULL DEFAULT 'HSC Academic'`,
+      `ALTER TABLE catalog_courses MODIFY COLUMN category ENUM('MBBS Academic','SSC Academic','HSC Academic','Medical Admission','Varsity Admission','Academic','Admission') NOT NULL DEFAULT 'HSC Academic'`,
     );
     await exec(
       `UPDATE catalog_courses SET category='Medical Admission' WHERE category='Admission'`,
@@ -411,7 +413,7 @@ async function ensureTables(): Promise<void> {
       `UPDATE catalog_courses SET category='HSC Academic' WHERE category IN ('Academic','')`,
     );
     await exec(
-      `ALTER TABLE catalog_courses MODIFY COLUMN category ENUM('SSC Academic','HSC Academic','Medical Admission','Varsity Admission') NOT NULL DEFAULT 'HSC Academic'`,
+      `ALTER TABLE catalog_courses MODIFY COLUMN category ENUM('MBBS Academic','SSC Academic','HSC Academic','Medical Admission','Varsity Admission') NOT NULL DEFAULT 'HSC Academic'`,
     );
   } catch {
     // Best effort — already migrated or no permission.

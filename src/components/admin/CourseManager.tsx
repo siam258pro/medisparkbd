@@ -88,6 +88,7 @@ function defaultBatchFor(category: CatalogCourseCategory): string {
   switch (category) {
     case "SSC Academic":
       return "ssc-29";
+    case "MBBS Academic":
     case "Medical Admission":
     case "Varsity Admission":
     case "HSC Academic":
@@ -250,7 +251,8 @@ export default function CourseManager({
   }
 
   function startCreate() {
-    setForm(EMPTY_FORM);
+    const category = categoryFilter ?? EMPTY_FORM.category;
+    setForm({ ...EMPTY_FORM, category, batchId: defaultBatchFor(category) });
     setMentorIds([]);
     setEditingSlug(null);
     setShowForm(true);
@@ -672,9 +674,10 @@ export default function CourseManager({
               <div>
                 <label className={labelClass} htmlFor="cm-category">Course Category</label>
                 <select id="cm-category" className={inputClass} value={form.category} disabled>
-                  <option value="SSC Academic">SSC Academic</option>
-                  <option value="HSC Academic">HSC Academic</option>
+                  <option value="MBBS Academic">MBBS Academic</option>
                   <option value="Medical Admission">Medical Admission</option>
+                  <option value="HSC Academic">HSC Academic</option>
+                  <option value="SSC Academic">SSC Academic</option>
                   <option value="Varsity Admission">Varsity Admission</option>
                 </select>
                 <p className="mt-1 text-[11px] text-slate-500">Locked — category cannot be changed from this form.</p>

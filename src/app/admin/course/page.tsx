@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { HubHeader } from "@/components/admin/hub-ui";
-import { fetchActiveCourseCategories } from "@/lib/course-categories-store";
+import {
+  fetchActiveCourseCategories,
+  getCourseCategoryDisplayName,
+} from "@/lib/course-categories-store";
 
 export const dynamic = "force-dynamic";
 
 const CATEGORY_ICONS: Record<string, string> = {
+  "mbbs-academic": "📚",
   ssc: "📗",
   hsc: "📘",
   medical: "🩺",
@@ -41,7 +45,7 @@ export default async function AdminCourseControlPage() {
         <p className="mt-8 rounded-2xl border border-dashed border-zinc-300 p-8 text-center text-sm text-slate-500 admin-dark:border-zinc-700 admin-dark:text-slate-400">
           No active categories found. Create one first.
         </p>      ) : (
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {categories.map((category) => (
             <Link
               key={category.id}
@@ -55,7 +59,7 @@ export default async function AdminCourseControlPage() {
                   <span className="text-xl">{iconForSlug(category.slug)}</span>
                 </span>
                 <h2 className="text-lg font-extrabold leading-snug text-heading transition duration-300 group-hover:text-primary-400 sm:text-xl">
-                  {category.name}
+                  {getCourseCategoryDisplayName(category)}
                 </h2>
               </div>
               <p className="relative mt-3 line-clamp-2 flex-1 text-sm font-medium leading-relaxed text-neutral-400">

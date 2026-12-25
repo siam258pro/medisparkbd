@@ -22,13 +22,16 @@ type CategoryRecord = {
 };
 
 const CATEGORY_TYPES = {
-  ssc: "SSC Academic",
+  "mbbs-academic": "MBBS Academic",
+  mbbs: "MBBS Academic",
   hsc: "HSC Academic",
+  ssc: "SSC Academic",
   medical: "Medical Admission",
   varsity: "Varsity Admission",
 } as const;
 
 type CategoryParam = keyof typeof CATEGORY_TYPES;
+type CategoryIconParam = "mbbs" | "hsc" | "ssc" | "medical" | "varsity";
 
 const iconProps = {
   className: "h-8 w-8",
@@ -40,7 +43,16 @@ const iconProps = {
   viewBox: "0 0 24 24",
 };
 
-const CATEGORY_ICONS: Record<CategoryParam, React.ReactNode> = {
+const CATEGORY_ICONS: Record<CategoryIconParam, React.ReactNode> = {
+  mbbs: (
+    <svg {...iconProps}>
+      <path d="M11 2v2" />
+      <path d="M5 2v2" />
+      <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" />
+      <path d="M8 15a6 6 0 0 0 12 0v-3" />
+      <circle cx="20" cy="10" r="2" />
+    </svg>
+  ),
   ssc: (
     <svg {...iconProps}>
       <path d="M14 22v-4a2 2 0 1 0-4 0v4" />
@@ -79,8 +91,9 @@ const CATEGORY_ICONS: Record<CategoryParam, React.ReactNode> = {
 
 /** Icon per category slug — used when a DB category has no image. */
 function iconForSlug(slug: string): React.ReactNode {
-  const key = (Object.keys(CATEGORY_ICONS) as CategoryParam[]).find((param) =>
-    slug.toLowerCase().includes(param),
+  const lower = slug.toLowerCase();
+  const key = (Object.keys(CATEGORY_ICONS) as CategoryIconParam[]).find((param) =>
+    lower.includes(param),
   );
   return CATEGORY_ICONS[key ?? "hsc"];
 }
@@ -165,7 +178,7 @@ function DefaultGrid({
         />
 
         {/* Managed from Admin -> Courses -> Categories (course_categories table). */}
-        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {categories.map((category) => (
             <CategoryCard
               key={category.id}

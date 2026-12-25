@@ -30,26 +30,15 @@ type CourseCategoryRow = {
 /** Fallback used when the database has no categories yet. */
 export const DEFAULT_COURSE_CATEGORIES: CourseCategory[] = [
   {
-    id: "category-ssc",
-    slug: "ssc",
-    name: "SSC Academic Courses",
+    id: "category-mbbs-academic",
+    slug: "mbbs-academic",
+    name: "MBBS Academic",
     description:
-      "Complete SSC academic preparation — every subject with batch-wise courses and board exam-focused explanations.",
-    href: "/courses/ssc",
+      "MBBS academic learning support — subject-wise courses, study resources and mentorship for medical students.",
+    href: "/courses/mbbs-academic",
     imageUrl: null,
     isActive: true,
     sortOrder: 1,
-  },
-  {
-    id: "category-hsc",
-    slug: "hsc",
-    name: "HSC Academic Courses",
-    description:
-      "Complete HSC academic preparation — every subject with batch-wise courses and board exam-focused explanations.",
-    href: "/courses/academic",
-    imageUrl: null,
-    isActive: true,
-    sortOrder: 2,
   },
   {
     id: "category-medical",
@@ -60,7 +49,29 @@ export const DEFAULT_COURSE_CATEGORIES: CourseCategory[] = [
     href: "/courses/admission",
     imageUrl: null,
     isActive: true,
+    sortOrder: 2,
+  },
+  {
+    id: "category-hsc",
+    slug: "hsc",
+    name: "HSC Academic Courses",
+    description:
+      "Complete HSC academic preparation — every subject with batch-wise courses and board exam-focused explanations.",
+    href: "/courses/academic",
+    imageUrl: null,
+    isActive: true,
     sortOrder: 3,
+  },
+  {
+    id: "category-ssc",
+    slug: "ssc",
+    name: "SSC Academic Courses",
+    description:
+      "Complete SSC academic preparation — every subject with batch-wise courses and board exam-focused explanations.",
+    href: "/courses/ssc",
+    imageUrl: null,
+    isActive: true,
+    sortOrder: 4,
   },
   {
     id: "category-varsity",
@@ -71,9 +82,61 @@ export const DEFAULT_COURSE_CATEGORIES: CourseCategory[] = [
     href: "/courses/varsity",
     imageUrl: null,
     isActive: true,
-    sortOrder: 4,
+    sortOrder: 5,
   },
 ];
+
+const CANONICAL_DISPLAY_NAMES: Record<string, string> = {
+  "mbbs-academic": "MBBS Academic",
+  hsc: "HSC",
+  ssc: "SSC",
+  medical: "Medical Admission",
+  varsity: "University Admission",
+};
+
+function categoryNameToken(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+
+function canonicalDefinitionFor(category: {
+  slug: string;
+  name: string;
+}): CourseCategory | undefined {
+  const slug = category.slug.toLowerCase();
+  const nameToken = categoryNameToken(category.name);
+  return DEFAULT_COURSE_CATEGORIES.find(
+    (definition) =>
+      definition.slug === slug ||
+      categoryNameToken(definition.name) === nameToken,
+  );
+}
+
+/** Canonical public label while preserving the admin-managed stored names. */
+export function getCourseCategoryDisplayName(category: {
+  slug: string;
+  name: string;
+}): string {
+  const definition = canonicalDefinitionFor(category);
+  return definition
+    ? CANONICAL_DISPLAY_NAMES[definition.slug] ?? category.name
+    : category.name;
+}
+
+/** Keep the five canonical categories first in the required website order. */
+export function sortCourseCategories<
+  T extends { slug: string; name: string; sortOrder: number },
+>(categories: T[]): T[] {
+  const rank = (category: T) => {
+    const definition = canonicalDefinitionFor(category);
+    const index = definition
+      ? DEFAULT_COURSE_CATEGORIES.findIndex((item) => item.slug === definition.slug)
+      : -1;
+    return index === -1 ? DEFAULT_COURSE_CATEGORIES.length : index;
+  };
+  return [...categories].sort(
+    (a, b) => rank(a) - rank(b) || a.sortOrder - b.sortOrder,
+  );
+}
 
 const ALLOWED_IMAGE_EXTENSIONS = [".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"] as const;
 export { ALLOWED_IMAGE_EXTENSIONS as ALLOWED_CATEGORY_IMAGE_EXTENSIONS };
@@ -126,6 +189,69 @@ export async function ensureSchema(): Promise<void> {
    );
   courseCategoriesReady = true;
   schemaEnsured = true;
+  try {
+    await seedCanonicalCourseCategories();
+  } catch {
+    // Read-time canonical fallback still keeps the five categories visible.
+  }
+}
+
+/**
+ * Seed missing canonical categories (including MBBS Academic) and enforce the
+ * canonical display order for existing rows. Existing category names, slugs,
+ * images, descriptions and custom categories are preserved.
+ */
+async function seedCanonicalCourseCategories(): Promise<void> {
+  const rows = await query<
+    Array<{ id: string; slug: string; name: string; sort_order: number }>
+  >(`SELECT id, slug, name, sort_order FROM course_categories`);
+  const canonicalOrders: Array<{ id: string; sortOrder: number }> = [];
+
+  for (let index = 0; index < DEFAULT_COURSE_CATEGORIES.length; index += 1) {
+    const definition = DEFAULT_COURSE_CATEGORIES[index];
+    const sortOrder = index + 1;
+    const existing = rows.find((row) => {
+      const nameToken = categoryNameToken(row.name);
+      return (
+        row.slug.toLowerCase() === definition.slug ||
+        nameToken === categoryNameToken(definition.name)
+      );
+    });
+
+    if (existing) {
+      canonicalOrders.push({ id: existing.id, sortOrder });
+      continue;
+    }
+
+    try {
+      await exec(
+        `INSERT IGNORE INTO course_categories
+           (id, slug, name, description, href, is_active, sort_order)
+         VALUES (?, ?, ?, ?, ?, 1, ?)`,
+        [
+          definition.id,
+          definition.slug,
+          definition.name,
+          definition.description,
+          definition.href,
+          sortOrder,
+        ],
+      );
+    } catch {
+      // Best effort — the read path appends any still-missing canonical row.
+    }
+  }
+
+  for (const item of canonicalOrders) {
+    try {
+      await exec(
+        `UPDATE course_categories SET sort_order = ? WHERE id = ? AND sort_order <> ?`,
+        [item.sortOrder, item.id, item.sortOrder],
+      );
+    } catch {
+      // Best effort — read-time sorting still enforces canonical order.
+    }
+  }
 }
 
 function rowToCategory(row: CourseCategoryRow): CourseCategory {
@@ -181,7 +307,7 @@ export async function fetchAllCourseCategories(): Promise<CourseCategory[]> {
       `SELECT id, slug, name, description, href, image_url, is_active, sort_order
        FROM course_categories ORDER BY sort_order ASC, created_at ASC`,
     );
-    return rows.map(rowToCategory);
+    return sortCourseCategories(rows.map(rowToCategory));
   } catch {
     return [];
   }
@@ -198,18 +324,22 @@ export const fetchActiveCourseCategories = unstable_cache(async (): Promise<Cour
     if (rows.length === 0) return DEFAULT_COURSE_CATEGORIES;
     const mapped = rows.map(rowToCategory);
     // Canonical categories must always be visible on the website. Legacy
-    // seeds may only contain three of the four — append any canonical
-    // category that has NO row at all (explicitly disabled rows stay hidden).
+    // seeds may only contain a subset — append any canonical category that
+    // has NO row at all (explicitly disabled rows stay hidden).
     const missingDefaults = DEFAULT_COURSE_CATEGORIES.filter(
-      (fallback) => !mapped.some((category) => category.slug === fallback.slug),
+      (fallback) =>
+        !mapped.some(
+          (category) =>
+            canonicalDefinitionFor(category)?.slug === fallback.slug,
+        ),
     );
-    return [...mapped, ...missingDefaults]
-      .filter((category) => category.isActive)
-      .sort((a, b) => a.sortOrder - b.sortOrder);
+    return sortCourseCategories([...mapped, ...missingDefaults]).filter(
+      (category) => category.isActive,
+    );
   } catch {
     return DEFAULT_COURSE_CATEGORIES;
   }
-}, ['activeCourseCategories'], { revalidate: 600, tags: ['course-categories'] });
+}, ['activeCourseCategories', 'v3'], { revalidate: 600, tags: ['course-categories'] });
 
 export async function createCourseCategory(input: {
   name: string;

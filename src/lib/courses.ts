@@ -6,6 +6,7 @@ export type Batch = {
 };
 
 export type CourseType =
+  | "MBBS Academic"
   | "SSC Academic"
   | "HSC Academic"
   | "Medical Admission"
@@ -112,9 +113,10 @@ export function getDefaultBatchFilterOptions(
 export const batchFilterOptions = getDefaultBatchFilterOptions();
 
 export const courseTypes: CourseType[] = [
-  "SSC Academic",
-  "HSC Academic",
+  "MBBS Academic",
   "Medical Admission",
+  "HSC Academic",
+  "SSC Academic",
   "Varsity Admission",
 ];
 

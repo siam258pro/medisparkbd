@@ -79,9 +79,10 @@ export const adminCategories: AdminCategory[] = [
     subsections: [
       { label: "Enrolled Courses", href: "/admin/enrolled-courses" },
       { label: "All Courses", href: "/admin/courses/all" },
-      { label: "SSC Academic", href: "/admin/courses/ssc" },
-      { label: "HSC Academic", href: "/admin/courses/academic" },
+      { label: "MBBS Academic", href: "/admin/courses/mbbs-academic" },
       { label: "Medical Admission", href: "/admin/courses/admission" },
+      { label: "HSC Academic", href: "/admin/courses/academic" },
+      { label: "SSC Academic", href: "/admin/courses/ssc" },
       { label: "Varsity Admission", href: "/admin/courses/varsity" },
       { label: "Categories", href: "/admin/courses/categories" },
       { label: "Filter Edit", href: "/admin/courses/filters" },

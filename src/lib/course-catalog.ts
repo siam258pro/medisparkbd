@@ -182,7 +182,7 @@ export async function getLiveFeaturedCourses(): Promise<Course[]> {
 }
 
 /**
- * Course count per Course Control category — used by the 4 category cards
+ * Course count per Course Control category — used by the 5 category cards
  * on /courses. Counts ONLY published + available courses that belong to
  * each category via category_id (fallback to category name for legacy rows).
  * Returns 0 for categories with no available courses.

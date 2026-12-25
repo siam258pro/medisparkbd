@@ -4,7 +4,10 @@ import { mainNavLinks } from "@/lib/nav-links";
 import { getWebsiteSettingsWithFallback } from "@/lib/website-settings";
 import { fetchActiveSocialLinks } from "@/lib/social-links";
 import { getSocialPlatformIcon } from "@/components/social-icons";
-import { fetchActiveCourseCategories } from "@/lib/course-categories-store";
+import {
+  fetchActiveCourseCategories,
+  getCourseCategoryDisplayName,
+} from "@/lib/course-categories-store";
 
 export default async function Footer() {
   const [settings, socialLinks, programCategories] = await Promise.all([
@@ -23,12 +26,15 @@ export default async function Footer() {
     settings.showPrograms &&
     (programCategories.length > 0
       ? programCategories.map((category) => ({
-          label: category.name,
+          label: getCourseCategoryDisplayName(category),
           href: category.href,
         }))
       : [
-          { label: "HSC Academic", href: "/courses/academic" },
+          { label: "MBBS Academic", href: "/courses/mbbs-academic" },
           { label: "Medical Admission", href: "/courses/admission" },
+          { label: "HSC", href: "/courses/academic" },
+          { label: "SSC", href: "/courses/ssc" },
+          { label: "University Admission", href: "/courses/varsity" },
         ]);
 
   return (
