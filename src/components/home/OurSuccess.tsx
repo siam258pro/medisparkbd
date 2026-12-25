@@ -1,5 +1,7 @@
 import type { SVGProps } from "react";
 import { fetchHomeCards } from "@/lib/home-cards";
+import { fetchActiveSuccessGallery } from "@/lib/content-admin";
+import SuccessGallery from "@/components/home/SuccessGallery";
 import SectionHeading, { TrophyIcon } from "@/components/home/SectionHeading";
 
 type SuccessIconProps = SVGProps<SVGSVGElement>;
@@ -119,7 +121,10 @@ export default async function OurSuccess({
   description?: string;
 } = {}) {
   // MySQL-backed cards — managed from Admin → Home Control (+ Add Card).
-  const records = await fetchHomeCards("success", true);
+  const [records, galleryImages] = await Promise.all([
+    fetchHomeCards("success", true),
+    fetchActiveSuccessGallery(),
+  ]);
   const items: Item[] = records.map((record) => ({
     key: record.key,
     title: record.title,
@@ -134,6 +139,8 @@ export default async function OurSuccess({
       <div className="pointer-events-none absolute -left-40 top-1/2 h-96 w-96 -translate-y-1/2 rounded-full bg-primary-600/10 blur-3xl" />
       <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <SectionHeading icon={TrophyIcon}>Success Of MediSpark</SectionHeading>
+
+        <SuccessGallery images={galleryImages} />
 
         {items.length > 0 ? (
           <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-4">

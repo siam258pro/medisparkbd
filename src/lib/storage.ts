@@ -179,6 +179,7 @@ export const ALLOWED_UPLOAD_DIRS = new Set([
   "media-library",
   "misc",
   "jerseys",
+  "success-gallery",
   "seo",
   "backups",
   "student-profiles",

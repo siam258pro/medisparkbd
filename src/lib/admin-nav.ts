@@ -152,6 +152,7 @@ export const adminCategories: AdminCategory[] = [
       { label: "Notifications", href: "/admin/content/notifications" },
       { label: "Push Notifications", href: "/admin/content/push" },
       { label: "Jersey", href: "/admin/content/jersey" },
+      { label: "Success Gallery", href: "/admin/content/success-gallery" },
       { label: "Media Library", href: "/admin/content/media-library" },
     ],
   },

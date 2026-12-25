@@ -603,6 +603,151 @@ export async function deleteJersey(id: string): Promise<void> {
   bustJerseyCaches();
 }
 
+// ── Success Gallery ──────────────────────────────────────────────────────
+
+let ensureSuccessGalleryTableReady = false;
+
+export type SuccessGalleryItem = {
+  id: string;
+  title: string;
+  caption: string | null;
+  image: string | null;
+  isActive: boolean;
+  order: number;
+};
+
+type SuccessGalleryRow = {
+  id: string;
+  title: string;
+  caption: string | null;
+  image_url: string | null;
+  is_active: number | boolean;
+  sort_order: number;
+};
+
+function bustSuccessGalleryCaches(): void {
+  try {
+    (revalidateTag as unknown as (tag: string, profile: string) => void)(
+      "success-gallery",
+      "max",
+    );
+  } catch {
+    // Cache backend unavailable — readers fall back to timed revalidation.
+  }
+  try {
+    (revalidatePath as unknown as (path: string, type: "page" | "layout") => void)(
+      "/",
+      "page",
+    );
+  } catch {
+    // Same as above.
+  }
+}
+
+async function ensureSuccessGalleryTable(): Promise<void> {
+  if (ensureSuccessGalleryTableReady) return;
+  await exec(`CREATE TABLE IF NOT EXISTS success_gallery (
+    id VARCHAR(64) NOT NULL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL DEFAULT '',
+    caption TEXT NULL,
+    image_url VARCHAR(1024) NULL,
+    is_active TINYINT(1) NOT NULL DEFAULT 1,
+    sort_order INT NOT NULL DEFAULT 0,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
+  ensureSuccessGalleryTableReady = true;
+}
+
+export async function fetchSuccessGallery(): Promise<SuccessGalleryItem[]> {
+  try {
+    await ensureSuccessGalleryTable();
+    const rows = await query<SuccessGalleryRow[]>(
+      `SELECT * FROM success_gallery ORDER BY sort_order ASC, id ASC`,
+    );
+    return rows.map((row) => ({
+      id: row.id,
+      title: row.title ?? "",
+      caption: row.caption ?? null,
+      image: row.image_url ?? null,
+      isActive: Boolean(row.is_active),
+      order: Number(row.sort_order) || 0,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchActiveSuccessGallery(): Promise<SuccessGalleryItem[]> {
+  const images = await fetchSuccessGallery();
+  return images.filter((item) => item.isActive && item.image);
+}
+
+export async function saveSuccessGalleryImage(
+  input: Record<string, unknown>,
+): Promise<SuccessGalleryItem[]> {
+  await ensureSuccessGalleryTable();
+  const image =
+    typeof input.image === "string" && input.image.trim()
+      ? input.image.trim()
+      : "";
+  if (!image) throw new Error("Success gallery image is required.");
+  const title =
+    typeof input.title === "string" ? input.title.trim().slice(0, 255) : "";
+  const caption =
+    typeof input.caption === "string" && input.caption.trim()
+      ? input.caption.trim()
+      : null;
+  const id =
+    typeof input.id === "string" && input.id.trim()
+      ? input.id.trim()
+      : `success-${Date.now()}`;
+  const isActiveValue = input.isActive === false ? 0 : 1;
+  const existing = await query<{ id: string }[]>(
+    `SELECT id FROM success_gallery WHERE id = ? LIMIT 1`,
+    [id],
+  );
+  if (existing.length === 0) {
+    const maxRow = await query<{ m: number | null }[]>(
+      `SELECT MAX(sort_order) AS m FROM success_gallery`,
+    );
+    const nextOrder = (maxRow[0]?.m ?? -1) + 1;
+    await exec(
+      `INSERT INTO success_gallery (id, title, caption, image_url, is_active, sort_order)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [id, title, caption, image, isActiveValue, nextOrder],
+    );
+  } else {
+    await exec(
+      `UPDATE success_gallery SET title = ?, caption = ?, image_url = ?, is_active = ? WHERE id = ?`,
+      [title, caption, image, isActiveValue, id],
+    );
+  }
+  bustSuccessGalleryCaches();
+  return fetchSuccessGallery();
+}
+
+export async function reorderSuccessGallery(
+  orderedIds: string[],
+): Promise<SuccessGalleryItem[]> {
+  await ensureSuccessGalleryTable();
+  const ids = orderedIds.filter((id) => typeof id === "string" && id.trim());
+  if (ids.length === 0) throw new Error("No success gallery order provided.");
+  for (let index = 0; index < ids.length; index += 1) {
+    await exec(`UPDATE success_gallery SET sort_order = ? WHERE id = ?`, [
+      index,
+      ids[index],
+    ]);
+  }
+  bustSuccessGalleryCaches();
+  return fetchSuccessGallery();
+}
+
+export async function deleteSuccessGalleryImage(id: string): Promise<void> {
+  await ensureSuccessGalleryTable();
+  await exec(`DELETE FROM success_gallery WHERE id = ?`, [id]);
+  bustSuccessGalleryCaches();
+}
+
 // ── Media library ────────────────────────────────────────────────────────
 
 export type MediaItem = {
@@ -681,6 +826,7 @@ const MEDIA_REFERENCE_COLUMNS: Array<{ table: string; column: string }> = [
   { table: "students", column: "profile_picture_url" },
   { table: "admins", column: "photo_url" },
   { table: "jerseys", column: "image_url" },
+  { table: "success_gallery", column: "image_url" },
   { table: "mentors", column: "photo_url" },
   { table: "mentors", column: "photo_storage_path" },
   { table: "reviews", column: "photo_url" },

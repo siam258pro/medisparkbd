@@ -35,6 +35,7 @@ const BACKUP_TABLES = [
   "homepage_courses",
   "banners",
   "jerseys",
+  "success_gallery",
   "notifications",
   "notification_reads",
   "notification_events",
