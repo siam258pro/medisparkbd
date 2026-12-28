@@ -121,7 +121,7 @@ export function LevelStates({
           <button
             type="button"
             onClick={() => void load()}
-            className="mt-6 rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+            className="mt-6 rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
           >
             Try Again
           </button>
@@ -257,7 +257,7 @@ function PaperSelection({
               <li key={entry.id}>
                 <Link
                   href={`${base}/papers/${encodeURIComponent(entry.id)}`}
-                  className="group flex items-center gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-0.5 hover:border-primary-600/60 hover:shadow-primary-900/30 active:scale-[0.99] sm:p-5"
+                  className="group flex items-center gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10 active:scale-[0.99] sm:p-5"
                 >
                   <span className="min-w-0 flex-1">
                     <span className="block text-[11px] font-bold uppercase tracking-wide text-neutral-500">
@@ -414,7 +414,7 @@ function CourseSubjectsContent({ slug }: { slug: string }) {
                 <li key={subject.id}>
                   <Link
                     href={`/dashboard/enrolled-courses/${encodeURIComponent(slug)}/subjects/${encodeURIComponent(subject.id)}`}
-                    className="group flex items-center gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-0.5 hover:border-primary-600/60 hover:shadow-primary-900/30 active:scale-[0.99] sm:p-5"
+                    className="group flex items-center gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10 active:scale-[0.99] sm:p-5"
                   >
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-600/15 text-primary-400 transition group-hover:bg-primary-600 group-hover:text-white">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5">
@@ -534,7 +534,7 @@ function SubjectSelection({
               <li key={subject.id}>
                 <Link
                   href={`/dashboard/enrolled-courses/${encodeURIComponent(slug)}/subjects/${encodeURIComponent(subject.id)}/content`}
-                  className="group flex h-full items-center gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-0.5 hover:border-primary-600/60 hover:shadow-primary-900/30 active:scale-[0.99] sm:p-5"
+                  className="group flex h-full items-center gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10 active:scale-[0.99] sm:p-5"
                 >
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-600/15 text-primary-400 transition group-hover:bg-primary-600 group-hover:text-white">
                     {subjectIcon(subject.name)}
@@ -698,7 +698,7 @@ function SubjectPapersContent({
               <li key={entry.id}>
                 <Link
                   href={`${base}/papers/${encodeURIComponent(entry.id)}`}
-                  className="group flex items-center gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-0.5 hover:border-primary-600/60 hover:shadow-primary-900/30 active:scale-[0.99] sm:p-5"
+                  className="group flex items-center gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10 active:scale-[0.99] sm:p-5"
                 >
                   <span className="min-w-0 flex-1">
                     <span className="block text-[11px] font-bold uppercase tracking-wide text-neutral-500">
@@ -846,7 +846,7 @@ function PaperChapterView({
                   <Link
                     href={`/dashboard/enrolled-courses/${encodeURIComponent(slug)}/classes/${encodeURIComponent(cls.id)}`}
                     onClick={() => recordRecentView(user, "class", cls.id)}
-                    className="group flex flex-1 items-center gap-3 rounded-xl border border-ink/10 bg-dark-900 px-3.5 py-3 transition hover:border-primary-600/50 hover:bg-ink/5"
+                    className="group flex flex-1 items-center gap-3 rounded-xl border border-ink/10 bg-dark-900 px-3.5 py-3 transition hover:border-primary-500/40 hover:bg-ink/5"
                   >
                     <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${cls.completed ? "bg-emerald-500/15 text-emerald-400" : "bg-primary-600/15 text-primary-500"}`}>
                       {cls.completed ? (
@@ -897,7 +897,7 @@ function PaperChapterView({
                   <Link
                     href={`/exam/${encodeURIComponent(exam.id)}/rules`}
                     onClick={() => recordRecentView(user, "exam", exam.id)}
-                    className="group flex flex-1 items-center gap-3 rounded-xl border border-ink/10 bg-dark-900 px-3.5 py-3 transition hover:border-primary-600/50 hover:bg-ink/5"
+                    className="group flex flex-1 items-center gap-3 rounded-xl border border-ink/10 bg-dark-900 px-3.5 py-3 transition hover:border-primary-500/40 hover:bg-ink/5"
                   >
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-violet-500/15 text-violet-400">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
@@ -996,7 +996,7 @@ function PaperChapterView({
                     <Link
                       href={`/dashboard/enrolled-courses/${encodeURIComponent(slug)}/classes/${encodeURIComponent(cls.id)}`}
                       onClick={() => recordRecentView(user, "class", cls.id)}
-                      className="group flex items-center gap-3 rounded-xl border border-ink/10 bg-dark-900 px-3.5 py-3 transition hover:border-primary-600/50 hover:bg-ink/5"
+                      className="group flex items-center gap-3 rounded-xl border border-ink/10 bg-dark-900 px-3.5 py-3 transition hover:border-primary-500/40 hover:bg-ink/5"
                     >
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-amber-400">{index + 1}</span>
                       <span className="min-w-0 flex-1">
@@ -1008,7 +1008,7 @@ function PaperChapterView({
                 ))}
                 {chapter.materials.map((m) => (
                   <li key={`arch-m-${m.id}`}>
-                    <Link href={`/dashboard/enrolled-courses/${encodeURIComponent(slug)}/materials/${encodeURIComponent(String(m.id))}`} onClick={() => recordRecentView(user, "material", String(m.id))} className="group flex items-center justify-between gap-3 rounded-xl border border-ink/10 bg-dark-900 px-3.5 py-3 transition hover:border-primary-600/50 hover:bg-ink/5">
+                    <Link href={`/dashboard/enrolled-courses/${encodeURIComponent(slug)}/materials/${encodeURIComponent(String(m.id))}`} onClick={() => recordRecentView(user, "material", String(m.id))} className="group flex items-center justify-between gap-3 rounded-xl border border-ink/10 bg-dark-900 px-3.5 py-3 transition hover:border-primary-500/40 hover:bg-ink/5">
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-semibold text-heading group-hover:text-primary-400">{m.title}</span>
                         <span className="inline-flex rounded-full bg-ink/10 px-2 py-0.5 text-[10px] font-bold text-neutral-400">{m.questionCount ?? 0} Questions</span>
@@ -1058,7 +1058,7 @@ function ContentCard({
       );
 
   return (
-    <article className="rounded-2xl border border-ink/10 bg-dark-900 shadow-lg shadow-black/20">
+    <article className="rounded-2xl border border-ink/10 bg-dark-900 shadow-sm">
       <header className="flex items-center gap-3 border-b border-ink/10 px-5 py-4">
         <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${iconClass}`}>
           <svg viewBox="0 0 24 24" fill={filledIcon ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" className="h-5 w-5" strokeLinecap="round" strokeLinejoin="round">
@@ -1090,7 +1090,7 @@ function ContentCard({
                     onClick={() => onSelect(chapter.id)}
                     className={`rounded-xl px-4 py-2 text-sm font-bold transition active:scale-[0.98] ${
                       active
-                        ? "bg-primary-600 text-white shadow-md shadow-primary-900/40 hover:bg-primary-700"
+                        ? "bg-primary-600 text-white shadow-md shadow-primary-900/25 hover:bg-primary-700"
                         : "border border-ink/15 bg-ink/5 font-semibold text-neutral-300 hover:border-primary-500/60 hover:text-heading"
                     }`}
                   >

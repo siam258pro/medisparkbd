@@ -138,7 +138,7 @@ export default function PushManager() {
   return (
     <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
       <header>
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">
+        <h2 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">
           Push Notifications
         </h2>
         <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">
@@ -170,7 +170,7 @@ export default function PushManager() {
                 className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
                   audience === value
                     ? "bg-primary-600 text-white shadow"
-                    : "border border-neutral-200 text-zinc-600 hover:border-[#93c5fd] admin-dark:border-zinc-700 admin-dark:text-zinc-300"
+                    : "border border-neutral-200 text-zinc-600 hover:border-[#f4a3ae] admin-dark:border-zinc-700 admin-dark:text-zinc-300"
                 }`}
               >
                 {label}

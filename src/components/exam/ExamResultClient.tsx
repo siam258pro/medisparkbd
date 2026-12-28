@@ -362,7 +362,7 @@ export default function ExamResultClient({
         <button
           type="button"
           onClick={() => setShowSheet(true)}
-          className="w-full rounded-xl bg-primary-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-500 active:scale-[0.98] sm:w-auto"
+          className="w-full rounded-xl bg-primary-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-500 active:scale-[0.98] sm:w-auto"
         >
           View Answer Sheet
         </button>

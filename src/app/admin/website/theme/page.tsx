@@ -18,8 +18,8 @@ type ThemeSettings = {
   themeMode: ThemeMode;
 };
 
-const DEFAULT_PRIMARY = "#e50914";
-const DEFAULT_SECONDARY = "#3b82f6";
+const DEFAULT_PRIMARY = "#d61532";
+const DEFAULT_SECONDARY = "#c8102e";
 
 const BUTTON_STYLE_OPTIONS: { value: ButtonStyle; label: string; hint: string }[] = [
   { value: "default", label: "Default", hint: "Follows the border radius setting" },
@@ -158,19 +158,19 @@ export default function ThemeAppearancePage() {
   }
 
   const inputClass =
-    "mt-1 w-full rounded-xl border border-ink/10 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3.5 py-2.5 text-sm text-[#0b1e3a] outline-none transition placeholder:text-slate-500 admin-dark:text-white admin-dark:placeholder:text-slate-400 focus:border-[#2f6bce]/60";
+    "mt-1 w-full rounded-xl border border-ink/10 bg-[#fafafa] admin-dark:bg-[#17171a] px-3.5 py-2.5 text-sm text-[#111113] outline-none transition placeholder:text-slate-500 admin-dark:text-white admin-dark:placeholder:text-slate-400 focus:border-[#c8102e]/60";
 
   const effectivePrimary = settings?.primaryColor || DEFAULT_PRIMARY;
   const effectiveSecondary = settings?.secondaryColor || DEFAULT_SECONDARY;
 
   return (
-    <main className="flex-1 bg-[#f1f5f9] admin-dark:bg-[#0a162e]">
-      <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <main className="flex-1 bg-[#f6f6f8] admin-dark:bg-[#09090b]">
+      <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
         <header>
           <p className="text-xs font-bold uppercase tracking-widest text-primary-500">
             Admin Panel — Website
           </p>
-          <h1 className="mt-2 text-3xl font-extrabold text-[#0b1e3a] admin-dark:text-white">
+          <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#111113] admin-dark:text-white">
             Theme &amp; Appearance
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">
@@ -187,8 +187,8 @@ export default function ThemeAppearancePage() {
         ) : (
           <>
             {/* Colors */}
-            <section className="mt-8 rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6">
-              <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Colors</h2>
+            <section className="mt-8 rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6">
+              <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Colors</h2>
               <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
                 Pick a base color — lighter and darker shades are generated
                 automatically across the website.
@@ -207,7 +207,7 @@ export default function ThemeAppearancePage() {
                         patch({ primaryColor: e.target.value.toLowerCase() })
                       }
                       aria-label="Primary color"
-                      className="h-11 w-14 cursor-pointer rounded-lg border border-ink/10 bg-[#f8fbff] admin-dark:bg-[#0f2547] p-1"
+                      className="h-11 w-14 cursor-pointer rounded-lg border border-ink/10 bg-[#fafafa] admin-dark:bg-[#17171a] p-1"
                     />
                     <input
                       type="text"
@@ -227,9 +227,9 @@ export default function ThemeAppearancePage() {
                   <button
                     type="button"
                     onClick={() => patch({ primaryColor: "" })}
-                    className="mt-2 text-xs font-medium text-slate-500 transition hover:text-[#0b1e3a] admin-dark:text-slate-400 admin-dark:hover:text-white"
+                    className="mt-2 text-xs font-medium text-slate-500 transition hover:text-[#111113] admin-dark:text-slate-400 admin-dark:hover:text-white"
                   >
-                    Reset to default red
+                    Reset to default crimson
                   </button>
                 </div>
 
@@ -245,7 +245,7 @@ export default function ThemeAppearancePage() {
                         patch({ secondaryColor: e.target.value.toLowerCase() })
                       }
                       aria-label="Secondary color"
-                      className="h-11 w-14 cursor-pointer rounded-lg border border-ink/10 bg-[#f8fbff] admin-dark:bg-[#0f2547] p-1"
+                      className="h-11 w-14 cursor-pointer rounded-lg border border-ink/10 bg-[#fafafa] admin-dark:bg-[#17171a] p-1"
                     />
                     <input
                       type="text"
@@ -265,15 +265,15 @@ export default function ThemeAppearancePage() {
                   <button
                     type="button"
                     onClick={() => patch({ secondaryColor: "" })}
-                    className="mt-2 text-xs font-medium text-slate-500 transition hover:text-[#0b1e3a] admin-dark:text-slate-400 admin-dark:hover:text-white"
+                    className="mt-2 text-xs font-medium text-slate-500 transition hover:text-[#111113] admin-dark:text-slate-400 admin-dark:hover:text-white"
                   >
-                    Reset to default blue
+                    Reset to default crimson
                   </button>
                 </div>
               </div>
 
               {/* Live preview strip */}
-              <div className="mt-6 flex items-center gap-3 rounded-xl border border-ink/10 bg-[#f8fbff] admin-dark:bg-[#0f2547] p-4">
+              <div className="mt-6 flex items-center gap-3 rounded-xl border border-ink/10 bg-[#fafafa] admin-dark:bg-[#17171a] p-4">
                 <span className="text-xs font-medium text-slate-500 admin-dark:text-slate-400">
                   Preview:
                 </span>
@@ -303,8 +303,8 @@ export default function ThemeAppearancePage() {
             </section>
 
             {/* Button style */}
-            <section className="mt-6 rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6">
-              <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Button Style</h2>
+            <section className="mt-6 rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6">
+              <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Button Style</h2>
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
                 {BUTTON_STYLE_OPTIONS.map((option) => (
                   <label
@@ -312,7 +312,7 @@ export default function ThemeAppearancePage() {
                     className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 transition ${
                       settings.buttonStyle === option.value
                         ? "border-primary-500/60 bg-primary-600/10"
-                        : "border-ink/10 bg-[#f8fbff] admin-dark:bg-[#0f2547] hover:border-primary-500/40"
+                        : "border-ink/10 bg-[#fafafa] admin-dark:bg-[#17171a] hover:border-primary-500/40"
                     }`}
                   >
                     <input
@@ -323,7 +323,7 @@ export default function ThemeAppearancePage() {
                       className="mt-1 h-4 w-4 shrink-0 accent-primary-600"
                     />
                     <span>
-                      <span className="block text-sm font-semibold text-[#0b1e3a] admin-dark:text-white">
+                      <span className="block text-sm font-semibold text-[#111113] admin-dark:text-white">
                         {option.label}
                       </span>
                       <span className="mt-0.5 block text-xs text-slate-500 admin-dark:text-slate-400">
@@ -336,8 +336,8 @@ export default function ThemeAppearancePage() {
             </section>
 
             {/* Border radius */}
-            <section className="mt-6 rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6">
-              <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Border Radius</h2>
+            <section className="mt-6 rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6">
+              <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Border Radius</h2>
               <div className="mt-4 grid gap-3 sm:grid-cols-4">
                 {RADIUS_OPTIONS.map((option) => (
                   <label
@@ -345,7 +345,7 @@ export default function ThemeAppearancePage() {
                     className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 transition ${
                       settings.borderRadius === option.value
                         ? "border-primary-500/60 bg-primary-600/10"
-                        : "border-ink/10 bg-[#f8fbff] admin-dark:bg-[#0f2547] hover:border-primary-500/40"
+                        : "border-ink/10 bg-[#fafafa] admin-dark:bg-[#17171a] hover:border-primary-500/40"
                     }`}
                   >
                     <input
@@ -356,7 +356,7 @@ export default function ThemeAppearancePage() {
                       className="mt-1 h-4 w-4 shrink-0 accent-primary-600"
                     />
                     <span>
-                      <span className="block text-sm font-semibold text-[#0b1e3a] admin-dark:text-white">
+                      <span className="block text-sm font-semibold text-[#111113] admin-dark:text-white">
                         {option.label}
                       </span>
                       <span className="mt-0.5 block text-xs text-slate-500 admin-dark:text-slate-400">
@@ -369,17 +369,17 @@ export default function ThemeAppearancePage() {
             </section>
 
             {/* Light / Dark — SINGLE toggle */}
-            <section className="mt-6 rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6">
-              <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">
+            <section className="mt-6 rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6">
+              <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">
                 Website Theme Mode
               </h2>
               <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
                 The default mode for visitors. Visitors can still switch modes
                 with the website theme toggle.
               </p>
-              <div className="mt-4 flex items-center justify-between gap-4 rounded-xl border border-ink/10 bg-[#f8fbff] p-4 admin-dark:bg-[#0f2547] admin-dark:border-[#1e3a65]">
+              <div className="mt-4 flex items-center justify-between gap-4 rounded-xl border border-ink/10 bg-[#fafafa] p-4 admin-dark:bg-[#17171a] admin-dark:border-[#2a2a2f]">
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-[#0b1e3a] admin-dark:text-white">
+                  <p className="text-sm font-semibold text-[#111113] admin-dark:text-white">
                     {settings.themeMode === "dark" ? "Dark Mode" : "Light Mode"} active
                   </p>
                   <p className="mt-0.5 text-xs text-slate-500 admin-dark:text-slate-400">
@@ -393,11 +393,11 @@ export default function ThemeAppearancePage() {
                   onClick={() => patch({ themeMode: settings.themeMode === "dark" ? "light" : "dark" })}
                   aria-label={settings.themeMode === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
                   title={settings.themeMode === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
-                  className="relative flex h-10 w-[4.25rem] shrink-0 items-center rounded-xl border border-[#dbeafe] bg-[#f8fbff] p-1 transition-colors duration-300 hover:border-[#93c5fd] admin-dark:border-[#1e3a65] admin-dark:bg-[#132a4f] admin-dark:hover:border-[#2f5aa0]"
+                  className="relative flex h-10 w-[4.25rem] shrink-0 items-center rounded-xl border border-[#eaeaea] bg-[#fafafa] p-1 transition-colors duration-300 hover:border-[#f4a3ae] admin-dark:border-[#2a2a2f] admin-dark:bg-[#1f1f23] admin-dark:hover:border-[#d61532]"
                 >
                   <span
                     aria-hidden
-                    className={`absolute top-1 h-8 w-8 rounded-lg bg-[#1a3a78] shadow-md shadow-[#0b1e3a]/20 transition-all duration-300 admin-dark:bg-[#234e9f] ${settings.themeMode === "dark" ? "left-[2.15rem]" : "left-1"}`}
+                    className={`absolute top-1 h-8 w-8 rounded-lg bg-[#c8102e] shadow-md shadow-[#111113]/20 transition-all duration-300 admin-dark:bg-[#d61532] ${settings.themeMode === "dark" ? "left-[2.15rem]" : "left-1"}`}
                   />
                   <span
                     aria-hidden

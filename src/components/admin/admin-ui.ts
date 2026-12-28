@@ -352,27 +352,27 @@ export const noticeClass = (notice: Notice): string =>
       : "border-red-500/30 bg-red-500/10 text-red-600 admin-dark:text-red-400"
   }`;
 
-// Unified Premium Navy Smart Card — white surface, subtle blue border/shadow, navy icons
+// Unified SaaS card — clean surface, subtle border, gentle elevation.
 export const cardClass =
-  "rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#1e3a78]/5 transition-all duration-200 hover:border-[#bfdbfe] hover:shadow-md hover:shadow-[#1e3a78]/10 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] admin-dark:shadow-black/20 admin-dark:hover:border-[#2f5aa0]";
+  "rounded-2xl border border-[var(--admin-card-border)] bg-[var(--admin-card)] shadow-sm shadow-black/[0.03] transition-all duration-200 hover:border-primary-500/30 hover:shadow-md hover:shadow-[#c8102e]/[0.07]";
 
 export const inputClass =
-  "w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#2f6bce] focus:ring-2 focus:ring-[#2f6bce]/15 admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-[#e0e8f8] admin-dark:placeholder:text-slate-500 admin-dark:focus:border-[#3b82f6]";
+  "w-full rounded-xl border border-[var(--admin-input-border)] bg-[var(--admin-input-bg)] px-3.5 py-2.5 text-sm text-[var(--admin-text)] outline-none transition placeholder:text-neutral-500 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/15";
 
 export const labelClass =
-  "mb-1.5 block text-[11px] font-bold uppercase tracking-widest text-slate-500 admin-dark:text-[#8da0c0]";
+  "mb-1.5 block text-[11px] font-bold uppercase tracking-widest text-neutral-500 admin-dark:text-neutral-400";
 
 export const buttonPrimaryClass =
-  "rounded-xl bg-[#1a3a78] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-[#0b1e3a]/20 transition hover:bg-[#123060] hover:shadow-lg hover:shadow-[#0b1e3a]/25 active:scale-[0.98] active:bg-[#0e244a] disabled:cursor-not-allowed disabled:opacity-50 admin-dark:bg-[#234e9f] admin-dark:hover:bg-[#2f65c8] admin-dark:shadow-black/30";
+  "rounded-xl bg-primary-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary-900/20 transition hover:bg-primary-700 hover:shadow-lg hover:shadow-primary-900/25 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
 
 export const buttonSecondaryClass =
-  "rounded-xl border border-[#bfdbfe] bg-[#eff6ff] px-4 py-2 text-xs font-bold text-[#1a3a78] transition hover:border-[#93c5fd] hover:bg-[#dbeafe] hover:text-[#123060] active:bg-[#bfdbfe] admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-[#93c5fd] admin-dark:hover:border-[#2f5aa0] admin-dark:hover:bg-[#132a4f]";
+  "rounded-xl border border-[var(--admin-card-border)] bg-[var(--admin-bg-soft)] px-4 py-2 text-xs font-semibold text-[var(--admin-text)] transition hover:border-primary-500/40 hover:bg-primary-500/5 active:scale-[0.98]";
 
 export const buttonDangerClass =
-  "flex h-8 w-8 items-center justify-center rounded-lg border border-[#fecaca] bg-[#fef2f2] text-red-600 transition hover:border-red-300 hover:bg-red-50 hover:text-red-700 admin-dark:border-[#7f1d1d]/50 admin-dark:bg-red-500/10 admin-dark:text-red-400 admin-dark:hover:bg-red-500/20";
+  "flex h-8 w-8 items-center justify-center rounded-lg border border-red-200 bg-red-50 text-red-600 transition hover:border-red-300 hover:bg-red-100 hover:text-red-700 admin-dark:border-red-500/25 admin-dark:bg-red-500/10 admin-dark:text-red-400 admin-dark:hover:bg-red-500/20";
 
 export const badgeClass =
-  "inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold tracking-wide";
+  "inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-wide";
 
 export const badgeSuccessClass =
   "border-emerald-200 bg-emerald-50 text-emerald-700 admin-dark:border-emerald-500/20 admin-dark:bg-emerald-500/10 admin-dark:text-emerald-400";
@@ -381,13 +381,13 @@ export const badgeWarningClass =
   "border-amber-200 bg-amber-50 text-amber-700 admin-dark:border-amber-500/20 admin-dark:bg-amber-500/10 admin-dark:text-amber-400";
 
 export const badgeInfoClass =
-  "border-[#bfdbfe] bg-[#eff6ff] text-[#1a3a78] admin-dark:border-[#1e3a65] admin-dark:bg-[#1e3a65]/50 admin-dark:text-[#93c5fd]";
+  "border-primary-200 bg-primary-50 text-primary-700 admin-dark:border-primary-500/25 admin-dark:bg-primary-500/10 admin-dark:text-primary-300";
 
 export const badgeDangerClass =
   "border-red-200 bg-red-50 text-red-700 admin-dark:border-red-500/20 admin-dark:bg-red-500/10 admin-dark:text-red-400";
 
 export const tableHeaderClass =
-  "bg-[#f8fbff] text-[#1a3a78] admin-dark:bg-[#0f2547] admin-dark:text-[#93c5fd]";
+  "bg-[var(--admin-bg-soft)] text-[var(--admin-muted)]";
 
 export const tableRowClass =
-  "border-b border-[#eef4ff] transition hover:bg-[#f8fbff] admin-dark:border-[#1e3a65]/50 admin-dark:hover:bg-[#132a4f]/50";
+  "border-b border-[var(--admin-card-border)] transition hover:bg-[var(--admin-bg-soft)]";

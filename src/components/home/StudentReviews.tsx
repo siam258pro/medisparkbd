@@ -226,12 +226,12 @@ export default  function StudentReviews({
 
   return (
     <section id="reviews" className="scroll-mt-24 border-t border-ink/5 bg-dark-950">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <SectionHeading icon={ReviewIcon}>Student&apos;s Review About MediSpark</SectionHeading>
 
         {/* Overall rating — always calculated from the actual submitted ratings. */}
         {reviews.length > 0 && (
-          <div className="mx-auto mt-6 flex w-fit items-center gap-3 rounded-2xl border border-ink/10 bg-dark-900 px-5 py-3 shadow-lg shadow-black/20">
+          <div className="mx-auto mt-6 flex w-fit items-center gap-3 rounded-2xl border border-ink/10 bg-dark-900 px-5 py-3 shadow-sm">
             <RatingStars rating={Math.round(averageRating)} />
             <p className="text-sm text-neutral-300">
               <span className="font-extrabold text-heading">
@@ -244,7 +244,7 @@ export default  function StudentReviews({
         )}
 
         {/* Student submission — real account info only. */}
-        <div className="mx-auto mt-8 max-w-3xl rounded-2xl border border-ink/10 bg-dark-900 p-6 shadow-lg shadow-black/20">
+        <div className="mx-auto mt-8 max-w-3xl rounded-2xl border border-ink/10 bg-dark-900 p-6 shadow-sm">
           {formLoading ? (
             <p className="py-2 text-center text-sm text-neutral-500">
               Loading review form…
@@ -258,7 +258,7 @@ export default  function StudentReviews({
               </p>
               <Link
                 href={`/login?next=${encodeURIComponent("/#reviews")}`}
-                className="mt-4 inline-block rounded-xl bg-primary-600 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+                className="mt-4 inline-block rounded-xl bg-primary-600 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
               >
                 Sign In to Write a Review
               </Link>
@@ -271,7 +271,7 @@ export default  function StudentReviews({
               </p>
               <Link
                 href={`/register?next=${encodeURIComponent("/#reviews")}`}
-                className="mt-4 inline-block rounded-xl bg-primary-600 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+                className="mt-4 inline-block rounded-xl bg-primary-600 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
               >
                 Complete Registration
               </Link>
@@ -335,7 +335,7 @@ export default  function StudentReviews({
               <button
                 type="submit"
                 disabled={submitting}
-                className="mt-4 rounded-xl bg-primary-600 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+                className="mt-4 rounded-xl bg-primary-600 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {submitting
                   ? "Submitting…"
@@ -355,7 +355,7 @@ export default  function StudentReviews({
                 return (
                   <article
                     key={review.id}
-                    className="flex h-full flex-col rounded-2xl border border-ink/10 bg-dark-900 p-6 shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-primary-600/50 hover:shadow-primary-900/20"
+                    className="flex h-full flex-col rounded-2xl border border-ink/10 bg-dark-900 p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary-500/40"
                   >
                     <div className="flex items-center gap-3">
                       <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-ink/10 bg-dark-800">

@@ -418,14 +418,14 @@ export default function FaqManager({
   }
 
   const inputClass =
-    "mt-1 w-full rounded-xl border border-ink/10 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3.5 py-2.5 text-sm text-[#0b1e3a] outline-none transition placeholder:text-slate-500 admin-dark:text-white admin-dark:placeholder:text-slate-400 focus:border-[#2f6bce]/60";
+    "mt-1 w-full rounded-xl border border-ink/10 bg-[#fafafa] admin-dark:bg-[#17171a] px-3.5 py-2.5 text-sm text-[#111113] outline-none transition placeholder:text-slate-500 admin-dark:text-white admin-dark:placeholder:text-slate-400 focus:border-[#c8102e]/60";
   const iconButtonClass =
-    "flex h-8 items-center justify-center gap-1 rounded-lg border border-ink/15 px-2 text-[11px] font-semibold text-slate-500 transition hover:border-[#93c5fd] hover:text-[#0b1e3a] admin-dark:text-slate-400 admin-dark:hover:text-white disabled:cursor-not-allowed disabled:opacity-30";
+    "flex h-8 items-center justify-center gap-1 rounded-lg border border-ink/15 px-2 text-[11px] font-semibold text-slate-500 transition hover:border-[#f4a3ae] hover:text-[#111113] admin-dark:text-slate-400 admin-dark:hover:text-white disabled:cursor-not-allowed disabled:opacity-30";
 
   const deleteTarget = faqs?.find((faq) => faq.id === deleteTargetId) ?? null;
 
   return (
-    <main className="flex-1 bg-[#f1f5f9] admin-dark:bg-[#0a162e]">
+    <main className="flex-1 bg-[#f6f6f8] admin-dark:bg-[#09090b]">
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
         {/* Header */}
         <header className="flex flex-wrap items-end justify-between gap-4">
@@ -433,7 +433,7 @@ export default function FaqManager({
             <p className="text-xs font-bold uppercase tracking-widest text-primary-500">
               Admin Panel — Content
             </p>
-            <h1 className="mt-2 text-3xl font-extrabold text-[#0b1e3a] admin-dark:text-white">
+            <h1 className="mt-2 text-3xl font-extrabold text-[#111113] admin-dark:text-white">
               FAQ Management
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">
@@ -484,7 +484,7 @@ export default function FaqManager({
             </div>
 
             {/* FAQ table */}
-            <section className="mt-5 overflow-hidden rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]">
+            <section className="mt-5 overflow-hidden rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]">
               <div className="hidden grid-cols-[24px_1fr_110px_150px_70px_170px_190px] items-center gap-3 border-b border-ink/10 px-4 py-3 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 admin-dark:text-slate-400 lg:grid">
                 <span />
                 <span>Question</span>
@@ -514,7 +514,7 @@ export default function FaqManager({
                         onDragOver={(event) => event.preventDefault()}
                         onDrop={() => handleDrop(globalIndex)}
                         className={`grid grid-cols-1 items-center gap-3 border-b border-ink/5 px-4 py-4 transition last:border-b-0 lg:grid-cols-[24px_1fr_110px_150px_70px_170px_190px] ${
-                          live ? "bg-white admin-dark:bg-[#112544]" : "bg-[#f1f5f9] admin-dark:bg-[#0a162e]/60 opacity-70"
+                          live ? "bg-white admin-dark:bg-[#141416]" : "bg-[#f6f6f8] admin-dark:bg-[#09090b]/60 opacity-70"
                         } ${dragIndex === globalIndex ? "opacity-40" : ""}`}
                       >
                         <span
@@ -526,7 +526,7 @@ export default function FaqManager({
                         </span>
 
                         <span className="min-w-0">
-                          <span className="block break-words text-sm font-bold text-[#0b1e3a] admin-dark:text-white">
+                          <span className="block break-words text-sm font-bold text-[#111113] admin-dark:text-white">
                             {faq.question}
                           </span>
                           <span className="mt-0.5 block truncate text-xs text-slate-500 admin-dark:text-slate-400">
@@ -671,8 +671,8 @@ export default function FaqManager({
             if (event.target === event.currentTarget) setDraft(null);
           }}
         >
-          <div className="mx-auto my-4 max-w-2xl rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6 shadow-2xl">
-            <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">
+          <div className="mx-auto my-4 max-w-2xl rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6 shadow-2xl">
+            <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">
               {draft.id ? "Edit FAQ" : "Add FAQ"}
             </h2>
 
@@ -711,7 +711,7 @@ export default function FaqManager({
                       className={`rounded-xl border px-4 py-2 text-xs font-bold transition ${
                         draft.answerType === type
                           ? "border-primary-500 bg-primary-600/15 text-primary-700 admin-dark:text-primary-400"
-                          : "border-ink/15 text-slate-500 hover:text-[#0b1e3a] admin-dark:text-slate-400 admin-dark:hover:text-white"
+                          : "border-ink/15 text-slate-500 hover:text-[#111113] admin-dark:text-slate-400 admin-dark:hover:text-white"
                       }`}
                     >
                       {ANSWER_TYPE_LABELS[type]}
@@ -727,7 +727,7 @@ export default function FaqManager({
                 <span className="text-xs font-semibold text-slate-500 admin-dark:text-slate-400">
                   Text Answer
                 </span>
-                <div className="mt-2 flex flex-wrap gap-1 rounded-t-xl border border-ink/10 border-b-0 bg-[#f8fbff] admin-dark:bg-[#0f2547] p-2">
+                <div className="mt-2 flex flex-wrap gap-1 rounded-t-xl border border-ink/10 border-b-0 bg-[#fafafa] admin-dark:bg-[#17171a] p-2">
                   {(
                     [
                       ["bold", "B", "font-bold"],
@@ -746,7 +746,7 @@ export default function FaqManager({
                         const [cmd, val] = command.split(":");
                         exec(cmd, val);
                       }}
-                      className="rounded-lg border border-ink/10 px-2.5 py-1 text-xs font-semibold text-slate-600 transition hover:border-[#93c5fd] hover:text-[#1a3a78] admin-dark:text-slate-300 admin-dark:hover:text-white"
+                      className="rounded-lg border border-ink/10 px-2.5 py-1 text-xs font-semibold text-slate-600 transition hover:border-[#f4a3ae] hover:text-[#c8102e] admin-dark:text-slate-300 admin-dark:hover:text-white"
                     >
                       {label}
                     </button>
@@ -760,7 +760,7 @@ export default function FaqManager({
                         exec("createLink", href);
                       }
                     }}
-                      className="rounded-lg border border-ink/10 px-2.5 py-1 text-xs font-semibold text-slate-600 transition hover:border-[#93c5fd] hover:text-[#1a3a78] admin-dark:text-slate-300 admin-dark:hover:text-white"
+                      className="rounded-lg border border-ink/10 px-2.5 py-1 text-xs font-semibold text-slate-600 transition hover:border-[#f4a3ae] hover:text-[#c8102e] admin-dark:text-slate-300 admin-dark:hover:text-white"
                   >
                     Link
                   </button>
@@ -782,7 +782,7 @@ export default function FaqManager({
                         : prev,
                     )
                   }
-                  className="prose-invert min-h-[120px] rounded-b-xl border border-ink/10 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3.5 py-3 text-sm leading-relaxed text-slate-800 outline-none transition admin-dark:text-zinc-200 focus:border-[#2f6bce]/60 [&_a]:text-primary-400 [&_a]:underline [&_h2]:text-lg [&_h2]:font-bold [&_h3]:text-base [&_h3]:font-bold [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mb-2 [&_ul]:list-disc [&_ul]:pl-5"
+                  className="prose-invert min-h-[120px] rounded-b-xl border border-ink/10 bg-[#fafafa] admin-dark:bg-[#17171a] px-3.5 py-3 text-sm leading-relaxed text-slate-800 outline-none transition admin-dark:text-zinc-200 focus:border-[#c8102e]/60 [&_a]:text-primary-400 [&_a]:underline [&_h2]:text-lg [&_h2]:font-bold [&_h3]:text-base [&_h3]:font-bold [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mb-2 [&_ul]:list-disc [&_ul]:pl-5"
                 />
               </div>
             )}
@@ -855,7 +855,7 @@ export default function FaqManager({
                 type="button"
                 onClick={() => setDraft(null)}
                 disabled={busy}
-                className="rounded-xl px-4 py-2.5 text-sm font-medium text-slate-500 transition hover:text-[#0b1e3a] admin-dark:text-slate-400 admin-dark:hover:text-white"
+                className="rounded-xl px-4 py-2.5 text-sm font-medium text-slate-500 transition hover:text-[#111113] admin-dark:text-slate-400 admin-dark:hover:text-white"
               >
                 Cancel
               </button>
@@ -883,10 +883,10 @@ export default function FaqManager({
             if (event.target === event.currentTarget) setPreviewFaq(null);
           }}
         >
-          <div className="max-h-full w-full max-w-2xl overflow-y-auto rounded-2xl border border-ink/10 bg-[#f1f5f9] admin-dark:bg-[#0a162e] p-2 shadow-2xl">
-            <div className="rounded-2xl border border-primary-600/50 bg-white admin-dark:bg-[#112544] shadow-lg shadow-black/20">
+          <div className="max-h-full w-full max-w-2xl overflow-y-auto rounded-2xl border border-ink/10 bg-[#f6f6f8] admin-dark:bg-[#09090b] p-2 shadow-2xl">
+            <div className="rounded-2xl border border-primary-600/50 bg-white admin-dark:bg-[#141416] shadow-lg shadow-black/20">
               <div className="flex items-center justify-between gap-4 px-5 py-4 text-left">
-                <span className="font-semibold text-[#0b1e3a] admin-dark:text-white">
+                <span className="font-semibold text-[#111113] admin-dark:text-white">
                   {previewFaq.question}
                 </span>
                 <svg
@@ -916,7 +916,7 @@ export default function FaqManager({
             <button
               type="button"
               onClick={() => setPreviewFaq(null)}
-              className="mx-auto mt-3 block rounded-xl border border-ink/15 px-5 py-2.5 text-sm font-semibold text-neutral-300 transition hover:border-[#93c5fd] hover:text-white"
+              className="mx-auto mt-3 block rounded-xl border border-ink/15 px-5 py-2.5 text-sm font-semibold text-neutral-300 transition hover:border-[#f4a3ae] hover:text-white"
             >
               Close Preview
             </button>

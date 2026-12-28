@@ -40,11 +40,11 @@ export default function FormatExamsPage({
   return (
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-        <Link href="/admin/course-content-control" className="font-semibold text-slate-500 transition hover:text-[#1a3a78] admin-dark:text-slate-400 admin-dark:hover:text-white">
+        <Link href="/admin/course-content-control" className="font-semibold text-slate-500 transition hover:text-[#c8102e] admin-dark:text-slate-400 admin-dark:hover:text-white">
           Course Content Control
         </Link>
         <span className="text-slate-400 admin-dark:text-slate-500">/</span>
-        <Link href={base} className="font-semibold capitalize text-slate-500 transition hover:text-[#1a3a78] admin-dark:text-slate-400 admin-dark:hover:text-white">
+        <Link href={base} className="font-semibold capitalize text-slate-500 transition hover:text-[#c8102e] admin-dark:text-slate-400 admin-dark:hover:text-white">
           {courseName}
         </Link>
       </div>

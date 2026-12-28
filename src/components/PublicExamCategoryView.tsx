@@ -282,7 +282,7 @@ export default function PublicExamCategoryView({
       <div
         role="tablist"
         aria-label="Exam type"
-        className="mt-6 grid grid-cols-2 gap-1 rounded-2xl border border-ink/10 bg-dark-900 p-1.5 shadow-lg shadow-black/20 sm:mx-auto sm:max-w-xl"
+        className="mt-6 grid grid-cols-2 gap-1 rounded-2xl border border-ink/10 bg-dark-900 p-1.5 shadow-sm sm:mx-auto sm:max-w-xl"
       >
         <button
           type="button"
@@ -392,7 +392,7 @@ export default function PublicExamCategoryView({
                   key={item.key}
                   type="button"
                   onClick={() => setSubject(item.key)}
-                  className="group relative flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 p-6 text-left shadow-lg shadow-black/20 transform-gpu transition duration-150 ease-out hover:-translate-y-1 hover:border-primary-600/60 hover:shadow-primary-900/30 active:scale-[0.99] touch-manipulation"
+                  className="group relative flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 p-6 text-left shadow-sm transform-gpu transition duration-150 ease-out hover:-translate-y-1 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10 active:scale-[0.99] touch-manipulation"
                 >
                   <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary-600/10 blur-3xl transition duration-150 ease-out group-hover:bg-primary-600/20" />
                   <div className="pointer-events-none absolute inset-0 bg-medical-dots opacity-30" />
@@ -408,7 +408,7 @@ export default function PublicExamCategoryView({
                     {item.count} practice exam{item.count === 1 ? "" : "s"}
                   </p>
                   <div className="relative mt-auto pt-6">
-                    <span className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-primary-900/40 transition duration-150 ease-out group-hover:bg-primary-700">
+                    <span className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-primary-900/25 transition duration-150 ease-out group-hover:bg-primary-700">
                       Explore Exams
                       <span aria-hidden="true">→</span>
                     </span>

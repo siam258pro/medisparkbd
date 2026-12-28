@@ -156,7 +156,7 @@ export function ControlCourseCard({
   return (
     <Link
       href={`/admin/enrollment-control/course/${encodeURIComponent(course.slug)}?kind=${kind}`}
-      className="group flex min-h-[84px] items-center gap-3 rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-4 shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-0.5 hover:border-primary-600/60 hover:shadow-primary-900/30 sm:p-5"
+      className="group flex min-h-[84px] items-center gap-3 rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-4 shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-0.5 hover:border-primary-600/60 hover:shadow-primary-900/30 sm:p-5"
     >
       <span
         aria-hidden
@@ -165,7 +165,7 @@ export function ControlCourseCard({
         {kind === "paid" ? "💳" : "🆓"}
       </span>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-extrabold text-[#0b1e3a] transition group-hover:text-[#1a3a78] admin-dark:text-white admin-dark:group-hover:text-[#93c5fd] sm:text-base">
+        <p className="truncate text-sm font-extrabold text-[#111113] transition group-hover:text-[#c8102e] admin-dark:text-white admin-dark:group-hover:text-[#f4a3ae] sm:text-base">
           {course.name}
         </p>
         <p className="truncate text-[11px] text-slate-500 admin-dark:text-slate-400">

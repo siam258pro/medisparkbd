@@ -129,7 +129,7 @@ export default function PapersPage() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-extrabold text-[#0b1e3a] admin-dark:text-white">Papers &amp; Materials</h1>
+        <h1 className="text-2xl font-extrabold text-[#111113] admin-dark:text-white">Papers &amp; Materials</h1>
         <p className="mt-1 text-sm text-slate-500 admin-dark:text-slate-400">
           Manage ১ম/২য় পত্র per subject, assign chapters to papers and manage PDF/materials per chapter.
         </p>
@@ -230,7 +230,7 @@ function PapersManager({
 
   return (
     <section className={cardClass}>
-      <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Papers</h2>
+      <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Papers</h2>
 
       <div className="mt-4 flex flex-wrap items-end gap-3">
         <label className="block flex-1 min-w-[200px]">
@@ -260,9 +260,9 @@ function PapersManager({
 
       <ul className="mt-5 space-y-2.5">
         {papers.map((paper, index) => (
-          <li key={paper.id} className="rounded-xl border border-ink/10 bg-[#f1f5f9] admin-dark:bg-[#0a162e]/60 p-3.5">
+          <li key={paper.id} className="rounded-xl border border-ink/10 bg-[#f6f6f8] admin-dark:bg-[#09090b]/60 p-3.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm font-bold text-[#0b1e3a] admin-dark:text-white">{index + 1}. {paper.name}</span>
+              <span className="text-sm font-bold text-[#111113] admin-dark:text-white">{index + 1}. {paper.name}</span>
               <span className="rounded-full bg-ink/10 px-2 py-0.5 text-[10px] font-bold uppercase text-slate-500 admin-dark:text-slate-400">
                 {paper.kind}
               </span>
@@ -304,7 +304,7 @@ function PapersManager({
                           });
                           if (ok) await reload();
                         }}
-                        className="rounded-lg border border-ink/15 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-2 py-1 text-xs text-[#0b1e3a] admin-dark:text-white"
+                        className="rounded-lg border border-ink/15 bg-[#fafafa] admin-dark:bg-[#17171a] px-2 py-1 text-xs text-[#111113] admin-dark:text-white"
                       >
                         <option value="">— Not assigned —</option>
                         {papers.map((option) => (
@@ -410,7 +410,7 @@ function MaterialsManager({
 
   return (
     <section className={cardClass}>
-      <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Materials</h2>
+      <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Materials</h2>
 
       <label className={`${labelClass} mt-4 block`}>
         Chapter
@@ -469,7 +469,7 @@ function MaterialsManager({
                 <li className="text-sm text-slate-500 admin-dark:text-slate-400">No materials for this chapter yet.</li>
               )}
               {materials.map((material, index) => (
-                <li key={material.id} className="flex items-center gap-3 rounded-xl border border-ink/10 bg-[#f1f5f9] admin-dark:bg-[#0a162e]/60 px-3.5 py-2.5">
+                <li key={material.id} className="flex items-center gap-3 rounded-xl border border-ink/10 bg-[#f6f6f8] admin-dark:bg-[#09090b]/60 px-3.5 py-2.5">
                   <span className="min-w-0 flex-1 truncate text-sm text-slate-700 admin-dark:text-slate-200">
                     {index + 1}. {material.title}{" "}
                     <span className="inline-flex items-center rounded-full bg-primary-600/15 px-2 py-0.5 text-[10px] font-bold text-primary-400">{material.questionCount ?? 0} Questions</span>{" "}

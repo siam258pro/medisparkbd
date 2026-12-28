@@ -184,7 +184,7 @@ export default function TimerSelectionPage({
     <main className="flex-1 bg-dark-950">
       <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         {/* Exam header */}
-        <div className="overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-lg shadow-black/20">
+        <div className="overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-sm">
           <div className="relative h-36 w-full bg-gradient-to-br from-primary-600/30 via-dark-900 to-dark-950 sm:h-48">
             {exam.bannerUrl ? (
               // eslint-disable-next-line @next/next/no-img-element

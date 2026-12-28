@@ -182,7 +182,7 @@ export default function CouponsPage() {
   return (
     <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
       <header>
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">Coupons</h2>
+        <h2 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">Coupons</h2>
         <p className="mt-1.5 text-sm text-slate-500 admin-dark:text-slate-400">
           Discount codes validated at checkout.
         </p>
@@ -257,7 +257,7 @@ export default function CouponsPage() {
         {(coupons ?? []).map((coupon) => (
           <li key={coupon.code} className={`${cardClass} flex flex-wrap items-center gap-3 px-4 py-3`}>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-extrabold text-[#0b1e3a] admin-dark:text-zinc-100">{coupon.code}</span>
+              <span className="block truncate text-sm font-extrabold text-[#111113] admin-dark:text-zinc-100">{coupon.code}</span>
               <span className="block text-xs text-slate-500">
                 {coupon.discountType === "percent" ? `${coupon.value}% off` : `৳ ${coupon.value} off`}
                 {" · used "}{coupon.usedCount}{coupon.maxUses > 0 ? `/${coupon.maxUses}` : ""}
@@ -273,7 +273,7 @@ export default function CouponsPage() {
             >
               {coupon.isActive ? "Active" : "Disabled"}
             </span>
-            <button type="button" disabled={busy} className="rounded-lg border border-neutral-200 px-3 py-1.5 text-xs font-bold text-zinc-600 transition hover:border-[#93c5fd] hover:text-[#1a3a78] admin-dark:border-zinc-700 admin-dark:text-zinc-300"
+            <button type="button" disabled={busy} className="rounded-lg border border-neutral-200 px-3 py-1.5 text-xs font-bold text-zinc-600 transition hover:border-[#f4a3ae] hover:text-[#c8102e] admin-dark:border-zinc-700 admin-dark:text-zinc-300"
               onClick={() => startEdit(coupon)}>
               Edit
             </button>

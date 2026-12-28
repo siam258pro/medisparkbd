@@ -64,7 +64,7 @@ export default function EnrolledExamCardSettingsEditor({ headers }: { headers: R
   return (
     <section className={`${cardClass} mt-6 space-y-5 p-5`}>
       <header>
-        <h3 className="text-lg font-extrabold text-[#0b1e3a] admin-dark:text-white">My Enrolled Exams Shortcut</h3>
+        <h3 className="text-lg font-extrabold text-[#111113] admin-dark:text-white">My Enrolled Exams Shortcut</h3>
         <p className="mt-1 text-sm text-slate-500 admin-dark:text-slate-400">Manage the shortcut above Explore Public Exams. Course banners, names and exam routes come from the current course catalog.</p>
       </header>
       {settings ? <>

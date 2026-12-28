@@ -130,7 +130,7 @@ export default function StaffRolesPage() {
   return (
     <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
       <header className="mt-3">
-        <h1 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">Staff Roles / Admin Roles</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">Staff Roles / Admin Roles</h1>
         <p className="mt-1.5 text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">
           Admin Center → Staff Roles. 3 role levels with a flexible, future-proof RBAC matrix. Each admin account has an assigned role enforced on both frontend and backend.
         </p>
@@ -140,7 +140,7 @@ export default function StaffRolesPage() {
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         {ROLES.map((role) => (
           <div key={role.value} id={role.value} className={`${cardClass} p-4 scroll-mt-6`}>
-            <p className="text-sm font-extrabold text-[#0b1e3a] admin-dark:text-white">{role.label}</p>
+            <p className="text-sm font-extrabold text-[#111113] admin-dark:text-white">{role.label}</p>
             <p className="mt-1 text-xs leading-relaxed text-neutral-500">{role.description}</p>
             {role.value === "teacher" && (
               <div className="mt-3">
@@ -159,7 +159,7 @@ export default function StaffRolesPage() {
               <p className="mt-2 text-[11px] text-neutral-400">Permissions will be defined separately — edit the matrix below.</p>
             )}
             {role.value === "admin" && (
-              <p className="mt-2 text-[11px] font-semibold text-[#234e9f] admin-dark:text-[#93c5fd]">Always has all permissions.</p>
+              <p className="mt-2 text-[11px] font-semibold text-[#d61532] admin-dark:text-[#f4a3ae]">Always has all permissions.</p>
             )}
           </div>
         ))}
@@ -185,7 +185,7 @@ export default function StaffRolesPage() {
               {ROLES.map((role) => (
                 <tr key={role.value} className="border-t border-neutral-100 admin-dark:border-zinc-800">
                   <td className="py-2 pr-4">
-                    <span className="text-xs font-bold text-[#0b1e3a] admin-dark:text-zinc-100">{role.label}</span>
+                    <span className="text-xs font-bold text-[#111113] admin-dark:text-zinc-100">{role.label}</span>
                   </td>
                   {PERMISSIONS.map((perm) => {
                     const checked = role.value === "admin" || Boolean(matrix?.[role.value]?.includes(perm.value));
@@ -232,12 +232,12 @@ export default function StaffRolesPage() {
       <div className="mt-4 space-y-3">
         {(assignments ?? []).map((assignment, index) => (
           <div key={assignment.email} className={`${cardClass} flex flex-wrap items-center gap-3 p-4`}>
-            <span className="min-w-0 flex-1 truncate text-sm font-bold text-[#0b1e3a] admin-dark:text-zinc-100">{assignment.email}</span>
+            <span className="min-w-0 flex-1 truncate text-sm font-bold text-[#111113] admin-dark:text-zinc-100">{assignment.email}</span>
             <select
               value={assignment.role}
               onChange={(event) => update(index, { role: event.target.value })}
               aria-label={`Role for ${assignment.email}`}
-              className="rounded-xl border border-[#dbeafe] bg-white px-3 py-1.5 text-xs font-bold shadow-sm admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547]"
+              className="rounded-xl border border-[#eaeaea] bg-white px-3 py-1.5 text-xs font-bold shadow-sm admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a]"
             >
               {ROLES.map((r) => (
                 <option key={r.value} value={r.value}>{r.label}</option>

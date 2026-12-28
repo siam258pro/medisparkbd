@@ -7,7 +7,7 @@ export default function SectionPlaceholder({
 }) {
   return (
     <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <div className="rounded-2xl border border-ink/10 bg-dark-900 p-10 text-center shadow-lg shadow-black/20">
+      <div className="rounded-2xl border border-ink/10 bg-dark-900 p-10 text-center shadow-sm">
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-600/15 text-primary-500">
           <svg
             className="h-7 w-7"

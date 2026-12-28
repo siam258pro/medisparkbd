@@ -98,8 +98,8 @@ export default function AdminSearch({
 
   return (
     <div ref={containerRef} className="relative w-full">
-      <label className="flex items-center gap-2 rounded-xl border border-[#dbeafe] bg-[#f8fbff] px-3 py-2 transition focus-within:border-[#2f6bce] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#2f6bce]/10 md:flex admin-dark:border-[#1e3a65] admin-dark:bg-[#132a4f] admin-dark:focus-within:border-[#2f5aa0] admin-dark:focus-within:bg-[#0f2547]">
-        <SearchIcon className="h-4 w-4 shrink-0 text-[#1a3a78] admin-dark:text-[#93c5fd]" />
+      <label className="flex items-center gap-2 rounded-xl border border-[#eaeaea] bg-[#fafafa] px-3 py-2 transition focus-within:border-[#c8102e] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#c8102e]/10 md:flex admin-dark:border-[#2a2a2f] admin-dark:bg-[#1f1f23] admin-dark:focus-within:border-[#d61532] admin-dark:focus-within:bg-[#17171a]">
+        <SearchIcon className="h-4 w-4 shrink-0 text-[#c8102e] admin-dark:text-[#f4a3ae]" />
         <input
           type="search"
           autoFocus={autoFocus}
@@ -118,14 +118,14 @@ export default function AdminSearch({
             }
           }}
           aria-label="Search Admin Panel sections"
-          className="w-full min-w-0 bg-transparent text-sm text-[#0b1e3a] outline-none placeholder:text-slate-400 admin-dark:text-slate-100 admin-dark:placeholder:text-slate-500"
+          className="w-full min-w-0 bg-transparent text-sm text-[#111113] outline-none placeholder:text-slate-400 admin-dark:text-slate-100 admin-dark:placeholder:text-slate-500"
         />
       </label>
 
       {open && query.trim() && (
-        <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-[#dbeafe] bg-white shadow-xl shadow-[#0b1e3a]/10 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]">
+        <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-[#eaeaea] bg-white shadow-xl shadow-[#111113]/10 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]">
           {results.length === 0 ? (
-            <p className="px-4 py-3 text-sm font-semibold text-slate-500 admin-dark:text-[#8da0c0]">
+            <p className="px-4 py-3 text-sm font-semibold text-slate-500 admin-dark:text-[#a1a1aa]">
               No matching sections found.
             </p>
           ) : (
@@ -135,12 +135,12 @@ export default function AdminSearch({
                   <button
                     type="button"
                     onClick={() => go(entry.href)}
-                    className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left transition hover:bg-[#f8fbff] admin-dark:hover:bg-[#132a4f]"
+                    className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left transition hover:bg-[#fafafa] admin-dark:hover:bg-[#1f1f23]"
                   >
-                    <span className="min-w-0 truncate text-sm font-semibold text-[#0b1e3a] admin-dark:text-slate-200">
+                    <span className="min-w-0 truncate text-sm font-semibold text-[#111113] admin-dark:text-slate-200">
                       {entry.label}
                     </span>
-                    <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-slate-400 admin-dark:text-[#8da0c0]">
+                    <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-slate-400 admin-dark:text-[#a1a1aa]">
                       {entry.section}
                     </span>
                   </button>

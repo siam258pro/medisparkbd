@@ -111,7 +111,7 @@ function Flow4CourseContent({ slug }: { slug: string }) {
         <ul className="mt-6 space-y-3">
           {subjects.map((sub) => (
             <li key={sub.id}>
-              <Link href={`/dashboard/enrolled-courses/${encodeURIComponent(slug)}/subjects/${encodeURIComponent(sub.id)}`} className="group flex items-center gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-0.5 hover:border-primary-600/60 hover:shadow-primary-900/30 sm:p-5">
+              <Link href={`/dashboard/enrolled-courses/${encodeURIComponent(slug)}/subjects/${encodeURIComponent(sub.id)}`} className="group flex items-center gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10 sm:p-5">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-600/15 text-primary-400 group-hover:bg-primary-600 group-hover:text-white">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>
                 </span>
@@ -184,7 +184,7 @@ function Flow4SubjectContent({ slug, subjectId }: { slug: string; subjectId: str
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {subject.chapters.map((ch, idx) => (
             <li key={ch.id}>
-              <Link href={`/dashboard/enrolled-courses/${encodeURIComponent(slug)}/subjects/${encodeURIComponent(subjectId)}/chapters/${encodeURIComponent(ch.id)}`} className="group flex h-full min-h-[110px] flex-col justify-between rounded-2xl border border-ink/10 bg-dark-900 p-5 shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-primary-600/60 hover:shadow-primary-900/30">
+              <Link href={`/dashboard/enrolled-courses/${encodeURIComponent(slug)}/subjects/${encodeURIComponent(subjectId)}/chapters/${encodeURIComponent(ch.id)}`} className="group flex h-full min-h-[110px] flex-col justify-between rounded-2xl border border-ink/10 bg-dark-900 p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10">
                 <div className="flex items-start justify-between gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-600/15 text-sm font-black text-primary-400 group-hover:bg-primary-600 group-hover:text-white">{String(idx + 1).padStart(2, "0")}</span>
                   <span className="rounded-full border border-ink/10 bg-dark-850 px-2.5 py-1 text-[11px] font-bold text-neutral-400">{ch.contents.length} content</span>
@@ -266,7 +266,7 @@ function Flow4ChapterContent({ slug, subjectId, chapterId }: { slug: string; sub
       ) : (
         <ul className="mt-6 space-y-3">
           {chapter.contents.map((ct, idx) => (
-            <li key={ct.id} className="flex items-center gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-lg shadow-black/20 transition hover:border-primary-600/60">
+            <li key={ct.id} className="flex items-center gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-sm transition hover:border-primary-500/40">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-600/15 text-lg">{iconFor(ct.contentType)}</span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-bold text-heading">{idx + 1}. {ct.title}</span>
@@ -338,7 +338,7 @@ function Flow4DirectCourseContent({ slug }: { slug: string }) {
         <ul className="mt-6 space-y-3">
           {subjects.map((sub) => (
             <li key={sub.id}>
-              <Link href={`/dashboard/enrolled-courses/${encodeURIComponent(slug)}/subjects/${encodeURIComponent(sub.id)}`} className="group flex items-center gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-0.5 hover:border-primary-600/60 hover:shadow-primary-900/30 sm:p-5">
+              <Link href={`/dashboard/enrolled-courses/${encodeURIComponent(slug)}/subjects/${encodeURIComponent(sub.id)}`} className="group flex items-center gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10 sm:p-5">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-600/15 text-primary-400 group-hover:bg-primary-600 group-hover:text-white">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>
                 </span>
@@ -421,7 +421,7 @@ function Flow4DirectSubjectContent({ slug, subjectId }: { slug: string; subjectI
       ) : (
         <ul className="mt-6 space-y-3">
           {subject.contents.map((ct, idx) => (
-            <li key={ct.id} className="flex items-center gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-lg shadow-black/20 transition hover:border-primary-600/60">
+            <li key={ct.id} className="flex items-center gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-sm transition hover:border-primary-500/40">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-600/15 text-lg">{iconFor(ct.contentType)}</span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-bold text-heading">{idx + 1}. {ct.title}</span>

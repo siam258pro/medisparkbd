@@ -153,7 +153,7 @@ export default function QuestionBankPage() {
   return (
     <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
       <header>
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">Question Bank</h2>
+        <h2 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">Question Bank</h2>
         <p className="mt-1.5 text-sm text-slate-500 admin-dark:text-slate-400">
           Reusable MCQ questions. Attach them to exams when building papers.
         </p>
@@ -233,7 +233,7 @@ export default function QuestionBankPage() {
         {(questions ?? []).map((question) => (
           <li key={question.id} className={`${cardClass} p-4`}>
             <div className="flex items-start justify-between gap-3">
-              <p className="min-w-0 flex-1 text-sm font-semibold text-[#0b1e3a] admin-dark:text-zinc-100">{question.question}</p>
+              <p className="min-w-0 flex-1 text-sm font-semibold text-[#111113] admin-dark:text-zinc-100">{question.question}</p>
               <button type="button" disabled={busy} className={buttonSecondaryClass}
                 onClick={() => startEdit(question)}>Edit</button>
               <button type="button" disabled={busy} aria-label="Delete question" className={buttonDangerClass}

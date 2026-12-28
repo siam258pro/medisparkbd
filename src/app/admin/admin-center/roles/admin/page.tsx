@@ -74,7 +74,7 @@ export default function AdminRolesPage() {
   return (
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <header className="mt-3">
-        <h1 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">Admin Role</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">Admin Role</h1>
         <p className="mt-1.5 text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">
           Admin Center → Admin Roles. The Admin role has full access to every Admin Panel control and system setting.
         </p>
@@ -87,7 +87,7 @@ export default function AdminRolesPage() {
             A
           </span>
           <div>
-            <h2 className="text-lg font-extrabold text-[#0b1e3a] admin-dark:text-white">Admin Permissions</h2>
+            <h2 className="text-lg font-extrabold text-[#111113] admin-dark:text-white">Admin Permissions</h2>
             <p className="text-xs text-neutral-500">Full Access — all permissions are always enabled</p>
           </div>
         </div>
@@ -109,7 +109,7 @@ export default function AdminRolesPage() {
                 </svg>
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-bold text-[#0b1e3a] admin-dark:text-white">{perm.label}</p>
+                <p className="text-sm font-bold text-[#111113] admin-dark:text-white">{perm.label}</p>
                 <p className="text-[11px] text-neutral-500">{perm.desc}</p>
               </div>
               <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-bold text-emerald-600 admin-dark:text-emerald-400">
@@ -125,7 +125,7 @@ export default function AdminRolesPage() {
 
       {/* Resign as Admin */}
       <div className={`${cardClass} mt-4 p-5`}>
-        <h3 className="text-sm font-extrabold text-[#0b1e3a] admin-dark:text-white">Admin Actions</h3>
+        <h3 className="text-sm font-extrabold text-[#111113] admin-dark:text-white">Admin Actions</h3>
         <p className="mt-1 text-xs text-neutral-500">
           You can voluntarily resign from the Admin role. This action only affects your own account.
         </p>

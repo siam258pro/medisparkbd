@@ -21,7 +21,7 @@ function ContinueLearningCard({ item }: { item: ContinueLearningItem }) {
   )}/classes/${encodeURIComponent(item.classId)}`;
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-primary-600/60 hover:shadow-primary-900/30 sm:flex-row">
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10 sm:flex-row">
       {/* Thumbnail */}
       <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-dark-800 sm:aspect-auto sm:w-52">
         {item.imageUrl ? (
@@ -86,7 +86,7 @@ function ContinueLearningCard({ item }: { item: ContinueLearningItem }) {
         <div className="mt-auto pt-5">
           <Link
             href={classHref}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary-600 px-4 py-2.5 text-center text-sm font-semibold text-white shadow-md shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary-600 px-4 py-2.5 text-center text-sm font-semibold text-white shadow-md shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
           >
             Continue Learning →
           </Link>
@@ -152,7 +152,7 @@ export default function ContinueLearningList() {
           <button
             type="button"
             onClick={() => void load()}
-            className="mt-6 rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+            className="mt-6 rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
           >
             Try Again
           </button>
@@ -164,7 +164,7 @@ export default function ContinueLearningList() {
   const visible = items ?? [];
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+    <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       {visible.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-dashed border-ink/15 bg-dark-900/60 p-12 text-center">
           <svg
@@ -185,7 +185,7 @@ export default function ContinueLearningList() {
           </p>
           <Link
             href="/dashboard/enrolled-courses"
-            className="mt-6 inline-block rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+            className="mt-6 inline-block rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
           >
             Go to My Courses
           </Link>

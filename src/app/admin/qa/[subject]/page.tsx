@@ -240,7 +240,7 @@ export default function SubjectQuestionsPage({
 
       {state === "ready" && subject && (
         <>
-          <h1 className="mt-3 break-words text-2xl font-extrabold uppercase text-[#0b1e3a] admin-dark:text-white">
+          <h1 className="mt-3 break-words text-2xl font-extrabold uppercase text-[#111113] admin-dark:text-white">
             {subject.name}
           </h1>
           <p className="mt-1 text-sm text-slate-500 admin-dark:text-slate-400">
@@ -258,7 +258,7 @@ export default function SubjectQuestionsPage({
                 className={`rounded-xl border px-4 py-2 text-xs font-bold transition ${
                   tab === key
                     ? "border-primary-500/60 bg-primary-600/15 text-primary-700 admin-dark:text-primary-300"
-                    : "border-ink/10 bg-[#f1f5f9] admin-dark:bg-[#0a162e]/60 text-slate-500 hover:border-primary-500/40 hover:text-[#0b1e3a] admin-dark:text-slate-400 admin-dark:hover:text-white"
+                    : "border-ink/10 bg-[#f6f6f8] admin-dark:bg-[#09090b]/60 text-slate-500 hover:border-primary-500/40 hover:text-[#111113] admin-dark:text-slate-400 admin-dark:hover:text-white"
                 }`}
               >
                 {label}
@@ -288,10 +288,10 @@ export default function SubjectQuestionsPage({
                 return (
                   <li
                     key={question.id}
-                    className="rounded-xl border border-ink/10 bg-[#f1f5f9] admin-dark:bg-[#0a162e]/60 p-4"
+                    className="rounded-xl border border-ink/10 bg-[#f6f6f8] admin-dark:bg-[#09090b]/60 p-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="min-w-0 flex-1 text-sm font-semibold text-[#0b1e3a] admin-dark:text-white">
+                      <p className="min-w-0 flex-1 text-sm font-semibold text-[#111113] admin-dark:text-white">
                         {question.text}
                       </p>
                       <span
@@ -366,14 +366,14 @@ export default function SubjectQuestionsPage({
                               ? "Edit the answer…"
                               : "Write a teacher answer…"
                           }
-                          className="mt-3 w-full resize-none rounded-xl border border-ink/15 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3.5 py-2.5 text-sm text-[#0b1e3a] outline-none admin-dark:text-white focus:border-[#2f6bce]/60"
+                          className="mt-3 w-full resize-none rounded-xl border border-ink/15 bg-[#fafafa] admin-dark:bg-[#17171a] px-3.5 py-2.5 text-sm text-[#111113] outline-none admin-dark:text-white focus:border-[#c8102e]/60"
                         />
                         <div className="mt-2 flex justify-end gap-2">
                           <button
                             type="button"
                             onClick={() => setAnswerFor(null)}
                             disabled={busy}
-                            className="rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-bold text-slate-500 transition hover:text-[#0b1e3a] admin-dark:text-slate-400 admin-dark:hover:text-white disabled:opacity-50"
+                            className="rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-bold text-slate-500 transition hover:text-[#111113] admin-dark:text-slate-400 admin-dark:hover:text-white disabled:opacity-50"
                           >
                             Cancel
                           </button>

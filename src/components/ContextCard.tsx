@@ -17,26 +17,24 @@ export default function ContextCard({
   children,
   variant = "default",
 }: ContextCardProps) {
-  const baseClasses =
-    "relative mb-3 overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 text-center shadow-lg shadow-black/20";
-
-  const variantClasses = {
-    default: "px-4 py-2 sm:px-6 sm:py-3",
-    compact: "px-4 py-2 sm:px-6 sm:py-3",
-    "with-action": "px-4 py-4 sm:px-6 sm:py-5",
-  };
+  const padding =
+    variant === "with-action"
+      ? "px-5 py-6 sm:px-8 sm:py-7"
+      : "px-5 py-5 sm:px-8 sm:py-6";
 
   return (
-    <header className={`${baseClasses} ${variantClasses[variant]} ${className}`}>
-      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary-600/10 blur-3xl" />
-      <div className="pointer-events-none absolute inset-0 bg-medical-dots opacity-30" />
-      <h1 className="relative text-3xl font-extrabold tracking-tight text-heading sm:text-4xl">
+    <header
+      className={`relative mb-4 overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 text-center shadow-sm ${padding} ${className}`}
+    >
+      <div className="pointer-events-none absolute inset-0 bg-medical-cross opacity-70" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary-600/40 to-transparent" />
+      <h1 className="relative font-display text-2xl font-bold tracking-tight text-heading sm:text-3xl">
         {title}
       </h1>
-      <p className="relative mx-auto mt-1 max-w-xl text-sm leading-relaxed text-neutral-400 sm:text-base">
+      <p className="relative mx-auto mt-2 max-w-xl text-sm leading-relaxed text-neutral-400 sm:text-[15px]">
         {instruction}
       </p>
-      {children && <div className="relative mt-3">{children}</div>}
+      {children && <div className="relative mt-4">{children}</div>}
     </header>
   );
 }

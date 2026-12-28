@@ -41,7 +41,7 @@ export default function EnrollmentControlPage() {
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <h1 className="text-2xl font-extrabold text-[#0b1e3a] admin-dark:text-white">Enrollment Control</h1>
+      <h1 className="text-2xl font-extrabold text-[#111113] admin-dark:text-white">Enrollment Control</h1>
       <p className="mt-1 text-sm text-slate-500 admin-dark:text-slate-400">
         Manage Free and Paid Course enrollments course-by-course.
       </p>
@@ -51,7 +51,7 @@ export default function EnrollmentControlPage() {
           <Link
             key={card.href}
             href={card.href}
-            className="group relative flex min-h-[190px] flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-[#dbeafe] bg-white p-6 text-center shadow-md shadow-[#0b1e3a]/5 transition duration-300 hover:-translate-y-1 hover:border-primary-600/50 hover:shadow-xl hover:shadow-primary-900/10 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] admin-dark:shadow-black/30 admin-dark:hover:shadow-primary-900/30"
+            className="group relative flex min-h-[190px] flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-[#eaeaea] bg-white p-6 text-center shadow-md shadow-[#111113]/5 transition duration-300 hover:-translate-y-1 hover:border-primary-600/50 hover:shadow-xl hover:shadow-primary-900/10 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] admin-dark:shadow-black/30 admin-dark:hover:shadow-primary-900/30"
           >
             <span
               aria-hidden
@@ -67,7 +67,7 @@ export default function EnrollmentControlPage() {
             >
               {card.icon}
             </span>
-            <span className="break-words text-base font-extrabold leading-snug text-[#0b1e3a] admin-dark:text-white sm:text-lg">
+            <span className="break-words text-base font-extrabold leading-snug text-[#111113] admin-dark:text-white sm:text-lg">
               {card.title}
             </span>
             <span className="max-w-[26ch] text-xs leading-relaxed text-slate-500 admin-dark:text-slate-400">

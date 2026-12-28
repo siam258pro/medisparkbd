@@ -481,7 +481,7 @@ export default function QaExplorer({
           <button
             type="button"
             onClick={() => void openAsk()}
-            className="relative inline-flex items-center justify-center gap-2 rounded-xl bg-primary-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+            className="relative inline-flex items-center justify-center gap-2 rounded-xl bg-primary-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
           >
             <svg
               className="h-4 w-4"

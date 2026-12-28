@@ -37,29 +37,29 @@ export default function FaqSection({
 
   return (
     <section id="faq" className="scroll-mt-24 border-t border-ink/5 bg-dark-950">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <SectionHeading icon={FaqIcon}>Frequently Asked Question (FAQ)</SectionHeading>
 
-        <div className="mx-auto mt-10 flex max-w-3xl flex-col gap-3">
+        <div className="mx-auto mt-12 flex max-w-3xl flex-col gap-3">
           {faqs.map((faq) => {
             const open = openId === faq.id;
 
             return (
               <div
                 key={faq.id}
-                className={`rounded-2xl border bg-dark-900 shadow-lg shadow-black/20 transition ${
+                className={`rounded-2xl border bg-dark-900 shadow-sm transition duration-200 ${
                   open
-                    ? "border-primary-600/50 shadow-primary-900/20"
-                    : "border-ink/10"
+                    ? "border-primary-500/40"
+                    : "border-ink/10 hover:border-ink/20"
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => setOpenId(open ? null : faq.id)}
                   aria-expanded={open}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6"
                 >
-                  <span className="font-semibold text-heading">
+                  <span className="text-[15px] font-semibold text-heading sm:text-base">
                     {faq.question}
                   </span>
                   <svg
@@ -85,7 +85,7 @@ export default function FaqSection({
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="px-5 pb-5">
+                    <div className="px-5 pb-5 sm:px-6">
                       {/* Text answer — sanitised rich text (text / text+video). */}
                       {faq.answerType !== "video" && faq.answer && (
                         <div

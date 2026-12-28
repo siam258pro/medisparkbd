@@ -313,15 +313,15 @@ export default function SocialLinksManagementPage() {
   }
 
   const cardClass =
-    "rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 p-5 transition-colors duration-300 sm:p-6 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]";
+    "rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 p-5 transition-colors duration-300 sm:p-6 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]";
   const inputClass =
-    "mt-1 w-full rounded-xl border border-neutral-200 bg-[#f8fbff] px-3 py-2 text-sm text-[#0b1e3a] outline-none transition placeholder:text-slate-400 focus:border-[#2f6bce]/60 focus:bg-white admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-zinc-100";
+    "mt-1 w-full rounded-xl border border-neutral-200 bg-[#fafafa] px-3 py-2 text-sm text-[#111113] outline-none transition placeholder:text-slate-400 focus:border-[#c8102e]/60 focus:bg-white admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-zinc-100";
   const labelClass = "text-[11px] font-bold uppercase tracking-wider text-slate-500 admin-dark:text-slate-400";
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
       <header>
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">Social Links</h2>
+        <h2 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">Social Links</h2>
         <p className="mt-1.5 text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">
           Manage the social platform links for the “Join With Us Now!” section (after FAQ) and the website footer. Add any platform (Facebook, YouTube, Telegram, Instagram,
           WhatsApp, TikTok or custom), reorder, enable/disable. Changes go live immediately after saving.
@@ -341,7 +341,7 @@ export default function SocialLinksManagementPage() {
             type="button"
             onClick={() => void handleSaveOrder()}
             disabled={saving}
-            className="rounded-xl border border-[#dbeafe] bg-white px-5 py-2.5 text-sm font-bold text-[#0b1e3a] transition hover:bg-[#f8fbff] disabled:opacity-50 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] admin-dark:text-zinc-100"
+            className="rounded-xl border border-[#eaeaea] bg-white px-5 py-2.5 text-sm font-bold text-[#111113] transition hover:bg-[#fafafa] disabled:opacity-50 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] admin-dark:text-zinc-100"
           >
             {saving ? "Saving…" : "Save Order"}
           </button>
@@ -350,7 +350,7 @@ export default function SocialLinksManagementPage() {
 
       {showAdd && (
         <div className={`${cardClass} mt-4`}>
-          <h3 className="text-sm font-extrabold text-[#0b1e3a] admin-dark:text-zinc-100">Add Social Media</h3>
+          <h3 className="text-sm font-extrabold text-[#111113] admin-dark:text-zinc-100">Add Social Media</h3>
           <div className="mt-4 grid gap-3">
             <label className="block">
               <span className={labelClass}>Platform Name *</span>
@@ -442,7 +442,7 @@ export default function SocialLinksManagementPage() {
                   )}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="truncate text-sm font-extrabold text-[#0b1e3a] admin-dark:text-zinc-100">{link.label}</h3>
+                  <h3 className="truncate text-sm font-extrabold text-[#111113] admin-dark:text-zinc-100">{link.label}</h3>
                   <p className="truncate text-xs text-slate-500 admin-dark:text-slate-400">key: {link.key} · {link.url || "no URL"}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
@@ -451,7 +451,7 @@ export default function SocialLinksManagementPage() {
                     aria-label={`Move ${link.label} up`}
                     onClick={() => moveLink(index, -1)}
                     disabled={index === 0 || !!isEditing}
-                    className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#dbeafe] bg-white text-xs text-zinc-600 transition hover:border-primary-500/50 disabled:opacity-40 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] admin-dark:text-zinc-300"
+                    className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#eaeaea] bg-white text-xs text-zinc-600 transition hover:border-primary-500/50 disabled:opacity-40 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] admin-dark:text-zinc-300"
                   >
                     ▲
                   </button>
@@ -460,7 +460,7 @@ export default function SocialLinksManagementPage() {
                     aria-label={`Move ${link.label} down`}
                     onClick={() => moveLink(index, 1)}
                     disabled={index === (links?.length ?? 0) - 1 || !!isEditing}
-                    className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#dbeafe] bg-white text-xs text-zinc-600 transition hover:border-primary-500/50 disabled:opacity-40 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] admin-dark:text-zinc-300"
+                    className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#eaeaea] bg-white text-xs text-zinc-600 transition hover:border-primary-500/50 disabled:opacity-40 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] admin-dark:text-zinc-300"
                   >
                     ▼
                   </button>
@@ -481,7 +481,7 @@ export default function SocialLinksManagementPage() {
               {!isEditing ? (
                 <>
                   <div className="mt-3 grid gap-2">
-                    <div className="rounded-lg bg-[#f1f5f9] px-3 py-2 text-xs font-mono text-slate-600 admin-dark:bg-[#0f2547] admin-dark:text-slate-300 truncate">
+                    <div className="rounded-lg bg-[#f6f6f8] px-3 py-2 text-xs font-mono text-slate-600 admin-dark:bg-[#17171a] admin-dark:text-slate-300 truncate">
                       {link.url || <span className="font-sans text-amber-600">No URL — will not appear on website</span>}
                     </div>
                     <div className="flex items-center gap-2 text-[11px] font-semibold">
@@ -496,7 +496,7 @@ export default function SocialLinksManagementPage() {
                       type="button"
                       onClick={() => startEdit(link)}
                       disabled={busy}
-                      className="rounded-lg border border-[#dbeafe] px-3 py-1.5 text-xs font-bold text-[#0b1e3a] transition hover:bg-[#f8fbff] disabled:opacity-50 admin-dark:border-[#1e3a65] admin-dark:text-zinc-100"
+                      className="rounded-lg border border-[#eaeaea] px-3 py-1.5 text-xs font-bold text-[#111113] transition hover:bg-[#fafafa] disabled:opacity-50 admin-dark:border-[#2a2a2f] admin-dark:text-zinc-100"
                     >
                       Edit
                     </button>
@@ -511,7 +511,7 @@ export default function SocialLinksManagementPage() {
                   </div>
                 </>
               ) : (
-                <div className="mt-4 rounded-xl border border-[#dbeafe] bg-[#f8fbff] p-4 admin-dark:border-[#1e3a65] admin-dark:bg-[#0a162e]">
+                <div className="mt-4 rounded-xl border border-[#eaeaea] bg-[#fafafa] p-4 admin-dark:border-[#2a2a2f] admin-dark:bg-[#09090b]">
                   <div className="grid gap-3">
                     <label className="block">
                       <span className={labelClass}>Platform Name *</span>

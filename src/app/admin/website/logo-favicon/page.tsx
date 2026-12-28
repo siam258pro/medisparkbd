@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function LogoFaviconPage() {
   return (
-    <main className="flex-1 bg-[#f1f5f9] admin-dark:bg-[#0a162e]">
+    <main className="flex-1 bg-[#f6f6f8] admin-dark:bg-[#09090b]">
       <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         <header>
           <p className="text-xs font-bold uppercase tracking-widest text-primary-500">

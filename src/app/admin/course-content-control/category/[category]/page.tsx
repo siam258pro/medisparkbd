@@ -41,11 +41,11 @@ export default async function ContentControlCategoryPage({
   return (
     <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <nav className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-        <Link href="/admin/course-content-control" className="transition hover:text-[#1a3a78]">
+        <Link href="/admin/course-content-control" className="transition hover:text-[#c8102e]">
           Course Content Control
         </Link>
         <span aria-hidden="true">→</span>
-        <span className="text-[#0b1e3a] admin-dark:text-zinc-100">{category.name}</span>
+        <span className="text-[#111113] admin-dark:text-zinc-100">{category.name}</span>
       </nav>
 
       <div className="mt-4">

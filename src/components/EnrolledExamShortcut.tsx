@@ -39,7 +39,7 @@ export default function EnrolledExamShortcut() {
 
   if (!settings?.is_active) return null;
   return (
-    <Link href="/exam/enrolled" className="group relative mb-6 flex items-center gap-4 overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 p-6 shadow-lg shadow-black/20 transition duration-150 hover:-translate-y-1 hover:border-primary-600/60 hover:shadow-primary-900/30 active:scale-[0.99]">
+    <Link href="/exam/enrolled" className="group relative mb-6 flex items-center gap-4 overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 p-6 shadow-sm transition duration-150 hover:-translate-y-1 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10 active:scale-[0.99]">
       <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary-600/10 blur-3xl" />
       <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary-600/15 text-primary-500 transition group-hover:bg-primary-600 group-hover:text-white">
         <EnrolledExamCardIcon icon={settings.icon} />

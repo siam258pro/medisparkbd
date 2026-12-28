@@ -257,7 +257,7 @@ export default function ExamQuestions({
       >
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h3 className="text-lg font-extrabold text-[#0b1e3a] admin-dark:text-zinc-100">
+            <h3 className="text-lg font-extrabold text-[#111113] admin-dark:text-zinc-100">
               Questions · {exam.title}
             </h3>
             <p className="mt-1 text-xs font-semibold text-slate-500">
@@ -394,7 +394,7 @@ export default function ExamQuestions({
           {(bankQuestions ?? []).map((question) => (
             <li key={`bank-${question.id}`} className={`${cardClass} flex items-center gap-3 p-3`}>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-xs font-semibold text-[#0b1e3a] admin-dark:text-zinc-100">
+                <span className="block truncate text-xs font-semibold text-[#111113] admin-dark:text-zinc-100">
                   {question.question}
                 </span>
                 <span className="block text-[10px] font-bold uppercase tracking-wide text-slate-400">
@@ -423,7 +423,7 @@ export default function ExamQuestions({
           {(questions ?? []).map((question, idx) => (
             <li key={question.id} className={`${cardClass} p-4`}>
               <div className="flex items-start justify-between gap-3">
-                <p className="min-w-0 flex-1 text-sm font-semibold text-[#0b1e3a] admin-dark:text-zinc-100">
+                <p className="min-w-0 flex-1 text-sm font-semibold text-[#111113] admin-dark:text-zinc-100">
                   <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-primary-600/10 text-xs font-extrabold text-primary-600">{idx + 1}</span>
                   {question.question}
                 </p>

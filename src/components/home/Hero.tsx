@@ -40,6 +40,14 @@ function CheckIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+function PulseLine(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...props} fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 320 48" aria-hidden>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M0 26h96l14-16 18 32 16-24 12 8h164" />
+    </svg>
+  );
+}
+
 const SEGMENTS = [
   {
     key: "admission",
@@ -89,105 +97,134 @@ export default function Hero({
             className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-dark-950/80" />
+          <div className="absolute inset-0 bg-dark-950/90" />
         </div>
       )}
-      <div className="pointer-events-none absolute -left-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-primary-600/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-48 -right-32 h-[30rem] w-[30rem] rounded-full bg-primary-900/40 blur-3xl" />
-      <div className="pointer-events-none absolute right-0 top-24 hidden h-full w-32 opacity-60 lg:block bg-dna" />
 
-      <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-14">
-        <div className="animate-fade-up text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary-500/30 bg-primary-600/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-primary-300 sm:text-xs">
-            <SparkIcon className="h-4 w-4" />
-            MediSpark Academy
-          </span>
+      {/* Refined ambient details */}
+      <div className="pointer-events-none absolute inset-0 bg-grid-lines opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
+      <div className="pointer-events-none absolute -left-48 -top-48 h-[32rem] w-[32rem] rounded-full bg-primary-600/[0.07] blur-3xl" />
+      <div className="pointer-events-none absolute right-0 top-0 hidden h-full w-40 opacity-50 lg:block bg-dna" />
 
-          <h1 className="mx-auto mt-5 max-w-4xl text-balance text-4xl font-extrabold leading-tight tracking-tight text-heading sm:text-5xl lg:text-[3.4rem] xl:text-6xl">
-            {headlineLines.map((line, index) => {
-              const isAccentLine =
-                headlineLines.length > 1 && index === headlineLines.length - 1;
-              return (
-                <span
-                  key={index}
-                  className={
-                    isAccentLine
-                      ? "block bg-gradient-to-r from-primary-400 via-primary-500 to-primary-600 bg-clip-text text-transparent"
-                      : "block"
-                  }
-                >
-                  {line}
-                </span>
-              );
-            })}
-          </h1>
+      <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+          {/* Copy column */}
+          <div className="animate-fade-up text-center lg:text-left">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary-600/25 bg-primary-600/[0.07] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-primary-400">
+              <SparkIcon className="h-3.5 w-3.5" />
+              MediSpark Academy
+            </span>
 
-          <p
-            lang="bn"
-            className="mx-auto mt-5 max-w-3xl text-base font-semibold leading-relaxed text-heading sm:text-lg"
-          >
-            {BANGLA_SUBHEADING}
-          </p>
+            <h1 className="mt-6 font-display text-[2.25rem] font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl lg:text-[3.25rem] xl:text-[3.5rem]">
+              {headlineLines.map((line, index) => {
+                const isAccentLine =
+                  headlineLines.length > 1 && index === headlineLines.length - 1;
+                return (
+                  <span
+                    key={index}
+                    className={
+                      isAccentLine ? "block text-primary-500" : "block"
+                    }
+                  >
+                    {line}
+                  </span>
+                );
+              })}
+            </h1>
 
-          {hero.description && (
             <p
               lang="bn"
-              className="mx-auto mt-3 max-w-2xl whitespace-pre-line text-sm leading-relaxed text-neutral-400 sm:text-base"
+              className="mx-auto mt-5 max-w-xl text-base font-semibold leading-relaxed text-heading sm:text-lg lg:mx-0"
             >
-              {hero.description}
+              {BANGLA_SUBHEADING}
             </p>
-          )}
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            {primaryLabel && primaryHref && (
-              <Link
-                href={primaryHref}
-                className="rounded-xl bg-primary-600 px-6 py-3.5 text-center font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+            {hero.description && (
+              <p
+                lang="bn"
+                className="mx-auto mt-3 max-w-xl whitespace-pre-line text-sm leading-relaxed text-neutral-400 sm:text-[15px] lg:mx-0"
               >
-                {primaryLabel}
-              </Link>
+                {hero.description}
+              </p>
             )}
-            <Link
-              href="/register"
-              className="rounded-xl border border-ink/20 bg-ink/5 px-6 py-3.5 text-center font-semibold text-heading transition hover:border-primary-500/60 hover:bg-ink/10 active:scale-[0.98]"
-            >
-              Get Started
-            </Link>
-            <InstallAppButton />
-          </div>
-        </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2">
-          {SEGMENTS.map(({ key, title, items, Icon }) => (
-            <article
-              key={key}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-dark-950/60 p-5 text-left shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-primary-600/60 hover:shadow-primary-900/30 sm:p-6"
-            >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-primary-600/70 to-transparent opacity-0 transition duration-300 group-hover:opacity-100"
-              />
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-600/15 text-primary-400 transition duration-300 group-hover:bg-primary-600 group-hover:text-white group-hover:shadow-md group-hover:shadow-primary-900/50">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <h2 className="text-base font-bold leading-snug text-heading sm:text-lg">
-                  {title}
-                </h2>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+              {primaryLabel && primaryHref && (
+                <Link
+                  href={primaryHref}
+                  className="ms-btn-primary px-6 py-3.5 text-[15px]"
+                >
+                  {primaryLabel}
+                  <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                  </svg>
+                </Link>
+              )}
+              <Link href="/register" className="ms-btn-secondary px-6 py-3.5 text-[15px]">
+                Get Started
+              </Link>
+              <InstallAppButton />
+            </div>
+          </div>
+
+          {/* Academic pathways visual */}
+          <div
+            className="animate-fade-up relative"
+            style={{ animationDelay: "140ms" }}
+          >
+            <div className="pointer-events-none absolute -inset-6 -z-10 hidden rounded-[2rem] bg-primary-600/[0.06] blur-2xl sm:block" />
+
+            <div className="relative overflow-hidden rounded-3xl border border-ink/10 bg-dark-900/80 p-3 shadow-[0_24px_60px_-32px_rgb(0_0_0/0.55)] backdrop-blur-sm">
+              <div className="pointer-events-none absolute inset-0 bg-medical-cross opacity-70" />
+              <div className="relative flex items-center justify-between gap-4 rounded-2xl border border-ink/10 bg-dark-950/60 px-4 py-3">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-600 text-white shadow-md shadow-primary-900/30">
+                    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                      <path strokeLinecap="round" d="M12 5v14M5 12h14" />
+                    </svg>
+                  </span>
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary-400">
+                      MediSpark Academy
+                    </p>
+                    <p className="text-sm font-semibold text-heading">
+                      Academic Pathways
+                    </p>
+                  </div>
+                </div>
+                <PulseLine className="hidden h-8 w-28 text-primary-500/70 sm:block" />
               </div>
-              <ul className="mt-4 grid gap-2">
-                {items.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2 text-xs leading-relaxed text-neutral-300 sm:text-sm"
+
+              <div className="relative mt-3 grid gap-3">
+                {SEGMENTS.map(({ key, title, items, Icon }) => (
+                  <article
+                    key={key}
+                    className="group relative rounded-2xl border border-ink/10 bg-dark-950/60 p-4 text-left transition duration-300 hover:border-primary-500/35 hover:bg-dark-950/80 sm:p-5"
                   >
-                    <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary-400" />
-                    <span>{item}</span>
-                  </li>
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-600/10 text-primary-500 transition duration-300 group-hover:bg-primary-600 group-hover:text-white">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <h2 className="text-[15px] font-bold leading-snug text-heading sm:text-base">
+                        {title}
+                      </h2>
+                    </div>
+                    <ul className="mt-4 grid gap-2">
+                      {items.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-xs leading-relaxed text-neutral-400 sm:text-[13px]"
+                        >
+                          <CheckIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary-500" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
                 ))}
-              </ul>
-            </article>
-          ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

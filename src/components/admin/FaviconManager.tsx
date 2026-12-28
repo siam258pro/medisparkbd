@@ -215,13 +215,13 @@ export default function FaviconManager() {
   const displayUrl = previewUrl ?? (activeFaviconUrl ? cacheBustedFavicon(activeFaviconUrl, settings.faviconUpdatedAt) : null);
 
   return (
-    <section className="rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6">
-      <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Favicon</h2>
+    <section className="rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6">
+      <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Favicon</h2>
       <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
         The small icon shown in the browser tab and bookmarks.
       </p>
 
-      <div className="mt-5 flex min-h-44 items-center justify-center rounded-xl bg-[#f8fbff] admin-dark:bg-[#0f2547] p-6">
+      <div className="mt-5 flex min-h-44 items-center justify-center rounded-xl bg-[#fafafa] admin-dark:bg-[#17171a] p-6">
         {displayUrl ? (
           /* eslint-disable-next-line @next/next/no-img-element */
           <img
@@ -231,7 +231,7 @@ export default function FaviconManager() {
           />
         ) : (
           <div className="text-center">
-            <p className="text-sm font-semibold text-[#0b1e3a] admin-dark:text-white">
+            <p className="text-sm font-semibold text-[#111113] admin-dark:text-white">
               Default MediSpark favicon
             </p>
             <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
@@ -247,8 +247,8 @@ export default function FaviconManager() {
           <dd
             className={
               activeFaviconUrl
-                ? "mt-0.5 font-semibold text-[#1a3a78] admin-dark:text-primary-400"
-                : "mt-0.5 font-semibold text-[#0b1e3a] admin-dark:text-white"
+                ? "mt-0.5 font-semibold text-[#c8102e] admin-dark:text-primary-400"
+                : "mt-0.5 font-semibold text-[#111113] admin-dark:text-white"
             }
           >
             {activeFaviconUrl ? "Custom favicon" : "Default favicon"}
@@ -276,7 +276,7 @@ export default function FaviconManager() {
         </div>
       </dl>
 
-      <label className="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-ink/20 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-6 py-10 text-center transition hover:border-primary-500/50 hover:bg-primary-500/5">
+      <label className="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-ink/20 bg-[#fafafa] admin-dark:bg-[#17171a] px-6 py-10 text-center transition hover:border-primary-500/50 hover:bg-primary-500/5">
         <svg
           className="h-8 w-8 text-slate-500 admin-dark:text-slate-400"
           fill="none"
@@ -290,7 +290,7 @@ export default function FaviconManager() {
           <path d="M17 8l-5-5-5 5" />
           <path d="M12 3v12" />
         </svg>
-        <span className="mt-3 text-sm font-semibold text-[#0b1e3a] admin-dark:text-white">
+        <span className="mt-3 text-sm font-semibold text-[#111113] admin-dark:text-white">
           {busy === "save" ? "Saving…" : selected ? selected.name : "Click to choose a favicon image"}
         </span>
         <span className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">

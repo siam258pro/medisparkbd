@@ -95,7 +95,7 @@ export default function BottomNav() {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-ink/10 bg-dark-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-ink/10 bg-dark-950/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl"
       style={{ transform: "translateZ(0)" }}
     >
       <div className="mx-auto grid h-16 max-w-lg grid-cols-5">
@@ -105,10 +105,10 @@ export default function BottomNav() {
             <Link
               key={link.href}
               href={link.href}
-              className={`flex flex-col items-center justify-center gap-1 transition-colors ${
+              className={`flex flex-col items-center justify-center gap-0.5 transition-colors ${
                 active
                   ? "text-primary-500"
-                  : "text-neutral-500 hover:text-neutral-300"
+                  : "text-neutral-500 hover:text-heading"
               }`}
             >
               <span
@@ -119,7 +119,7 @@ export default function BottomNav() {
                 {icons[link.href]}
               </span>
               <span
-                className={`text-[11px] font-medium ${
+                className={`text-[10px] font-semibold ${
                   active ? "text-primary-500" : ""
                 }`}
               >

@@ -103,7 +103,7 @@ export default function RecentlyViewedView() {
           <button
             type="button"
             onClick={() => void load()}
-            className="mt-6 rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+            className="mt-6 rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
           >
             Try Again
           </button>
@@ -123,7 +123,7 @@ export default function RecentlyViewedView() {
     .filter((section) => section.items.length > 0);
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+    <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
 
       {all.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-dashed border-ink/15 bg-dark-900/60 p-12 text-center">
@@ -133,7 +133,7 @@ export default function RecentlyViewedView() {
           </p>
           <Link
             href="/dashboard/enrolled-courses"
-            className="mt-6 inline-block rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+            className="mt-6 inline-block rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
           >
             My Enrolled Courses
           </Link>
@@ -191,7 +191,7 @@ export default function RecentlyViewedView() {
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => void record(item)}
-                          className="group flex items-center gap-3.5 rounded-2xl border border-ink/10 bg-dark-900 p-3.5 shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-0.5 hover:border-primary-600/60 hover:shadow-primary-900/30 active:scale-[0.99]"
+                          className="group flex items-center gap-3.5 rounded-2xl border border-ink/10 bg-dark-900 p-3.5 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10 active:scale-[0.99]"
                         >
                           {inner}
                         </a>
@@ -199,7 +199,7 @@ export default function RecentlyViewedView() {
                         <Link
                           href={item.href}
                           onClick={() => void record(item)}
-                          className="group flex items-center gap-3.5 rounded-2xl border border-ink/10 bg-dark-900 p-3.5 shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-0.5 hover:border-primary-600/60 hover:shadow-primary-900/30 active:scale-[0.99]"
+                          className="group flex items-center gap-3.5 rounded-2xl border border-ink/10 bg-dark-900 p-3.5 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10 active:scale-[0.99]"
                         >
                           {inner}
                         </Link>

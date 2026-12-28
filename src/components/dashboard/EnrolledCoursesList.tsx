@@ -12,7 +12,7 @@ function EnrolledCourseCard({ course }: { course: EnrolledCourseSummary }) {
   const isActive = course.enrollmentStatus === "active";
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-primary-600/60 hover:shadow-primary-900/30">
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10">
       {/* Course thumbnail — consistent 16:9 ratio, rounded corners */}
       <div className="relative aspect-video w-full overflow-hidden bg-dark-800">
         {course.imageUrl ? (
@@ -76,7 +76,7 @@ function EnrolledCourseCard({ course }: { course: EnrolledCourseSummary }) {
                   ? `/dashboard/enrolled-courses/${encodeURIComponent(course.slug)}/content`
                   : `/dashboard/enrolled-courses/${encodeURIComponent(course.slug)}`
               }
-              className="block w-full rounded-xl bg-primary-600 px-4 py-2.5 text-center text-sm font-semibold text-white shadow-md shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+              className="block w-full rounded-xl bg-primary-600 px-4 py-2.5 text-center text-sm font-semibold text-white shadow-md shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
             >
               View Course Content
             </Link>
@@ -149,7 +149,7 @@ export default function EnrolledCoursesList() {
 
   if (state === "error") {
     return (
-      <section className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
         <div className="mt-8 rounded-2xl border border-red-500/30 bg-red-500/10 p-8 text-center">
           <p className="font-bold text-red-300">Something went wrong</p>
           <p className="mx-auto mt-1 max-w-md text-sm text-red-200/70">
@@ -159,7 +159,7 @@ export default function EnrolledCoursesList() {
           <button
             type="button"
             onClick={() => void load()}
-            className="mt-6 rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+            className="mt-6 rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
           >
             Try Again
           </button>
@@ -175,7 +175,7 @@ export default function EnrolledCoursesList() {
   ).length;
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+    <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       {pendingCount > 0 && (
         <p className="mt-6 rounded-xl border border-yellow-500/30 bg-yellow-500/10 p-3 text-xs leading-relaxed text-yellow-200/80">
           You have {pendingCount} pending enrollment request{pendingCount === 1 ? "" : "s"} waiting for payment/approval.

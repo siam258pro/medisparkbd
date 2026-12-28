@@ -139,7 +139,7 @@ function ResultTable({
                   ) : (
                     <Link
                       href={`/dashboard/exam-result/${encodeURIComponent(result.examId)}`}
-                      className="inline-block rounded-lg bg-primary-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-md shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+                      className="inline-block rounded-lg bg-primary-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-md shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
                     >
                       View Result
                     </Link>
@@ -286,7 +286,7 @@ export default function ExamResultsView() {
           <button
             type="button"
             onClick={() => void load()}
-            className="mt-6 rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+            className="mt-6 rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
           >
             Try Again
           </button>
@@ -368,7 +368,7 @@ export default function ExamResultsView() {
           </p>
           <Link
             href="/courses"
-            className="mt-6 inline-block rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+            className="mt-6 inline-block rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
           >
             Explore Courses
           </Link>
@@ -381,7 +381,7 @@ export default function ExamResultsView() {
           </p>
           <Link
             href="/exam"
-            className="mt-6 inline-block rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+            className="mt-6 inline-block rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
           >
             Browse Public Exams
           </Link>
@@ -391,7 +391,7 @@ export default function ExamResultsView() {
           {visibleGroups.map((group) => (
             <article
               key={group.courseSlug ?? "__general"}
-              className="overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-lg shadow-black/20"
+              className="overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-sm"
             >
               {/* Course summary — overall totals for this course only */}
               <header className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 bg-ink/5 px-5 py-4">

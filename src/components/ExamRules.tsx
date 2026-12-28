@@ -221,7 +221,7 @@ export function ExamRulesModal({
             <button
               type="button"
               onClick={onStart}
-              className="rounded-xl bg-primary-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-500 active:scale-[0.98]"
+              className="rounded-xl bg-primary-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-500 active:scale-[0.98]"
             >
               I Understand &amp; Start Exam →
             </button>

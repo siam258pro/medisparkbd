@@ -339,7 +339,7 @@ export default function ManualRankingManager() {
           <p className="text-xs font-extrabold uppercase tracking-widest text-primary-600 admin-dark:text-primary-400">
             Result Control
           </p>
-          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white sm:text-3xl">
+          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white sm:text-3xl">
             Manual Exam Ranking
           </h1>
           <p className="mt-1 text-sm text-slate-500 admin-dark:text-slate-400">
@@ -399,7 +399,7 @@ export default function ManualRankingManager() {
               className={`rounded-xl px-4 py-2.5 text-xs font-extrabold transition ${
                 enabled
                   ? "border border-emerald-500/40 bg-emerald-600 text-white hover:bg-emerald-700"
-                  : "border border-slate-300 bg-slate-100 text-slate-700 hover:bg-slate-200 admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-slate-200"
+                  : "border border-slate-300 bg-slate-100 text-slate-700 hover:bg-slate-200 admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-slate-200"
               }`}
             >
               {toggling
@@ -414,7 +414,7 @@ export default function ManualRankingManager() {
                 href={`/exam/${encodeURIComponent(selectedExamId)}/ranking`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-xl border border-[#bfdbfe] bg-[#eff6ff] px-3.5 py-2.5 text-xs font-bold text-[#1a3a78] transition hover:bg-[#dbeafe] admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-[#93c5fd]"
+                className="rounded-xl border border-[#dcdce1] bg-[#f5f5f7] px-3.5 py-2.5 text-xs font-bold text-[#c8102e] transition hover:bg-[#eaeaea] admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-[#f4a3ae]"
               >
                 Public Page ↗
               </Link>
@@ -423,11 +423,11 @@ export default function ManualRankingManager() {
         </div>
 
         {examMeta && (
-          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 text-xs admin-dark:border-[#1e3a65]">
-            <span className="rounded-full bg-slate-100 px-3 py-1 font-bold text-slate-700 admin-dark:bg-[#0f2547] admin-dark:text-slate-300">
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 text-xs admin-dark:border-[#2a2a2f]">
+            <span className="rounded-full bg-slate-100 px-3 py-1 font-bold text-slate-700 admin-dark:bg-[#17171a] admin-dark:text-slate-300">
               Total Marks: {examMeta.totalMarks}
             </span>
-            <span className="rounded-full bg-slate-100 px-3 py-1 font-bold text-slate-700 admin-dark:bg-[#0f2547] admin-dark:text-slate-300">
+            <span className="rounded-full bg-slate-100 px-3 py-1 font-bold text-slate-700 admin-dark:bg-[#17171a] admin-dark:text-slate-300">
               Students: {stats.count}
             </span>
             {stats.highest !== null && (
@@ -459,7 +459,7 @@ export default function ManualRankingManager() {
       {showForm && selectedExamId && (
         <form onSubmit={handleSubmit} className={`${cardClass} mt-5 p-5`}>
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-base font-extrabold text-[#0b1e3a] admin-dark:text-white">
+            <h2 className="text-base font-extrabold text-[#111113] admin-dark:text-white">
               {editingId ? "Edit Student Ranking" : "Add New Student to Ranking"}
             </h2>
             <button
@@ -634,8 +634,8 @@ export default function ManualRankingManager() {
             Loading ranking entries…
           </p>
         ) : visibleEntries.length === 0 ? (
-          <div className="mt-5 rounded-xl border border-dashed border-slate-200 p-10 text-center admin-dark:border-[#1e3a65]">
-            <p className="text-sm font-bold text-[#0b1e3a] admin-dark:text-white">
+          <div className="mt-5 rounded-xl border border-dashed border-slate-200 p-10 text-center admin-dark:border-[#2a2a2f]">
+            <p className="text-sm font-bold text-[#111113] admin-dark:text-white">
               {entries.length === 0
                 ? "No students added to this exam's manual ranking yet."
                 : "No matching students found."}
@@ -649,10 +649,10 @@ export default function ManualRankingManager() {
         ) : (
           <>
             {/* Desktop Table */}
-            <div className="mt-5 hidden overflow-x-auto rounded-xl border border-slate-200 admin-dark:border-[#1e3a65] md:block">
+            <div className="mt-5 hidden overflow-x-auto rounded-xl border border-slate-200 admin-dark:border-[#2a2a2f] md:block">
               <table className="w-full min-w-[760px] text-left text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-slate-400">
+                  <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-slate-400">
                     <th className="px-4 py-3">Rank</th>
                     <th className="px-4 py-3">Student</th>
                     <th className="px-4 py-3">Institution</th>
@@ -666,11 +666,11 @@ export default function ManualRankingManager() {
                   {visibleEntries.map((entry) => (
                     <tr
                       key={entry.id}
-                      className="border-b border-slate-100 last:border-0 admin-dark:border-[#1e3a65]/60"
+                      className="border-b border-slate-100 last:border-0 admin-dark:border-[#2a2a2f]/60"
                     >
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-extrabold text-[#0b1e3a] admin-dark:text-white">
+                          <span className="font-extrabold text-[#111113] admin-dark:text-white">
                             {formatOrdinalRank(entry.rank)}
                           </span>
                           {entry.isTied && (
@@ -688,7 +688,7 @@ export default function ManualRankingManager() {
                           )}
                         </div>
                       </td>
-                      <td className="px-4 py-3 font-bold text-[#0b1e3a] admin-dark:text-white">
+                      <td className="px-4 py-3 font-bold text-[#111113] admin-dark:text-white">
                         {entry.studentName}
                       </td>
                       <td className="px-4 py-3 text-slate-600 admin-dark:text-slate-300">
@@ -714,7 +714,7 @@ export default function ManualRankingManager() {
                           <button
                             type="button"
                             onClick={() => openEditForm(entry)}
-                            className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-100 admin-dark:border-[#1e3a65] admin-dark:text-slate-200 admin-dark:hover:bg-[#0f2547]"
+                            className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-100 admin-dark:border-[#2a2a2f] admin-dark:text-slate-200 admin-dark:hover:bg-[#17171a]"
                           >
                             Edit
                           </button>
@@ -738,7 +738,7 @@ export default function ManualRankingManager() {
               {visibleEntries.map((entry) => (
                 <li
                   key={entry.id}
-                  className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547]/60"
+                  className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a]/60"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
@@ -757,7 +757,7 @@ export default function ManualRankingManager() {
                           </span>
                         )}
                       </div>
-                      <p className="mt-1.5 text-sm font-extrabold text-[#0b1e3a] admin-dark:text-white">
+                      <p className="mt-1.5 text-sm font-extrabold text-[#111113] admin-dark:text-white">
                         {entry.studentName}
                       </p>
                       {entry.institution && (
@@ -783,11 +783,11 @@ export default function ManualRankingManager() {
                       {entry.additionalInfo && <p>{entry.additionalInfo}</p>}
                     </div>
                   )}
-                  <div className="mt-3 flex gap-2 border-t border-slate-200 pt-3 admin-dark:border-[#1e3a65]">
+                  <div className="mt-3 flex gap-2 border-t border-slate-200 pt-3 admin-dark:border-[#2a2a2f]">
                     <button
                       type="button"
                       onClick={() => openEditForm(entry)}
-                      className="flex-1 rounded-lg border border-slate-200 bg-white py-1.5 text-xs font-bold text-slate-700 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] admin-dark:text-slate-200"
+                      className="flex-1 rounded-lg border border-slate-200 bg-white py-1.5 text-xs font-bold text-slate-700 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] admin-dark:text-slate-200"
                     >
                       Edit
                     </button>

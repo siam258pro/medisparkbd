@@ -89,7 +89,7 @@ export default function AccessPermissionModal({
 
         <Link
           href="/courses"
-          className="mt-6 block rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+          className="mt-6 block rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
           onClick={onClose}
         >
           Explore Courses

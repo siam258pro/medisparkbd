@@ -58,7 +58,7 @@ export default function PublicExamRankingView({
         </p>
         <Link
           href={`/exam/${encodeURIComponent(exam.id)}`}
-          className="mt-6 inline-block rounded-xl bg-primary-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700"
+          className="mt-6 inline-block rounded-xl bg-primary-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700"
         >
           Back to Exam
         </Link>

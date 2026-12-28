@@ -138,7 +138,7 @@ export default function MediaLibraryPage() {
     <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">Media Library</h2>
+          <h2 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">Media Library</h2>
           <p className="mt-1.5 max-w-xl text-sm text-slate-500 admin-dark:text-slate-400">
             Centralized library for uploaded images — upload, search, copy URLs
             and delete unused files. New uploads go to media-server storage
@@ -189,22 +189,22 @@ export default function MediaLibraryPage() {
             <li key={item.id} className={`${cardClass} overflow-hidden`}>
               {item.mimeType.startsWith("image/") ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={item.url} alt={item.fileName} className="h-28 w-full bg-[#f1f5f9] object-cover admin-dark:bg-[#132a4f]" />
+                <img src={item.url} alt={item.fileName} className="h-28 w-full bg-[#f6f6f8] object-cover admin-dark:bg-[#1f1f23]" />
               ) : (
-                <div className="flex h-28 items-center justify-center bg-[#f1f5f9] text-xs font-bold text-slate-400 admin-dark:bg-[#132a4f]">
+                <div className="flex h-28 items-center justify-center bg-[#f6f6f8] text-xs font-bold text-slate-400 admin-dark:bg-[#1f1f23]">
                   {item.mimeType.split("/")[1]?.toUpperCase() || "FILE"}
                 </div>
               )}
               <div className="p-3">
-                <p className="truncate text-xs font-bold text-[#0b1e3a] admin-dark:text-zinc-100">{item.fileName}</p>
+                <p className="truncate text-xs font-bold text-[#111113] admin-dark:text-zinc-100">{item.fileName}</p>
                 <p className="text-[10px] text-slate-400">{formatBytes(item.size)} · {new Date(item.createdAt).toLocaleDateString()}</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   <button type="button" onClick={() => copyUrl(item.url)}
-                    className="rounded-lg border border-neutral-200 px-2 py-1 text-[10px] font-extrabold uppercase text-slate-500 transition hover:border-[#93c5fd] hover:text-[#1a3a78] admin-dark:border-zinc-700">
+                    className="rounded-lg border border-neutral-200 px-2 py-1 text-[10px] font-extrabold uppercase text-slate-500 transition hover:border-[#f4a3ae] hover:text-[#c8102e] admin-dark:border-zinc-700">
                     Copy URL
                   </button>
                   <button type="button" onClick={() => setInfoItem(item)}
-                    className="rounded-lg border border-neutral-200 px-2 py-1 text-[10px] font-extrabold uppercase text-slate-500 transition hover:border-[#93c5fd] hover:text-[#1a3a78] admin-dark:border-zinc-700">
+                    className="rounded-lg border border-neutral-200 px-2 py-1 text-[10px] font-extrabold uppercase text-slate-500 transition hover:border-[#f4a3ae] hover:text-[#c8102e] admin-dark:border-zinc-700">
                     Info
                   </button>
                   <button type="button" onClick={() => void remove(item.id)}
@@ -222,10 +222,10 @@ export default function MediaLibraryPage() {
       {infoItem && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-6" role="dialog" aria-modal="true">
           <div className={`${cardClass} w-full max-w-md p-5 sm:p-6`}>
-            <h3 className="text-base font-extrabold text-[#0b1e3a] admin-dark:text-zinc-100">File Information</h3>
+            <h3 className="text-base font-extrabold text-[#111113] admin-dark:text-zinc-100">File Information</h3>
             {infoItem.mimeType.startsWith("image/") && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={infoItem.url} alt={infoItem.fileName} className="mt-3 max-h-48 w-full rounded-xl bg-[#f1f5f9] object-contain admin-dark:bg-[#132a4f]" />
+              <img src={infoItem.url} alt={infoItem.fileName} className="mt-3 max-h-48 w-full rounded-xl bg-[#f6f6f8] object-contain admin-dark:bg-[#1f1f23]" />
             )}
             <dl className="mt-4 space-y-2 text-xs">
               {[

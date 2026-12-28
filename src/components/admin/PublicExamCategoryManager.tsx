@@ -139,11 +139,11 @@ export default function PublicExamCategoryManager({
   return (
     <div>
       <nav className="mx-auto flex max-w-4xl items-center gap-2 px-4 pt-6 text-xs font-semibold text-slate-500 sm:px-6">
-        <Link href="/admin/public-exam" className="transition hover:text-[#1a3a78]">
+        <Link href="/admin/public-exam" className="transition hover:text-[#c8102e]">
           Public Exam Control
         </Link>
         <span aria-hidden="true">→</span>
-        <span className="text-[#0b1e3a] admin-dark:text-zinc-100">{label}</span>
+        <span className="text-[#111113] admin-dark:text-zinc-100">{label}</span>
       </nav>
 
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
@@ -151,7 +151,7 @@ export default function PublicExamCategoryManager({
         <div
           role="tablist"
           aria-label="Exam type"
-          className="mt-5 grid grid-cols-2 gap-1 rounded-2xl bg-white p-1.5 ring-1 ring-[#dbeafe] admin-dark:bg-[#112544] admin-dark:ring-[#1e3a65]"
+          className="mt-5 grid grid-cols-2 gap-1 rounded-2xl bg-white p-1.5 ring-1 ring-[#eaeaea] admin-dark:bg-[#141416] admin-dark:ring-[#2a2a2f]"
         >
           <button
             type="button"
@@ -160,8 +160,8 @@ export default function PublicExamCategoryManager({
             onClick={() => selectTab("live")}
             className={`rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wide transition sm:text-sm ${
               tab === "live"
-                ? "bg-[#0b1e3a] text-white shadow admin-dark:bg-white admin-dark:text-[#0b1e3a]"
-                : "text-slate-500 hover:bg-[#f1f5f9] hover:text-[#0b1e3a] admin-dark:text-slate-400 admin-dark:hover:bg-white/5 admin-dark:hover:text-white"
+                ? "bg-[#111113] text-white shadow admin-dark:bg-white admin-dark:text-[#111113]"
+                : "text-slate-500 hover:bg-[#f6f6f8] hover:text-[#111113] admin-dark:text-slate-400 admin-dark:hover:bg-white/5 admin-dark:hover:text-white"
             }`}
           >
             Live Exam
@@ -173,8 +173,8 @@ export default function PublicExamCategoryManager({
             onClick={() => selectTab("practice")}
             className={`rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wide transition sm:text-sm ${
               tab === "practice"
-                ? "bg-[#0b1e3a] text-white shadow admin-dark:bg-white admin-dark:text-[#0b1e3a]"
-                : "text-slate-500 hover:bg-[#f1f5f9] hover:text-[#0b1e3a] admin-dark:text-slate-400 admin-dark:hover:bg-white/5 admin-dark:hover:text-white"
+                ? "bg-[#111113] text-white shadow admin-dark:bg-white admin-dark:text-[#111113]"
+                : "text-slate-500 hover:bg-[#f6f6f8] hover:text-[#111113] admin-dark:text-slate-400 admin-dark:hover:bg-white/5 admin-dark:hover:text-white"
             }`}
           >
             Practice Exam
@@ -188,22 +188,22 @@ export default function PublicExamCategoryManager({
                 key={item.key}
                 type="button"
                 onClick={() => setSubject(item.key)}
-                className="group flex items-center gap-3 rounded-2xl border border-[#dbeafe] bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#2f6bce]/50 hover:shadow admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]"
+                className="group flex items-center gap-3 rounded-2xl border border-[#eaeaea] bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#c8102e]/50 hover:shadow admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0b1e3a]/5 text-[#0b1e3a] transition group-hover:bg-[#0b1e3a] group-hover:text-white admin-dark:bg-white/10 admin-dark:text-white admin-dark:group-hover:bg-white admin-dark:group-hover:text-[#0b1e3a]">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#111113]/5 text-[#111113] transition group-hover:bg-[#111113] group-hover:text-white admin-dark:bg-white/10 admin-dark:text-white admin-dark:group-hover:bg-white admin-dark:group-hover:text-[#111113]">
                   <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
                     <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                   </svg>
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-bold text-[#0b1e3a] admin-dark:text-zinc-100">
+                  <span className="block truncate text-sm font-bold text-[#111113] admin-dark:text-zinc-100">
                     {item.title}
                   </span>
                   <span className="mt-0.5 block text-xs font-semibold text-slate-500 admin-dark:text-slate-400">
                     {item.count} practice exam{item.count === 1 ? "" : "s"}
                   </span>
                 </span>
-                <span aria-hidden="true" className="shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[#0b1e3a] admin-dark:group-hover:text-white">
+                <span aria-hidden="true" className="shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[#111113] admin-dark:group-hover:text-white">
                   →
                 </span>
               </button>

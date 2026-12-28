@@ -209,9 +209,9 @@ export default function FeaturedCoursesPage() {
   }
 
   const iconButtonClass =
-    "flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 text-slate-500 transition hover:border-[#93c5fd] hover:text-[#1a3a78] disabled:cursor-not-allowed disabled:opacity-30 admin-dark:border-zinc-700 admin-dark:text-slate-400";
+    "flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 text-slate-500 transition hover:border-[#f4a3ae] hover:text-[#c8102e] disabled:cursor-not-allowed disabled:opacity-30 admin-dark:border-zinc-700 admin-dark:text-slate-400";
   const cardClass =
-    "rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 shadow-sm transition-colors duration-300 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]";
+    "rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 shadow-sm transition-colors duration-300 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]";
 
   const featuredSlugs = new Set((featured ?? []).map((r) => r.courseSlug));
   const available = catalog.filter((course) => !featuredSlugs.has(course.slug));
@@ -220,7 +220,7 @@ export default function FeaturedCoursesPage() {
     <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
       {/* Page header */}
       <header>
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">
+        <h2 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">
           Featured Courses
         </h2>
         <p className="mt-1.5 text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">
@@ -256,7 +256,7 @@ export default function FeaturedCoursesPage() {
                       key={record.courseSlug}
                       className={`flex flex-wrap items-center gap-3 rounded-xl border px-4 py-3 transition ${
                         record.isActive
-                          ? "border-neutral-200 bg-[#f8fbff] admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547]/60"
+                          ? "border-neutral-200 bg-[#fafafa] admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a]/60"
                           : "border-dashed border-neutral-300 bg-transparent opacity-60 admin-dark:border-zinc-700"
                       }`}
                     >
@@ -268,7 +268,7 @@ export default function FeaturedCoursesPage() {
                         aria-label={`Enable ${course?.name ?? record.courseSlug}`}
                       />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-bold text-[#0b1e3a] admin-dark:text-zinc-100">
+                        <span className="block truncate text-sm font-bold text-[#111113] admin-dark:text-zinc-100">
                           {index + 1}. {course?.name ?? record.courseSlug}
                         </span>
                         <span className="block truncate text-xs text-slate-500">
@@ -330,10 +330,10 @@ export default function FeaturedCoursesPage() {
                 {available.map((course) => (
                   <li
                     key={course.slug}
-                    className="flex flex-wrap items-center gap-3 rounded-xl bg-[#f8fbff] px-4 py-2.5 admin-dark:bg-[#132a4f]/60"
+                    className="flex flex-wrap items-center gap-3 rounded-xl bg-[#fafafa] px-4 py-2.5 admin-dark:bg-[#1f1f23]/60"
                   >
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold text-[#0b1e3a] admin-dark:text-zinc-100">
+                      <span className="block truncate text-sm font-semibold text-[#111113] admin-dark:text-zinc-100">
                         {course.name}
                       </span>
                       <span className="block truncate text-xs text-slate-500">
@@ -346,7 +346,7 @@ export default function FeaturedCoursesPage() {
                     <button
                       type="button"
                       onClick={() => featureCourse(course.slug)}
-                      className="shrink-0 rounded-lg border border-neutral-200 px-3 py-1.5 text-xs font-bold text-zinc-600 transition hover:border-[#93c5fd] hover:text-[#1a3a78] admin-dark:border-zinc-700 admin-dark:text-zinc-300"
+                      className="shrink-0 rounded-lg border border-neutral-200 px-3 py-1.5 text-xs font-bold text-zinc-600 transition hover:border-[#f4a3ae] hover:text-[#c8102e] admin-dark:border-zinc-700 admin-dark:text-zinc-300"
                     >
                       + Feature
                     </button>

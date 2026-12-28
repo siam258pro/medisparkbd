@@ -45,7 +45,7 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
       title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
-      className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-ink/10 bg-ink/5 text-neutral-400 transition hover:border-primary-500/50 hover:bg-primary-500/10 hover:text-heading"
+      className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-ink/10 bg-ink/[0.04] text-neutral-400 transition hover:border-primary-500/40 hover:bg-primary-500/10 hover:text-heading"
     >
       <span
         className={`absolute transition-all duration-300 ${

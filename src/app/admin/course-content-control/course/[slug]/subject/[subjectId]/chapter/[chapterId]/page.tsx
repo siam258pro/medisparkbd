@@ -84,20 +84,20 @@ export default function ChapterContentsPage({
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <h1 className="mt-3 text-xl font-extrabold text-[#0b1e3a] admin-dark:text-white">Chapter Contents</h1>
+      <h1 className="mt-3 text-xl font-extrabold text-[#111113] admin-dark:text-white">Chapter Contents</h1>
       <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">Add Class, Notes, PDF etc. inside this chapter.</p>
 
       {/* Add / Edit form */}
-      <div className="mt-6 rounded-2xl border border-ink/10 bg-white admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-4 sm:p-5">
-        <h2 className="text-sm font-extrabold text-[#0b1e3a] admin-dark:text-white">{editingId ? "Edit Content" : "Add Content"}</h2>
+      <div className="mt-6 rounded-2xl border border-ink/10 bg-white admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-4 sm:p-5">
+        <h2 className="text-sm font-extrabold text-[#111113] admin-dark:text-white">{editingId ? "Edit Content" : "Add Content"}</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <label className="text-xs font-bold text-slate-600 admin-dark:text-slate-300">Title *</label>
-            <input placeholder="e.g. Class 1, Notes 01" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="mt-1 w-full rounded-xl border border-primary-500/40 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3.5 py-2.5 text-sm text-[#0b1e3a] outline-none admin-dark:text-white" />
+            <input placeholder="e.g. Class 1, Notes 01" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="mt-1 w-full rounded-xl border border-primary-500/40 bg-[#fafafa] admin-dark:bg-[#17171a] px-3.5 py-2.5 text-sm text-[#111113] outline-none admin-dark:text-white" />
           </div>
           <div>
             <label className="text-xs font-bold text-slate-600 admin-dark:text-slate-300">Type</label>
-            <select value={form.contentType} onChange={(e) => setForm({ ...form, contentType: e.target.value })} className="mt-1 w-full rounded-xl border border-ink/15 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3.5 py-2.5 text-sm text-[#0b1e3a] outline-none admin-dark:text-white">
+            <select value={form.contentType} onChange={(e) => setForm({ ...form, contentType: e.target.value })} className="mt-1 w-full rounded-xl border border-ink/15 bg-[#fafafa] admin-dark:bg-[#17171a] px-3.5 py-2.5 text-sm text-[#111113] outline-none admin-dark:text-white">
               <option value="class">Class</option>
               <option value="note">Note</option>
               <option value="pdf">PDF</option>
@@ -109,15 +109,15 @@ export default function ChapterContentsPage({
           </div>
           <div>
             <label className="text-xs font-bold text-slate-600 admin-dark:text-slate-300">Duration (min)</label>
-            <input type="number" min="0" value={form.durationMinutes} onChange={(e) => setForm({ ...form, durationMinutes: e.target.value })} className="mt-1 w-full rounded-xl border border-ink/15 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3.5 py-2.5 text-sm text-[#0b1e3a] outline-none admin-dark:text-white" />
+            <input type="number" min="0" value={form.durationMinutes} onChange={(e) => setForm({ ...form, durationMinutes: e.target.value })} className="mt-1 w-full rounded-xl border border-ink/15 bg-[#fafafa] admin-dark:bg-[#17171a] px-3.5 py-2.5 text-sm text-[#111113] outline-none admin-dark:text-white" />
           </div>
           <div className="sm:col-span-2">
             <label className="text-xs font-bold text-slate-600 admin-dark:text-slate-300">Video URL (YouTube etc.)</label>
-            <input placeholder="https://www.youtube.com/watch?v=..." value={form.videoUrl} onChange={(e) => setForm({ ...form, videoUrl: e.target.value })} className="mt-1 w-full rounded-xl border border-ink/15 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3.5 py-2.5 text-sm text-[#0b1e3a] outline-none admin-dark:text-white" />
+            <input placeholder="https://www.youtube.com/watch?v=..." value={form.videoUrl} onChange={(e) => setForm({ ...form, videoUrl: e.target.value })} className="mt-1 w-full rounded-xl border border-ink/15 bg-[#fafafa] admin-dark:bg-[#17171a] px-3.5 py-2.5 text-sm text-[#111113] outline-none admin-dark:text-white" />
           </div>
           <div className="sm:col-span-2">
             <label className="text-xs font-bold text-slate-600 admin-dark:text-slate-300">File URL (PDF/Note)</label>
-            <input placeholder="https://..." value={form.fileUrl} onChange={(e) => setForm({ ...form, fileUrl: e.target.value })} className="mt-1 w-full rounded-xl border border-ink/15 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3.5 py-2.5 text-sm text-[#0b1e3a] outline-none admin-dark:text-white" />
+            <input placeholder="https://..." value={form.fileUrl} onChange={(e) => setForm({ ...form, fileUrl: e.target.value })} className="mt-1 w-full rounded-xl border border-ink/15 bg-[#fafafa] admin-dark:bg-[#17171a] px-3.5 py-2.5 text-sm text-[#111113] outline-none admin-dark:text-white" />
           </div>
           <div className="sm:col-span-2 flex gap-2 justify-end">
             {editingId && <button type="button" onClick={() => { setEditingId(null); setForm({ title: "", contentType: "class", videoUrl: "", fileUrl: "", durationMinutes: "0" }); }} className="rounded-xl border border-ink/15 px-4 py-2.5 text-sm font-semibold text-slate-600 admin-dark:text-slate-300">Cancel</button>}
@@ -128,7 +128,7 @@ export default function ChapterContentsPage({
 
       {/* List */}
       <div className="mt-6">
-        <h3 className="text-sm font-bold text-[#0b1e3a] admin-dark:text-white">Contents — {contents.length}</h3>
+        <h3 className="text-sm font-bold text-[#111113] admin-dark:text-white">Contents — {contents.length}</h3>
         <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">Drag the handle or use ↑ ↓ — the order saves to the database{busy ? " · Saving…" : ""}.</p>
         {contents.length === 0 ? (
           <p className="mt-3 rounded-xl border border-dashed border-ink/15 px-4 py-8 text-center text-sm text-slate-500 admin-dark:text-slate-400">No content yet. Add Class 1, Notes etc. above.</p>
@@ -138,7 +138,7 @@ export default function ChapterContentsPage({
               const handle = contentDnd.handleProps(idx);
               const isDragging = contentDnd.dragIndex === idx;
               return (
-              <li key={c.id} ref={contentDnd.rowRef(c.id)} className={`flex flex-wrap items-center gap-3 rounded-xl border border-[#dbeafe] bg-white admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-4${isDragging ? " z-10 border-primary-500/70 shadow-xl shadow-primary-900/20" : ""}`} style={isDragging ? { transition: "none" } : undefined}>
+              <li key={c.id} ref={contentDnd.rowRef(c.id)} className={`flex flex-wrap items-center gap-3 rounded-xl border border-[#eaeaea] bg-white admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-4${isDragging ? " z-10 border-primary-500/70 shadow-xl shadow-primary-900/20" : ""}`} style={isDragging ? { transition: "none" } : undefined}>
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-600/15 text-xs font-black text-primary-700 admin-dark:text-primary-400">{String(idx + 1).padStart(2, "0")}</span>
                 <span
                   role="button"
@@ -149,15 +149,15 @@ export default function ChapterContentsPage({
                   onPointerMove={handle.onPointerMove}
                   onPointerUp={handle.onPointerUp}
                   onPointerCancel={handle.onPointerCancel}
-                  className="flex h-9 w-8 cursor-grab touch-none items-center justify-center rounded-lg text-base font-black text-slate-400 hover:bg-[#f1f5f9] hover:text-primary-600 active:cursor-grabbing admin-dark:text-slate-500"
+                  className="flex h-9 w-8 cursor-grab touch-none items-center justify-center rounded-lg text-base font-black text-slate-400 hover:bg-[#f6f6f8] hover:text-primary-600 active:cursor-grabbing admin-dark:text-slate-500"
                 >
                   ⠿
                 </span>
                 <span className="flex-1 min-w-0">
-                  <span className="block truncate text-sm font-bold text-[#0b1e3a] admin-dark:text-white">{c.title}</span>
+                  <span className="block truncate text-sm font-bold text-[#111113] admin-dark:text-white">{c.title}</span>
                   <span className="text-xs text-slate-500 admin-dark:text-slate-400">{c.contentType} {c.durationMinutes > 0 ? `· ${c.durationMinutes} min` : ""}</span>
                 </span>
-                <button type="button" onClick={() => { setEditingId(c.id); setForm({ title: c.title, contentType: c.contentType, videoUrl: c.videoUrl ?? "", fileUrl: c.fileUrl ?? "", durationMinutes: String(c.durationMinutes) }); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-bold text-[#0b1e3a] admin-dark:text-white">Edit</button>
+                <button type="button" onClick={() => { setEditingId(c.id); setForm({ title: c.title, contentType: c.contentType, videoUrl: c.videoUrl ?? "", fileUrl: c.fileUrl ?? "", durationMinutes: String(c.durationMinutes) }); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-bold text-[#111113] admin-dark:text-white">Edit</button>
                 <button type="button" disabled={busy} onClick={async () => { if (window.confirm(`Delete "${c.title}"?`)) await post({ action: "delete-content", id: c.id }, "Removed."); }} className="rounded-lg border border-red-500/30 bg-red-500/5 px-3 py-1.5 text-xs font-bold text-red-600 admin-dark:text-red-400">Delete</button>
                 <span className="flex gap-1">
                   <button type="button" disabled={busy || idx === 0} onClick={async () => { const ids = [...contents]; [ids[idx], ids[idx - 1]] = [ids[idx - 1], ids[idx]]; await post({ action: "reorder-contents", orderedIds: ids.map((x) => x.id) }, "Reordered."); }} className="flex h-7 w-7 items-center justify-center rounded-lg border border-ink/15 bg-white text-slate-600 disabled:opacity-30">↑</button>

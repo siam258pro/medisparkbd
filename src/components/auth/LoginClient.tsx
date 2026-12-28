@@ -107,19 +107,20 @@ export default function LoginClient() {
   const visibleError = error ?? authError;
 
   return (
-    <main className="relative flex flex-1 items-center justify-center overflow-hidden bg-dark-950 px-4 py-16">
-      <div className="pointer-events-none absolute inset-0 bg-neutral-dots opacity-60" />
-      <div className="pointer-events-none absolute -left-32 -top-32 h-80 w-80 rounded-full bg-primary-600/15 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-32 -right-32 h-80 w-80 rounded-full bg-primary-900/30 blur-3xl" />
+    <main className="relative flex flex-1 items-center justify-center overflow-hidden bg-dark-950 px-4 py-16 sm:py-20">
+      <div className="pointer-events-none absolute inset-0 bg-grid-lines opacity-60" />
+      <div className="pointer-events-none absolute -left-32 -top-32 h-80 w-80 rounded-full bg-primary-600/[0.08] blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 -right-32 h-80 w-80 rounded-full bg-primary-600/[0.06] blur-3xl" />
 
-      <div className="relative w-full max-w-md rounded-2xl border border-ink/10 bg-dark-900 p-8 shadow-2xl shadow-black/40">
+      <div className="relative w-full max-w-md overflow-hidden rounded-3xl border border-ink/10 bg-dark-900 p-8 shadow-[0_24px_60px_-32px_rgb(0_0_0/0.55)]">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary-600/60 to-transparent" />
         <div className="flex justify-center">
           <Logo />
         </div>
-        <h1 className="mt-6 text-center text-2xl font-extrabold text-heading">
+        <h1 className="mt-6 text-center font-display text-2xl font-bold tracking-tight text-heading">
           Login to MediSpark
         </h1>
-        <p className="mt-2 text-center text-sm text-neutral-400">
+        <p className="mt-2 text-center text-sm leading-relaxed text-neutral-400">
           Continue with your Google account to access your student dashboard.
         </p>
 
@@ -140,7 +141,7 @@ export default function LoginClient() {
               type="button"
               onClick={handleGoogleSignIn}
               disabled={signingIn || authLoading}
-              className="mt-8 flex w-full items-center justify-center gap-3 rounded-xl bg-white px-6 py-3 font-semibold text-neutral-900 shadow-lg transition hover:bg-neutral-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-8 flex w-full items-center justify-center gap-3 rounded-xl bg-white px-6 py-3 font-semibold text-neutral-900 shadow-sm ring-1 ring-black/5 transition hover:bg-neutral-100 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <GoogleIcon />
               {signingIn ? "Signing in..." : "Continue with Google"}
@@ -161,7 +162,7 @@ export default function LoginClient() {
 
         <Link
           href="/"
-          className="mt-6 block rounded-xl border border-ink/15 bg-ink/5 px-6 py-3 text-center font-semibold text-heading transition hover:border-primary-500/60 hover:bg-ink/10"
+          className="ms-btn-secondary mt-6 w-full"
         >
           Back to Home
         </Link>

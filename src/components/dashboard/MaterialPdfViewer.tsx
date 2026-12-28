@@ -123,7 +123,7 @@ export default function MaterialPdfViewer({
         <p className="mt-2 text-sm text-neutral-400">Read-only PDF · View in app · No editing tools</p>
       </header>
 
-      <div className="mt-6 overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-lg shadow-black/20">
+      <div className="mt-6 overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-sm">
         <div className="flex items-center justify-between border-b border-ink/10 bg-dark-950 px-4 py-3">
           <span className="text-xs font-bold uppercase tracking-wide text-neutral-400">PDF Viewer</span>
           <a href={material.fileUrl} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-ink/15 bg-dark-900 px-3 py-1.5 text-xs font-bold text-heading transition hover:bg-ink/10">

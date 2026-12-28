@@ -6,52 +6,52 @@
 <title>Exam Paste Format Guide — MediSpark BD</title>
 <style>
   * { box-sizing: border-box; }
-  body { font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif; background: #f1f5f9; color: #0b1e3a; margin: 0; padding: 16px; line-height: 1.8; }
+  body { font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif; background: #f6f6f8; color: #111113; margin: 0; padding: 16px; line-height: 1.8; }
   .wrap { max-width: 880px; margin: 0 auto; }
-  .card { background: #fff; border: 1px solid #dbeafe; border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(11,30,58,.06); }
+  .card { background: #fff; border: 1px solid #eaeaea; border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(23,23,23,.06); }
   h1 { font-size: 22px; margin: 0 0 4px; }
-  h2 { font-size: 17px; margin: 0 0 8px; color: #1a3a78; }
-  .sub { color: #64748b; font-size: 13px; margin-bottom: 12px; }
-  pre { background: #0b1e3a; color: #e8eefc; border-radius: 12px; padding: 14px; overflow-x: auto; font-size: 13.5px; line-height: 1.9; white-space: pre-wrap; }
-  code.inline { background: #eff6ff; border: 1px solid #dbeafe; border-radius: 6px; padding: 0 6px; font-size: 13px; color: #1a3a78; white-space: nowrap; }
+  h2 { font-size: 17px; margin: 0 0 8px; color: #c8102e; }
+  .sub { color: #737373; font-size: 13px; margin-bottom: 12px; }
+  pre { background: #111113; color: #e8eefc; border-radius: 12px; padding: 14px; overflow-x: auto; font-size: 13.5px; line-height: 1.9; white-space: pre-wrap; }
+  code.inline { background: #f5f5f7; border: 1px solid #eaeaea; border-radius: 6px; padding: 0 6px; font-size: 13px; color: #c8102e; white-space: nowrap; }
   .ok { border-left: 5px solid #16a34a; }
   .bad { border-left: 5px solid #dc2626; }
-  .info { border-left: 5px solid #234e9f; }
+  .info { border-left: 5px solid #d61532; }
   .phy { border-left: 5px solid #7c3aed; }
   .che { border-left: 5px solid #0891b2; }
   .eng { border-left: 5px solid #ea580c; }
   .tag { display: inline-block; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
   .tag.ok { background: #dcfce7; color: #166534; }
   .tag.bad { background: #fee2e2; color: #991b1b; }
-  .tag.info { background: #dbeafe; color: #1a3a78; }
+  .tag.info { background: #eaeaea; color: #c8102e; }
   .tag.phy { background: #ede9fe; color: #5b21b6; }
   .tag.che { background: #cffafe; color: #0e7490; }
   .tag.eng { background: #ffedd5; color: #9a3412; }
   ul { margin: 6px 0; padding-left: 20px; font-size: 14px; }
   li { margin-bottom: 4px; }
-  button.copy { background: #1a3a78; color: #fff; border: 0; border-radius: 10px; padding: 9px 18px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+  button.copy { background: #c8102e; color: #fff; border: 0; border-radius: 10px; padding: 9px 18px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 10px; }
   button.copy:active { transform: scale(.97); }
   .steps { display: grid; gap: 8px; font-size: 14px; }
-  .step { background: #f8fbff; border: 1px solid #dbeafe; border-radius: 10px; padding: 8px 12px; }
-  .step b { color: #1a3a78; }
+  .step { background: #fafafa; border: 1px solid #eaeaea; border-radius: 10px; padding: 8px 12px; }
+  .step b { color: #c8102e; }
   .palette { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
-  .palette button { font-size: 16px; background: #f8fbff; border: 1px solid #dbeafe; border-radius: 8px; padding: 4px 10px; cursor: pointer; color: #0b1e3a; }
-  .palette button:active { background: #dbeafe; }
-  .pal-label { font-size: 12px; font-weight: 800; color: #64748b; margin: 10px 0 2px; }
+  .palette button { font-size: 16px; background: #fafafa; border: 1px solid #eaeaea; border-radius: 8px; padding: 4px 10px; cursor: pointer; color: #111113; }
+  .palette button:active { background: #eaeaea; }
+  .pal-label { font-size: 12px; font-weight: 800; color: #737373; margin: 10px 0 2px; }
   .lang-switch { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-  .lang-switch button { border: 0; border-radius: 10px; padding: 8px 18px; font-size: 13px; font-weight: 800; cursor: pointer; background: #e2e8f0; color: #0b1e3a; }
-  .lang-switch button.active-bn { background: #1a3a78; color: #fff; }
+  .lang-switch button { border: 0; border-radius: 10px; padding: 8px 18px; font-size: 13px; font-weight: 800; cursor: pointer; background: #e4e4e7; color: #111113; }
+  .lang-switch button.active-bn { background: #c8102e; color: #fff; }
   .lang-switch button.active-en { background: #059669; color: #fff; }
   body[data-uilang="bn"] [data-lang="en"] { display: none; }
   body[data-uilang="en"] [data-lang="bn"] { display: none; }
-  textarea.fmt { width: 100%; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; padding: 12px; font-size: 13.5px; line-height: 1.8; font-family: inherit; color: #0b1e3a; resize: vertical; }
-  textarea.fmt:focus { outline: none; border-color: #234e9f; background: #fff; }
+  textarea.fmt { width: 100%; border: 1px solid #d4d4d8; border-radius: 12px; background: #fafafa; padding: 12px; font-size: 13.5px; line-height: 1.8; font-family: inherit; color: #111113; resize: vertical; }
+  textarea.fmt:focus { outline: none; border-color: #d61532; background: #fff; }
   .fmt-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
-  .fmt-row select { border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 700; background: #fff; color: #0b1e3a; }
-  button.primary { background: #1a3a78; color: #fff; border: 0; border-radius: 10px; padding: 9px 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .fmt-row select { border: 1px solid #d4d4d8; border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 700; background: #fff; color: #111113; }
+  button.primary { background: #c8102e; color: #fff; border: 0; border-radius: 10px; padding: 9px 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
   button.primary:active { transform: scale(.97); }
-  button.ghost { background: #fff; color: #334155; border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: 700; cursor: pointer; }
-  .stat { font-size: 12px; font-weight: 700; color: #475569; background: #f1f5f9; border-radius: 8px; padding: 4px 10px; }
+  button.ghost { background: #fff; color: #334155; border: 1px solid #d4d4d8; border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .stat { font-size: 12px; font-weight: 700; color: #475569; background: #f6f6f8; border-radius: 8px; padding: 4px 10px; }
   .stat.ok { background: #dcfce7; color: #166534; }
   .stat.warn { background: #fef3c7; color: #92400e; }
   @media (max-width: 560px) { body { padding: 10px; } .card { padding: 14px; } h1 { font-size: 19px; } }

@@ -107,7 +107,7 @@ export default function QaAskForm({
         <button
           type="button"
           onClick={onClose}
-          className="mt-4 rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-primary-900/40 transition hover:bg-primary-700"
+          className="mt-4 rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-primary-900/25 transition hover:bg-primary-700"
         >
           Back to Questions
         </button>
@@ -118,7 +118,7 @@ export default function QaAskForm({
   return (
     <form
       onSubmit={(event) => void handleSubmit(event)}
-      className="rounded-2xl border border-ink/10 bg-dark-900 p-6 shadow-lg shadow-black/20 sm:p-8"
+      className="rounded-2xl border border-ink/10 bg-dark-900 p-6 shadow-sm sm:p-8"
     >
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-bold text-heading">{cardSettings?.title ?? "Ask a Question"}</h2>
@@ -280,7 +280,7 @@ export default function QaAskForm({
             <button
               type="submit"
               disabled={!canSubmit}
-              className="flex-1 rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:border disabled:border-ink/10 disabled:bg-dark-800 disabled:text-neutral-500 disabled:shadow-none"
+              className="flex-1 rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:border disabled:border-ink/10 disabled:bg-dark-800 disabled:text-neutral-500 disabled:shadow-none"
             >
               {busy ? "Submitting…" : (cardSettings?.submitLabel ?? "Submit Question")}
             </button>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
 type CategoryCardProps = {
@@ -78,67 +78,55 @@ export default function CategoryCard({
   return (
     <Link
       href={href}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 p-6 shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-primary-600/60 hover:shadow-primary-900/30 active:scale-[0.99]"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary-500/35 hover:shadow-xl hover:shadow-primary-900/10 active:scale-[0.99] sm:p-6"
     >
-      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary-600/10 blur-3xl transition duration-300 group-hover:bg-primary-600/20" />
-      <div className="pointer-events-none absolute inset-0 bg-medical-dots opacity-30" />
+      <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-primary-600/[0.06] blur-2xl transition duration-300 group-hover:bg-primary-600/10" />
 
-      {/* Icon on the left, course name beside it. */}
-      <div className="relative flex items-center gap-4">
+      <div className="relative flex items-center gap-3.5">
         {image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={image}
             alt=""
-            className="h-14 w-14 shrink-0 rounded-2xl object-cover transition duration-300 group-hover:shadow-md group-hover:shadow-primary-900/50"
+            className="h-12 w-12 shrink-0 rounded-xl object-cover ring-1 ring-ink/10"
           />
         ) : (
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary-600/15 text-primary-500 transition duration-300 group-hover:bg-primary-600 group-hover:text-heading group-hover:shadow-md group-hover:shadow-primary-900/50">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-600/10 text-primary-500 transition duration-300 group-hover:bg-primary-600 group-hover:text-white">
             {icon ?? null}
           </span>
         )}
-        <h2 className="text-lg font-extrabold leading-snug text-heading transition duration-300 group-hover:text-primary-400 sm:text-xl">
+        <h2 className="font-display text-base font-bold leading-snug tracking-tight text-heading transition duration-300 group-hover:text-primary-400 sm:text-lg">
           {title}
         </h2>
       </div>
 
-      {/* Dynamic category-wise course availability — replaces static description */}
-      <div className="relative mt-3 flex items-center gap-2 text-sm font-semibold">
+      <div className="relative mt-4 flex items-center gap-2 text-[13px] font-medium">
         {count === null ? (
           <>
-            <span className="relative flex h-2.5 w-2.5 shrink-0">
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-neutral-500" />
-            </span>
+            <span className="relative flex h-2 w-2 shrink-0 rounded-full bg-neutral-500" />
             <span className="text-neutral-500">Loading...</span>
           </>
         ) : count === 0 ? (
           <>
-            <span className="relative flex h-2.5 w-2.5 shrink-0">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-red-500 shadow-[0_0_0_4px_rgba(239,68,68,0.18)]" />
-            </span>
+            <span className="relative flex h-2 w-2 shrink-0 rounded-full bg-red-500" />
             <span className="text-red-400">{formatAvailability(count)}</span>
           </>
         ) : (
           <>
-            <span className="relative flex h-2.5 w-2.5 shrink-0">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.18)]" />
-            </span>
+            <span className="relative flex h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
             <span className="text-emerald-400">{formatAvailability(count)}</span>
           </>
         )}
       </div>
 
-      {/* Single rounded-square action button — text and arrow together. */}
-      <div className="relative mt-4">
-        <span className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary-600 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-primary-900/40 transition duration-300 group-hover:bg-primary-700 group-hover:shadow-primary-900/60">
+      <div className="relative mt-5">
+        <span className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary-900/25 transition duration-300 group-hover:bg-primary-700">
           Explore Course
           <svg
-            className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+            className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2.4"
+            strokeWidth="2.2"
             strokeLinecap="round"
             strokeLinejoin="round"
             viewBox="0 0 24 24"

@@ -51,7 +51,12 @@ export default function AnnouncementBar() {
       className="relative z-[60] bg-primary-600 text-white"
     >
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5 sm:px-6">
-        <span aria-hidden className="text-base leading-none">📣</span>
+        <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/15">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+            <path d="m3 11 18-5v12L3 13v-2Z" />
+            <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
+          </svg>
+        </span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-bold">{announcement.title}</p>
           {announcement.description && (
@@ -63,7 +68,7 @@ export default function AnnouncementBar() {
         {announcement.buttonText && announcement.buttonHref && (
           <Link
             href={announcement.buttonHref}
-            className="shrink-0 rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-primary-700 transition hover:bg-neutral-100 active:scale-[0.98]"
+            className="shrink-0 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-primary-700 transition hover:bg-primary-50 active:scale-[0.98]"
           >
             {announcement.buttonText}
           </Link>

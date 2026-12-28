@@ -130,13 +130,13 @@ export default function ExamCategoryCards({
   useVisibleInterval(load, AUTO_REFRESH_MS);
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+    <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       {categories === null ? (
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4" aria-label="Loading exam categories">
           {[0, 1, 2, 3].map((key) => (
             <div
               key={key}
-              className="flex flex-col rounded-2xl border border-ink/10 bg-dark-900 p-6 shadow-lg shadow-black/20"
+              className="flex flex-col rounded-2xl border border-ink/10 bg-dark-900 p-6 shadow-sm"
             >
               <div className="flex items-center gap-4">
                 <span className="h-14 w-14 shrink-0 animate-pulse rounded-2xl bg-primary-600/15" />
@@ -161,7 +161,7 @@ export default function ExamCategoryCards({
             <Link
               key={category.id}
               href={`${basePath}/${routeKeyFor(category.slug)}`}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 p-6 shadow-lg shadow-black/20 transform-gpu will-change-transform transition duration-150 ease-out hover:-translate-y-1 hover:border-primary-600/60 hover:shadow-primary-900/30 active:scale-[0.99] touch-manipulation"
+              className="group relative flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 p-6 shadow-sm transform-gpu will-change-transform transition duration-150 ease-out hover:-translate-y-1 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10 active:scale-[0.99] touch-manipulation"
             >
               <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary-600/10 blur-3xl transition duration-150 ease-out group-hover:bg-primary-600/20" />
               <div className="pointer-events-none absolute inset-0 bg-medical-dots opacity-30" />
@@ -205,7 +205,7 @@ export default function ExamCategoryCards({
               </div>
 
               <div className="relative mt-auto pt-6">
-                <span className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-primary-900/40 transition duration-150 ease-out group-hover:bg-primary-700 group-hover:shadow-primary-900/60">
+                <span className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-primary-900/25 transition duration-150 ease-out group-hover:bg-primary-700 group-hover:shadow-primary-900/60">
                   Explore Exam
                   <svg
                     className="h-4 w-4 transition-transform duration-150 ease-out group-hover:translate-x-1"

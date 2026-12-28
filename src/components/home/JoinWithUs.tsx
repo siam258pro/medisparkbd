@@ -40,10 +40,10 @@ export default async function JoinWithUs({
 } = {}) {
   const [activeLinks, sections] = await Promise.all([
     fetchActiveSocialLinks(),
-    fetchHomepageSections().catch(() => [] as any),
+    fetchHomepageSections().catch(() => []),
   ]);
   // Respect homepage_sections toggle — if join-with-us is disabled, hide section entirely
-  const joinSection = (sections as any[])?.find((s: any) => s.key === "join-with-us" || s.section_key === "join-with-us");
+  const joinSection = sections.find((section) => section.key === "join-with-us");
   if (joinSection && joinSection.isActive === false) return null;
   // Heading is fixed to "Join With Us Now!" per design spec; description remains DB-driven
   const description = descriptionProp ?? joinSection?.description ?? "Connect with MediSpark on your favourite platforms and never miss an update.";
@@ -64,15 +64,15 @@ export default async function JoinWithUs({
 
   return (
     <section id="join-with-us" className="scroll-mt-24 border-t border-ink/5 bg-dark-950">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <SectionHeading icon={JoinIcon}>Join With Us Now!</SectionHeading>
         {description ? (
-          <p className="mx-auto mt-3 max-w-3xl text-center text-sm leading-relaxed text-neutral-400">
+          <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-relaxed text-neutral-400">
             {description}
           </p>
         ) : null}
 
-        <div className="mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        <div className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           {visible.map((platform) => {
             const iconPath = platform.iconPath;
             const isUrlIcon = Boolean(iconPath && (iconPath.startsWith("http") || iconPath.startsWith("data:")));
@@ -82,11 +82,11 @@ export default async function JoinWithUs({
                 href={platform.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-lg shadow-black/20 transition duration-300 hover:border-primary-600/50 hover:shadow-primary-900/20 hover:-translate-y-0.5"
+                className="group flex flex-col rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-primary-500/35 hover:shadow-lg hover:shadow-primary-900/10"
               >
                 {/* Top Row — Horizontal: Logo + Platform Name */}
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-600/15 text-primary-500 transition group-hover:bg-primary-600 group-hover:text-white group-hover:shadow-md group-hover:shadow-primary-900/40">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-600/10 text-primary-500 transition group-hover:bg-primary-600 group-hover:text-white">
                     {isUrlIcon ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={iconPath!} alt="" className="h-5 w-5 rounded object-contain" />
@@ -98,14 +98,14 @@ export default async function JoinWithUs({
                       <span className="text-xs font-bold">{platform.label.charAt(0)}</span>
                     )}
                   </span>
-                  <h3 className="min-w-0 flex-1 truncate text-sm font-extrabold leading-none text-heading">{platform.label}</h3>
+                  <h3 className="min-w-0 flex-1 truncate text-sm font-bold leading-none text-heading">{platform.label}</h3>
                 </div>
                 {/* Below Platform Name — Description (fixed 2-line height) */}
                 <p className="mb-3 mt-3 line-clamp-2 min-h-[2.75em] text-[13px] leading-snug text-neutral-400">
                   {platform.description}
                 </p>
                 {/* Below Description — Action Button (bottom-aligned; text only, centered, no arrow icon) */}
-                <span className="mt-auto inline-flex items-center justify-center self-start rounded-xl bg-primary-600 px-4 py-2 text-center text-xs font-bold text-white shadow-md shadow-primary-900/30 transition group-hover:bg-primary-700">
+                <span className="mt-auto inline-flex items-center justify-center self-start rounded-lg bg-primary-600 px-3.5 py-2 text-center text-xs font-semibold text-white transition group-hover:bg-primary-700">
                   {platform.buttonLabel}
                 </span>
               </a>

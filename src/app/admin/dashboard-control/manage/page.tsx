@@ -223,7 +223,7 @@ export default function DashboardCardManagerPage() {
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <h1 className="text-2xl font-extrabold text-[#0b1e3a] admin-dark:text-white">Dashboard Control</h1>
+      <h1 className="text-2xl font-extrabold text-[#111113] admin-dark:text-white">Dashboard Control</h1>
       <p className="mt-1 text-sm text-slate-500 admin-dark:text-slate-400">
         Manage the cards every student sees on their dashboard — Favorites,
         Recently Viewed and any approved custom card. Changes appear on the
@@ -231,8 +231,8 @@ export default function DashboardCardManagerPage() {
       </p>
 
       {/* + Add Card */}
-      <div className="mt-8 rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6 shadow-lg shadow-black/20">
-        <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">+ Add Card</h2>
+      <div className="mt-8 rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6 shadow-lg shadow-black/20">
+        <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">+ Add Card</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <label className="block">
             <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 admin-dark:text-slate-400">
@@ -242,7 +242,7 @@ export default function DashboardCardManagerPage() {
               value={title}
               onChange={(event) => setTitle(event.target.value)}
               placeholder="e.g. Favorites"
-              className="mt-1 w-full rounded-xl border border-ink/15 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3.5 py-2.5 text-sm text-[#0b1e3a] admin-dark:text-white outline-none focus:border-[#2f6bce]/60"
+              className="mt-1 w-full rounded-xl border border-ink/15 bg-[#fafafa] admin-dark:bg-[#17171a] px-3.5 py-2.5 text-sm text-[#111113] admin-dark:text-white outline-none focus:border-[#c8102e]/60"
             />
           </label>
           <label className="block">
@@ -253,7 +253,7 @@ export default function DashboardCardManagerPage() {
               value={href}
               onChange={(event) => setHref(event.target.value)}
               placeholder="/dashboard/favourites"
-              className="mt-1 w-full rounded-xl border border-ink/15 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3.5 py-2.5 text-sm text-[#0b1e3a] admin-dark:text-white outline-none focus:border-[#2f6bce]/60"
+              className="mt-1 w-full rounded-xl border border-ink/15 bg-[#fafafa] admin-dark:bg-[#17171a] px-3.5 py-2.5 text-sm text-[#111113] admin-dark:text-white outline-none focus:border-[#c8102e]/60"
             />
           </label>
           <label className="block sm:col-span-2">
@@ -264,7 +264,7 @@ export default function DashboardCardManagerPage() {
               value={description}
               onChange={(event) => setDescription(event.target.value)}
               placeholder="Short helper text shown on the card"
-              className="mt-1 w-full rounded-xl border border-ink/15 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3.5 py-2.5 text-sm text-[#0b1e3a] admin-dark:text-white outline-none focus:border-[#2f6bce]/60"
+              className="mt-1 w-full rounded-xl border border-ink/15 bg-[#fafafa] admin-dark:bg-[#17171a] px-3.5 py-2.5 text-sm text-[#111113] admin-dark:text-white outline-none focus:border-[#c8102e]/60"
             />
           </label>
           <label className="block">
@@ -274,7 +274,7 @@ export default function DashboardCardManagerPage() {
             <select
               value={icon}
               onChange={(event) => setIcon(event.target.value)}
-              className="mt-1 w-full rounded-xl border border-ink/15 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3.5 py-2.5 text-sm capitalize text-[#0b1e3a] admin-dark:text-white outline-none focus:border-[#2f6bce]/60"
+              className="mt-1 w-full rounded-xl border border-ink/15 bg-[#fafafa] admin-dark:bg-[#17171a] px-3.5 py-2.5 text-sm capitalize text-[#111113] admin-dark:text-white outline-none focus:border-[#c8102e]/60"
             >
               {ICON_OPTIONS.map((option) => (
                 <option key={option} value={option}>
@@ -297,8 +297,8 @@ export default function DashboardCardManagerPage() {
       </div>
 
       {/* Card list */}
-      <div className="mt-6 rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6 shadow-lg shadow-black/20">
-        <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">
+      <div className="mt-6 rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6 shadow-lg shadow-black/20">
+        <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">
           Cards ({cards.length})
         </h2>
 
@@ -308,7 +308,7 @@ export default function DashboardCardManagerPage() {
             <button
               type="button"
               onClick={() => void load()}
-              className="mt-2 rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-bold text-[#0b1e3a] admin-dark:text-white hover:border-[#93c5fd]"
+              className="mt-2 rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-bold text-[#111113] admin-dark:text-white hover:border-[#f4a3ae]"
             >
               Retry
             </button>
@@ -325,14 +325,14 @@ export default function DashboardCardManagerPage() {
               return (
                 <li
                   key={card.key}
-                  className="rounded-xl border border-ink/10 bg-[#f1f5f9] admin-dark:bg-[#0a162e]/60 p-4"
+                  className="rounded-xl border border-ink/10 bg-[#f6f6f8] admin-dark:bg-[#09090b]/60 p-4"
                 >
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-600/15 text-primary-400">
                       {renderDashboardIcon(card.icon) as React.ReactNode}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-bold text-[#0b1e3a] admin-dark:text-white">
+                      <p className="truncate text-sm font-bold text-[#111113] admin-dark:text-white">
                         {card.title}{" "}
                         {!card.isActive && (
                           <span className="ml-1 rounded-full bg-yellow-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-yellow-300">
@@ -369,7 +369,7 @@ export default function DashboardCardManagerPage() {
                       type="button"
                       onClick={() => (isEditing ? setEditKey(null) : startEdit(card))}
                       disabled={busy}
-                      className="rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-bold text-[#0b1e3a] admin-dark:text-white hover:border-[#93c5fd] disabled:opacity-50"
+                      className="rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-bold text-[#111113] admin-dark:text-white hover:border-[#f4a3ae] disabled:opacity-50"
                     >
                       {isEditing ? "Cancel" : "Edit"}
                     </button>
@@ -380,7 +380,7 @@ export default function DashboardCardManagerPage() {
                         disabled={busy || busyKey !== null || index === 0}
                         aria-label={`Move ${card.title} up`}
                         title="Move up"
-                        className="rounded-lg border border-ink/15 px-2 py-1.5 text-xs font-bold text-[#0b1e3a] admin-dark:text-white hover:border-[#93c5fd] disabled:opacity-40"
+                        className="rounded-lg border border-ink/15 px-2 py-1.5 text-xs font-bold text-[#111113] admin-dark:text-white hover:border-[#f4a3ae] disabled:opacity-40"
                       >
                         ↑
                       </button>
@@ -390,7 +390,7 @@ export default function DashboardCardManagerPage() {
                         disabled={busy || busyKey !== null || index === cards.length - 1}
                         aria-label={`Move ${card.title} down`}
                         title="Move down"
-                        className="rounded-lg border border-ink/15 px-2 py-1.5 text-xs font-bold text-[#0b1e3a] admin-dark:text-white hover:border-[#93c5fd] disabled:opacity-40"
+                        className="rounded-lg border border-ink/15 px-2 py-1.5 text-xs font-bold text-[#111113] admin-dark:text-white hover:border-[#f4a3ae] disabled:opacity-40"
                       >
                         ↓
                       </button>
@@ -411,13 +411,13 @@ export default function DashboardCardManagerPage() {
                         value={edit.title}
                         onChange={(event) => setEdit({ ...edit, title: event.target.value })}
                         placeholder="Title"
-                        className="rounded-xl border border-ink/15 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3 py-2 text-sm text-[#0b1e3a] admin-dark:text-white outline-none focus:border-[#2f6bce]/60"
+                        className="rounded-xl border border-ink/15 bg-[#fafafa] admin-dark:bg-[#17171a] px-3 py-2 text-sm text-[#111113] admin-dark:text-white outline-none focus:border-[#c8102e]/60"
                       />
                       <input
                         value={edit.href}
                         onChange={(event) => setEdit({ ...edit, href: event.target.value })}
                         placeholder="/dashboard/…"
-                        className="rounded-xl border border-ink/15 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3 py-2 text-sm text-[#0b1e3a] admin-dark:text-white outline-none focus:border-[#2f6bce]/60"
+                        className="rounded-xl border border-ink/15 bg-[#fafafa] admin-dark:bg-[#17171a] px-3 py-2 text-sm text-[#111113] admin-dark:text-white outline-none focus:border-[#c8102e]/60"
                       />
                       <input
                         value={edit.description}
@@ -425,13 +425,13 @@ export default function DashboardCardManagerPage() {
                           setEdit({ ...edit, description: event.target.value })
                         }
                         placeholder="Description"
-                        className="rounded-xl border border-ink/15 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3 py-2 text-sm text-[#0b1e3a] admin-dark:text-white outline-none focus:border-[#2f6bce]/60"
+                        className="rounded-xl border border-ink/15 bg-[#fafafa] admin-dark:bg-[#17171a] px-3 py-2 text-sm text-[#111113] admin-dark:text-white outline-none focus:border-[#c8102e]/60"
                       />
                       <div className="flex gap-2">
                         <select
                           value={edit.icon}
                           onChange={(event) => setEdit({ ...edit, icon: event.target.value })}
-                          className="w-full rounded-xl border border-ink/15 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3 py-2 text-sm capitalize text-[#0b1e3a] admin-dark:text-white outline-none focus:border-[#2f6bce]/60"
+                          className="w-full rounded-xl border border-ink/15 bg-[#fafafa] admin-dark:bg-[#17171a] px-3 py-2 text-sm capitalize text-[#111113] admin-dark:text-white outline-none focus:border-[#c8102e]/60"
                         >
                           {ICON_OPTIONS.map((option) => (
                             <option key={option} value={option}>

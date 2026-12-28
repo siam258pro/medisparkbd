@@ -72,7 +72,7 @@ export default function FavouritesOverview() {
         <Link
           key={card.href}
           href={card.href}
-          className="group flex flex-col items-center rounded-2xl border border-ink/10 bg-dark-900 p-6 text-center shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-primary-600/60 hover:shadow-primary-900/30 active:scale-[0.98]"
+          className="group flex flex-col items-center rounded-2xl border border-ink/10 bg-dark-900 p-6 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10 active:scale-[0.98]"
         >
           <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl shadow-md transition ${card.iconBg}`}>
             {card.icon}

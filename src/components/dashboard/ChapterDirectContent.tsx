@@ -118,7 +118,7 @@ export default function ChapterDirectContentView({
                 <Link
                   href={`/dashboard/enrolled-courses/${encodeURIComponent(slug)}/classes/${encodeURIComponent(cls.id)}`}
                   onClick={() => recordRecentView(user, "class", cls.id)}
-                  className="group flex items-center gap-3 rounded-xl border border-ink/10 bg-dark-900 px-3.5 py-3 transition hover:border-primary-600/50 hover:bg-ink/5"
+                  className="group flex items-center gap-3 rounded-xl border border-ink/10 bg-dark-900 px-3.5 py-3 transition hover:border-primary-500/40 hover:bg-ink/5"
                 >
                   <span
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-extrabold ${
@@ -167,7 +167,7 @@ export default function ChapterDirectContentView({
                   <Link
                     href={`/exam/${encodeURIComponent(exam.id)}/rules`}
                     onClick={() => recordRecentView(user, "exam", exam.id)}
-                    className="group flex items-center gap-3 rounded-xl border border-ink/10 bg-dark-900 px-3.5 py-3 transition hover:border-primary-600/50 hover:bg-ink/5"
+                    className="group flex items-center gap-3 rounded-xl border border-ink/10 bg-dark-900 px-3.5 py-3 transition hover:border-primary-500/40 hover:bg-ink/5"
                   >
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-violet-500/15 text-sm font-extrabold text-violet-400">
                       {index + 1}
@@ -226,7 +226,7 @@ export default function ChapterDirectContentView({
                 <Link
                   href={`/dashboard/enrolled-courses/${encodeURIComponent(slug)}/classes/${encodeURIComponent(cls.id)}`}
                   onClick={() => recordRecentView(user, "class", cls.id)}
-                  className="group flex items-center gap-3 rounded-xl border border-ink/10 bg-dark-900 px-3.5 py-3 transition hover:border-primary-600/50 hover:bg-ink/5"
+                  className="group flex items-center gap-3 rounded-xl border border-ink/10 bg-dark-900 px-3.5 py-3 transition hover:border-primary-500/40 hover:bg-ink/5"
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-sm font-extrabold text-amber-400">
                     {index + 1}
@@ -245,7 +245,7 @@ export default function ChapterDirectContentView({
                 <Link
                   href={`/dashboard/enrolled-courses/${encodeURIComponent(slug)}/materials/${encodeURIComponent(String(material.id))}`}
                   onClick={() => recordRecentView(user, "material", String(material.id))}
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-ink/10 bg-dark-900 px-3.5 py-3 transition hover:border-primary-600/50 hover:bg-ink/5"
+                  className="group flex items-center justify-between gap-3 rounded-xl border border-ink/10 bg-dark-900 px-3.5 py-3 transition hover:border-primary-500/40 hover:bg-ink/5"
                 >
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold text-heading group-hover:text-primary-400">

@@ -317,8 +317,8 @@ export default function ExamSourcePicker({
             }}
             className={`rounded-full px-4 py-1.5 text-xs font-bold transition ${
               statusFilter === f.key
-                ? "bg-[#0b1e3a] text-white shadow admin-dark:bg-[#234e9f]"
-                : "border border-[#cbd5e1] bg-white text-slate-600 hover:bg-slate-100 admin-dark:border-[#1e3a65] admin-dark:bg-[#0a162e] admin-dark:text-[#8da0c0]"
+                ? "bg-[#111113] text-white shadow admin-dark:bg-[#d61532]"
+                : "border border-[#d4d4d8] bg-white text-slate-600 hover:bg-slate-100 admin-dark:border-[#2a2a2f] admin-dark:bg-[#09090b] admin-dark:text-[#a1a1aa]"
             }`}
           >
             {f.label}
@@ -353,7 +353,7 @@ export default function ExamSourcePicker({
           placeholder={
             selected ? `${selected.title} (${selected.id}) — selected, search to change…` : "Search exam — type title / id / subject…"
           }
-          className="bangla w-full rounded-xl border border-[#cbd5e1] bg-[#f8fafc] px-4 py-3 text-sm font-semibold text-slate-900 outline-none placeholder:text-slate-400 focus:border-[#234e9f] focus:bg-white admin-dark:border-[#1e3a65] admin-dark:bg-[#0a162e] admin-dark:text-white"
+          className="bangla w-full rounded-xl border border-[#d4d4d8] bg-[#fafafa] px-4 py-3 text-sm font-semibold text-slate-900 outline-none placeholder:text-slate-400 focus:border-[#d61532] focus:bg-white admin-dark:border-[#2a2a2f] admin-dark:bg-[#09090b] admin-dark:text-white"
         />
         {(selectedId || search) && (
           <button
@@ -363,14 +363,14 @@ export default function ExamSourcePicker({
               setSearch("");
               setDropdownOpen(true);
             }}
-            className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full border border-[#cbd5e1] bg-white px-2 py-0.5 text-[11px] font-bold text-slate-500 hover:bg-slate-50 admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-white"
+            className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full border border-[#d4d4d8] bg-white px-2 py-0.5 text-[11px] font-bold text-slate-500 hover:bg-slate-50 admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-white"
             title="Clear selection"
           >
             ✕
           </button>
         )}
         {dropdownOpen && (
-          <div className="absolute right-0 left-0 z-30 mt-1 max-h-72 overflow-y-auto rounded-xl border border-[#cbd5e1] bg-white shadow-xl admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547]">
+          <div className="absolute right-0 left-0 z-30 mt-1 max-h-72 overflow-y-auto rounded-xl border border-[#d4d4d8] bg-white shadow-xl admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a]">
             {exams === null ? (
               <p className="px-4 py-3 text-xs text-slate-500">Loading exams…</p>
             ) : loadError ? (
@@ -401,11 +401,11 @@ export default function ExamSourcePicker({
                     setDropdownOpen(false);
                   }}
                   className={`flex w-full items-center gap-2 px-4 py-2.5 text-left transition hover:bg-slate-50 admin-dark:hover:bg-white/5 ${
-                    selectedId === exam.id ? "bg-[#0b1e3a]/5 admin-dark:bg-white/10" : ""
+                    selectedId === exam.id ? "bg-[#111113]/5 admin-dark:bg-white/10" : ""
                   }`}
                 >
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-xs font-extrabold text-[#0b1e3a] admin-dark:text-white">
+                    <span className="block truncate text-xs font-extrabold text-[#111113] admin-dark:text-white">
                       {exam.title}
                     </span>
                     <span className="block truncate text-[11px] text-slate-500 admin-dark:text-slate-400">
@@ -439,7 +439,7 @@ export default function ExamSourcePicker({
 
       {/* Selected exam + version/set + load actions */}
       {selected && (
-        <div className="mt-3 rounded-xl border border-[#dbeafe] bg-[#f8fafc] p-3 admin-dark:border-[#1e3a65] admin-dark:bg-[#0a162e]">
+        <div className="mt-3 rounded-xl border border-[#eaeaea] bg-[#fafafa] p-3 admin-dark:border-[#2a2a2f] admin-dark:bg-[#09090b]">
           <div className="flex flex-wrap items-center gap-2">
             <span className="min-w-0 flex-1 text-xs font-bold text-slate-700 admin-dark:text-white">
               <span className="bangla">{selected.title}</span>
@@ -454,7 +454,7 @@ export default function ExamSourcePicker({
                 value={langVersion}
                 disabled={loadingQuestions || coverageLoading}
                 onChange={(e) => setLangVersion(e.target.value as LangVersion)}
-                className="rounded-lg border border-[#cbd5e1] bg-white px-2 py-1 text-[11px] font-bold text-[#0b1e3a] outline-none disabled:opacity-50 admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-white"
+                className="rounded-lg border border-[#d4d4d8] bg-white px-2 py-1 text-[11px] font-bold text-[#111113] outline-none disabled:opacity-50 admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-white"
               >
                 <option value="bangla">Bangla</option>
                 <option value="english">English</option>
@@ -466,7 +466,7 @@ export default function ExamSourcePicker({
                 value={setLabel}
                 disabled={loadingQuestions || coverageLoading}
                 onChange={(e) => setSetLabel(e.target.value as SetLabel)}
-                className="rounded-lg border border-[#cbd5e1] bg-white px-2 py-1 text-[11px] font-bold text-[#0b1e3a] outline-none disabled:opacity-50 admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-white"
+                className="rounded-lg border border-[#d4d4d8] bg-white px-2 py-1 text-[11px] font-bold text-[#111113] outline-none disabled:opacity-50 admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-white"
               >
                 <option value="A">A</option>
                 <option value="B">B</option>
@@ -486,7 +486,7 @@ export default function ExamSourcePicker({
               type="button"
               onClick={() => void handleLoad("replace")}
               disabled={loadingQuestions}
-              className="rounded-xl bg-[#0b1e3a] px-4 py-2 text-xs font-extrabold text-white shadow hover:bg-[#123060] disabled:opacity-40 admin-dark:bg-[#234e9f]"
+              className="rounded-xl bg-[#111113] px-4 py-2 text-xs font-extrabold text-white shadow hover:bg-[#a60d26] disabled:opacity-40 admin-dark:bg-[#d61532]"
             >
               {loadingQuestions ? "Loading…" : "Load → Replace"}
             </button>
@@ -494,7 +494,7 @@ export default function ExamSourcePicker({
               type="button"
               onClick={() => void handleLoad("append")}
               disabled={loadingQuestions}
-              className="rounded-xl border border-[#cbd5e1] bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-white"
+              className="rounded-xl border border-[#d4d4d8] bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-white"
             >
               + Append
             </button>

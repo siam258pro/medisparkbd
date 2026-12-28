@@ -86,7 +86,7 @@ export default function CourseExamPage() {
         <HideDuringExam>
           {/* Course exam header */}
           {exam && (
-            <div className="mt-4 overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-lg shadow-black/20">
+            <div className="mt-4 overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-sm">
               <div className="p-5 sm:p-6">
                 <span className="inline-flex items-center gap-2">
                   <span className="inline-block rounded-md border border-violet-500/40 bg-dark-950/80 px-2.5 py-1 text-xs font-bold text-violet-400">

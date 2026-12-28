@@ -35,7 +35,7 @@ export default function FavouriteClassesView() {
         ) : (
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
             {items.map((item) => (
-              <li key={item.item_id} className="group rounded-2xl border border-ink/10 bg-dark-900 p-5 shadow-lg shadow-black/20 transition hover:border-primary-600/40">
+              <li key={item.item_id} className="group rounded-2xl border border-ink/10 bg-dark-900 p-5 shadow-sm transition hover:border-primary-500/35">
                 <div className="flex items-start gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400"><svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5"><path d="M8 5.14v14l11-7-11-7z" /></svg></span>
                   <div className="min-w-0 flex-1">

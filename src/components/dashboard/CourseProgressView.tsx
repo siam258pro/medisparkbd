@@ -109,7 +109,7 @@ function CourseProgressCard({
     ? `${courseHref}/classes/${encodeURIComponent(resumeClassId)}`
     : courseHref;
   return (
-    <article className="overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-lg shadow-black/20 transition duration-300 hover:border-primary-600/60">
+    <article className="overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-sm transition duration-300 hover:border-primary-500/40">
       <div className="flex flex-col gap-5 p-5 sm:flex-row sm:p-6">
         {/* Thumbnail */}
         <div className="aspect-video w-full shrink-0 overflow-hidden rounded-xl border border-ink/10 bg-dark-800 sm:h-24 sm:w-36">
@@ -180,7 +180,7 @@ function CourseProgressCard({
       <div className="border-t border-ink/10 px-5 py-4 sm:px-6">
         <Link
           href={continueHref}
-          className="inline-block rounded-xl bg-primary-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+          className="inline-block rounded-xl bg-primary-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
         >
           Continue Learning
         </Link>
@@ -267,7 +267,7 @@ export default function CourseProgressView() {
           <button
             type="button"
             onClick={() => void load()}
-            className="mt-6 rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+            className="mt-6 rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
           >
             Try Again
           </button>
@@ -279,7 +279,7 @@ export default function CourseProgressView() {
   const visible = courses ?? [];
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+    <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       {visible.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-dashed border-ink/15 bg-dark-900/60 p-12 text-center">
           <p className="font-semibold text-heading">No progress yet</p>
@@ -289,7 +289,7 @@ export default function CourseProgressView() {
           </p>
           <Link
             href="/courses"
-            className="mt-6 inline-block rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+            className="mt-6 inline-block rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
           >
             Explore Courses
           </Link>

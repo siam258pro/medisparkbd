@@ -49,7 +49,7 @@ export default function TopicSubjectsPage({ params }: { params: Promise<{ slug: 
   return (
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <p className="mt-3 text-xs font-bold uppercase tracking-widest text-primary-500">Topic-wise Exam</p>
-      <h1 className="mt-1 break-words text-2xl font-extrabold capitalize text-[#0b1e3a] admin-dark:text-white">
+      <h1 className="mt-1 break-words text-2xl font-extrabold capitalize text-[#111113] admin-dark:text-white">
         Select Subject
       </h1>
       <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
@@ -61,12 +61,12 @@ export default function TopicSubjectsPage({ params }: { params: Promise<{ slug: 
           <Link
             key={subject.key}
             href={`${base}/exam-flow/topic-wise/${subject.key}`}
-            className="group flex min-h-[130px] flex-col items-center justify-center gap-2 rounded-2xl border border-[#dbeafe] bg-white p-6 text-center shadow-sm shadow-[#0b1e3a]/5 transition hover:-translate-y-0.5 hover:border-primary-600/60 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]"
+            className="group flex min-h-[130px] flex-col items-center justify-center gap-2 rounded-2xl border border-[#eaeaea] bg-white p-6 text-center shadow-sm shadow-[#111113]/5 transition hover:-translate-y-0.5 hover:border-primary-600/60 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]"
           >
             <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-600/15 text-sm font-black text-primary-400 transition group-hover:bg-primary-600 group-hover:text-white">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span className="text-sm font-extrabold leading-snug text-[#0b1e3a] group-hover:text-[#1a3a78] admin-dark:text-white">
+            <span className="text-sm font-extrabold leading-snug text-[#111113] group-hover:text-[#c8102e] admin-dark:text-white">
               {subject.title}
             </span>
             {counts && (

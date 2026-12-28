@@ -149,7 +149,7 @@ export default function TypeChaptersPage({
 
   return (
     <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-      <h1 className="mt-3 break-words text-2xl font-extrabold capitalize text-[#0b1e3a] admin-dark:text-white">
+      <h1 className="mt-3 break-words text-2xl font-extrabold capitalize text-[#111113] admin-dark:text-white">
         {ctype} — Chapters
       </h1>
       <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
@@ -163,11 +163,11 @@ export default function TypeChaptersPage({
       ) : (
         <ul className="mt-6 space-y-2">
           {chapters.map((chapter, index) => (
-            <li key={chapter.id} className="rounded-xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-4">
+            <li key={chapter.id} className="rounded-xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-4">
               {editId === chapter.id ? (
                 <div className="flex flex-wrap gap-2">
                   <input value={editName} onChange={(e) => setEditName(e.target.value)}
-                    className="min-w-0 flex-1 rounded-lg border border-primary-500/40 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3 py-2 text-sm text-[#0b1e3a] outline-none admin-dark:text-white" />
+                    className="min-w-0 flex-1 rounded-lg border border-primary-500/40 bg-[#fafafa] admin-dark:bg-[#17171a] px-3 py-2 text-sm text-[#111113] outline-none admin-dark:text-white" />
                   <button type="button"
                     onClick={async () => {
                       if (await post({ action: "rename-chapter", id: chapter.id, name: editName }, "Chapter updated.")) setEditId(null);
@@ -176,7 +176,7 @@ export default function TypeChaptersPage({
                 </div>
               ) : (
                 <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                  <span className="flex-1 min-w-0 break-words text-sm font-bold text-[#0b1e3a] admin-dark:text-white">{chapter.name}</span>
+                  <span className="flex-1 min-w-0 break-words text-sm font-bold text-[#111113] admin-dark:text-white">{chapter.name}</span>
                   {typeof chapter.classCount === "number" && (
                     <span className="text-[11px] text-slate-500 admin-dark:text-slate-400">{chapter.classCount} classes</span>
                   )}
@@ -187,20 +187,20 @@ export default function TypeChaptersPage({
                       onClick={() => void move(chapter.id, "up")}
                       title="Move Up"
                       aria-label={`Move ${chapter.name} up`}
-                      className="rounded-lg border border-ink/15 px-2 py-1.5 text-xs font-black text-[#0b1e3a] admin-dark:text-white disabled:cursor-not-allowed disabled:opacity-30">↑</button>
+                      className="rounded-lg border border-ink/15 px-2 py-1.5 text-xs font-black text-[#111113] admin-dark:text-white disabled:cursor-not-allowed disabled:opacity-30">↑</button>
                     <button type="button"
                       disabled={index === chapters.length - 1 || movingId !== null}
                       onClick={() => void move(chapter.id, "down")}
                       title="Move Down"
                       aria-label={`Move ${chapter.name} down`}
-                      className="rounded-lg border border-ink/15 px-2 py-1.5 text-xs font-black text-[#0b1e3a] admin-dark:text-white disabled:cursor-not-allowed disabled:opacity-30">↓</button>
+                      className="rounded-lg border border-ink/15 px-2 py-1.5 text-xs font-black text-[#111113] admin-dark:text-white disabled:cursor-not-allowed disabled:opacity-30">↓</button>
                   </span>
                   {(() => {
                     const link = contentLink(ctype, chapter.id, slug, sp.subject, sp.paper);
                     return (
                       <Link
                         href={link.href}
-                        className="rounded-lg border border-ink/15 bg-ink/5 px-3 py-1.5 text-[11px] font-bold text-[#0b1e3a] hover:border-[#93c5fd] admin-dark:text-white"
+                        className="rounded-lg border border-ink/15 bg-ink/5 px-3 py-1.5 text-[11px] font-bold text-[#111113] hover:border-[#f4a3ae] admin-dark:text-white"
                       >
                         {link.label}
                       </Link>
@@ -208,7 +208,7 @@ export default function TypeChaptersPage({
                   })()}
                   <button type="button"
                     onClick={() => { setEditId(chapter.id); setEditName(chapter.name); }}
-                    className="rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-bold text-[#0b1e3a] admin-dark:text-white">Edit</button>
+                    className="rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-bold text-[#111113] admin-dark:text-white">Edit</button>
                   <button type="button"
                     onClick={async () => {
                       if (window.confirm(`Remove "${chapter.name}"?`)) await post({ action: "delete-chapter", id: chapter.id }, "Chapter removed.");
@@ -227,14 +227,14 @@ export default function TypeChaptersPage({
           [ + Add Chapter ]
         </button>
         <button type="button" onClick={() => setEditId("__list__")}
-          className="rounded-xl border border-ink/15 bg-ink/5 px-4 py-2 text-xs font-bold text-[#0b1e3a] hover:border-[#93c5fd] admin-dark:text-white">
+          className="rounded-xl border border-ink/15 bg-ink/5 px-4 py-2 text-xs font-bold text-[#111113] hover:border-[#f4a3ae] admin-dark:text-white">
           [ Edit ]
         </button>
       </div>
       {adding && (
         <div className="mt-3 flex flex-wrap gap-2">
           <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="e.g. Chapter 13"
-            className="min-w-0 flex-1 rounded-xl border border-primary-500/40 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3.5 py-2.5 text-sm text-[#0b1e3a] outline-none admin-dark:text-white" />
+            className="min-w-0 flex-1 rounded-xl border border-primary-500/40 bg-[#fafafa] admin-dark:bg-[#17171a] px-3.5 py-2.5 text-sm text-[#111113] outline-none admin-dark:text-white" />
           <button type="button"
             onClick={async () => {
               if (!newName.trim()) return;
@@ -244,7 +244,7 @@ export default function TypeChaptersPage({
             }}
             className="rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-emerald-700">Save</button>
           <button type="button" onClick={() => setAdding(false)}
-            className="rounded-xl border border-ink/15 px-4 py-2.5 text-xs font-bold text-[#0b1e3a] admin-dark:text-white">Cancel</button>
+            className="rounded-xl border border-ink/15 px-4 py-2.5 text-xs font-bold text-[#111113] admin-dark:text-white">Cancel</button>
         </div>
       )}
       {editId === "__list__" && (

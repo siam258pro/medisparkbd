@@ -162,7 +162,7 @@ export default function TimerSelection({
           disabled={!selected || loading}
           onClick={() => void handleContinue()}
           title={selected ? undefined : "Select an attempt type first"}
-          className="w-full sm:w-auto rounded-xl bg-primary-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:border disabled:border-ink/10 disabled:bg-dark-800 disabled:text-neutral-500 disabled:shadow-none"
+          className="w-full sm:w-auto rounded-xl bg-primary-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:border disabled:border-ink/10 disabled:bg-dark-800 disabled:text-neutral-500 disabled:shadow-none"
         >
           {loading ? "Starting…" : "Continue →"}
         </button>

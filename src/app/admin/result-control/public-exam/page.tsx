@@ -85,13 +85,13 @@ export default function PublicExamResultListPage() {
     <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
       <header>
         <nav className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-          <Link href="/admin/result-control" className="transition hover:text-[#1a3a78]">
+          <Link href="/admin/result-control" className="transition hover:text-[#c8102e]">
             Result Control
           </Link>
           <span aria-hidden="true">→</span>
-          <span className="text-[#0b1e3a] admin-dark:text-zinc-100">Public Exam Result</span>
+          <span className="text-[#111113] admin-dark:text-zinc-100">Public Exam Result</span>
         </nav>
-        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">
+        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">
           Public Exam Result
         </h1>
         <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">
@@ -128,7 +128,7 @@ export default function PublicExamResultListPage() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="truncate text-base font-bold text-[#0b1e3a] admin-dark:text-zinc-100">
+                    <h2 className="truncate text-base font-bold text-[#111113] admin-dark:text-zinc-100">
                       {exam.title}
                     </h2>
                     {exam.categoryName && (
@@ -140,21 +140,21 @@ export default function PublicExamResultListPage() {
                   <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-xs font-semibold text-slate-500 sm:grid-cols-4">
                     <div>
                       <dt className="uppercase tracking-wide text-[10px]">Participants</dt>
-                      <dd className="text-[#0b1e3a] admin-dark:text-zinc-200">{exam.participants}</dd>
+                      <dd className="text-[#111113] admin-dark:text-zinc-200">{exam.participants}</dd>
                     </div>
                     <div>
                       <dt className="uppercase tracking-wide text-[10px]">Date</dt>
-                      <dd className="text-[#0b1e3a] admin-dark:text-zinc-200">
+                      <dd className="text-[#111113] admin-dark:text-zinc-200">
                         {formatDate(exam.scheduledAt ?? exam.lastSubmittedAt)}
                       </dd>
                     </div>
                     <div>
                       <dt className="uppercase tracking-wide text-[10px]">Total Marks</dt>
-                      <dd className="text-[#0b1e3a] admin-dark:text-zinc-200">{exam.totalMarks}</dd>
+                      <dd className="text-[#111113] admin-dark:text-zinc-200">{exam.totalMarks}</dd>
                     </div>
                     <div>
                       <dt className="uppercase tracking-wide text-[10px]">Duration</dt>
-                      <dd className="text-[#0b1e3a] admin-dark:text-zinc-200">{exam.durationMinutes} min</dd>
+                      <dd className="text-[#111113] admin-dark:text-zinc-200">{exam.durationMinutes} min</dd>
                     </div>
                   </dl>
                 </div>

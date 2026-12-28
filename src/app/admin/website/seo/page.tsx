@@ -16,7 +16,7 @@ type SeoSettings = {
 };
 
 const inputClass =
-  "mt-1 w-full rounded-xl border border-ink/10 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3.5 py-2.5 text-sm text-[#0b1e3a] outline-none transition placeholder:text-slate-500 admin-dark:text-white admin-dark:placeholder:text-slate-400 focus:border-[#2f6bce]/60";
+  "mt-1 w-full rounded-xl border border-ink/10 bg-[#fafafa] admin-dark:bg-[#17171a] px-3.5 py-2.5 text-sm text-[#111113] outline-none transition placeholder:text-slate-500 admin-dark:text-white admin-dark:placeholder:text-slate-400 focus:border-[#c8102e]/60";
 
 export default function SeoSettingsPage() {
   const { user, authLoading } = useAuth();
@@ -250,13 +250,13 @@ export default function SeoSettingsPage() {
   const previewTitle = settings?.ogTitle || settings?.siteTitle || "MediSpark — HSC Academic & Medical Admission Preparation";
 
   return (
-    <main className="flex-1 bg-[#f1f5f9] admin-dark:bg-[#0a162e]">
+    <main className="flex-1 bg-[#f6f6f8] admin-dark:bg-[#09090b]">
       <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         <header>
           <p className="text-xs font-bold uppercase tracking-widest text-primary-500">
             Admin Panel — Website
           </p>
-          <h1 className="mt-2 text-3xl font-extrabold text-[#0b1e3a] admin-dark:text-white">
+          <h1 className="mt-2 text-3xl font-extrabold text-[#111113] admin-dark:text-white">
             SEO Settings
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">
@@ -273,8 +273,8 @@ export default function SeoSettingsPage() {
         ) : (
           <>
             {/* Search engine basics */}
-            <section className="mt-8 rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6">
-              <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Search Engine</h2>
+            <section className="mt-8 rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6">
+              <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Search Engine</h2>
               <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
                 The website title and description shown in Google/Bing search
                 results and in the browser tab.
@@ -333,8 +333,8 @@ export default function SeoSettingsPage() {
             </section>
 
             {/* Open Graph */}
-            <section className="mt-6 rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6">
-              <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Social Sharing (Open Graph)</h2>
+            <section className="mt-6 rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6">
+              <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Social Sharing (Open Graph)</h2>
               <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
                 How the website looks when shared on Facebook, WhatsApp,
                 Messenger, X and other social platforms.
@@ -398,7 +398,7 @@ export default function SeoSettingsPage() {
                         accept=".png,.jpg,.jpeg,.webp,.gif,image/png,image/jpeg,image/webp,image/gif"
                         onChange={(e) => handleFileChange(e.target.files?.[0] ?? null)}
                         aria-label="Upload social sharing image"
-                        className="block w-full max-w-xs cursor-pointer rounded-xl border border-ink/10 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3 py-2 text-xs text-slate-500 admin-dark:text-slate-400 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-primary-600 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-primary-700 disabled:opacity-50"
+                        className="block w-full max-w-xs cursor-pointer rounded-xl border border-ink/10 bg-[#fafafa] admin-dark:bg-[#17171a] px-3 py-2 text-xs text-slate-500 admin-dark:text-slate-400 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-primary-600 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-primary-700 disabled:opacity-50"
                         disabled={busy}
                       />
                       {ogImageFile && (
@@ -426,9 +426,9 @@ export default function SeoSettingsPage() {
             </section>
 
             {/* Share preview */}
-            <section className="mt-6 rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6">
-              <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Share Preview</h2>
-              <div className="mt-4 overflow-hidden rounded-xl border border-ink/10 bg-[#f8fbff] admin-dark:bg-[#0f2547]">
+            <section className="mt-6 rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6">
+              <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Share Preview</h2>
+              <div className="mt-4 overflow-hidden rounded-xl border border-ink/10 bg-[#fafafa] admin-dark:bg-[#17171a]">
                 {previewImageUrl && (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img
@@ -438,7 +438,7 @@ export default function SeoSettingsPage() {
                   />
                 )}
                 <div className="p-4">
-                  <p className="truncate text-sm font-semibold text-[#0b1e3a] admin-dark:text-white">
+                  <p className="truncate text-sm font-semibold text-[#111113] admin-dark:text-white">
                     {previewTitle}
                   </p>
                   <p className="mt-1 line-clamp-2 text-xs text-slate-500 admin-dark:text-slate-400">

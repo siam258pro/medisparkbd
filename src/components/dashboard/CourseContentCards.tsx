@@ -144,7 +144,7 @@ export default function DirectContentView({
           <Link
             key={card.key}
             href={kindHref(slug, card.key, subjectId)}
-            className="group/card flex min-h-[110px] flex-col items-center justify-center gap-3 rounded-2xl border border-ink/10 bg-dark-900 p-6 text-center shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-primary-600/60 hover:shadow-primary-900/30"
+            className="group/card flex min-h-[110px] flex-col items-center justify-center gap-3 rounded-2xl border border-ink/10 bg-dark-900 p-6 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10"
           >
             <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition ${card.accent}`}>
               {card.icon}
@@ -242,7 +242,7 @@ export function CourseKindChaptersView({
               <li key={chapter.id}>
                 <Link
                   href={chapterHref(slug, chapter.id, kind)}
-                  className="group flex h-full min-h-[110px] flex-col justify-between rounded-2xl border border-ink/10 bg-dark-900 p-5 shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-primary-600/60 hover:shadow-primary-900/30"
+                  className="group flex h-full min-h-[110px] flex-col justify-between rounded-2xl border border-ink/10 bg-dark-900 p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-600/15 text-sm font-black text-primary-400 transition group-hover:bg-primary-600 group-hover:text-white">
@@ -272,7 +272,7 @@ export function CourseKindChaptersView({
             <li key={chapter.id}>
               <Link
                 href={chapterHref(slug, chapter.id, kind)}
-                className="group flex items-center gap-3 rounded-xl border border-ink/10 bg-dark-900 px-4 py-4 transition hover:-translate-y-0.5 hover:border-primary-600/60 hover:shadow-lg"
+                className="group flex items-center gap-3 rounded-xl border border-ink/10 bg-dark-900 px-4 py-4 transition hover:-translate-y-0.5 hover:border-primary-500/40 hover:shadow-lg"
               >
                 <span className="flex-1 truncate text-sm font-bold text-heading group-hover:text-primary-400">{chapter.name}</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="h-4 w-4 shrink-0 text-neutral-500 group-hover:translate-x-1 group-hover:text-primary-400">

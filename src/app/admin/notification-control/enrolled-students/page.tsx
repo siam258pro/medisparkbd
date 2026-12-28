@@ -307,7 +307,7 @@ export default function EnrolledStudentsNotificationsPage() {
       >
         ← Notification Control
       </Link>
-      <h1 className="mt-2 text-2xl font-extrabold text-[#0b1e3a] admin-dark:text-white">
+      <h1 className="mt-2 text-2xl font-extrabold text-[#111113] admin-dark:text-white">
         Notification for Enrolled Students
       </h1>
       <p className="mt-1 text-sm text-slate-500 admin-dark:text-slate-400">
@@ -398,7 +398,7 @@ export default function EnrolledStudentsNotificationsPage() {
                 No actively enrolled students in this course.
               </p>
             ) : (
-              <p className="text-xs font-bold text-[#0b1e3a] admin-dark:text-white">
+              <p className="text-xs font-bold text-[#111113] admin-dark:text-white">
                 {enrolled.length} enrolled student{enrolled.length === 1 ? "" : "s"} will
                 receive this notification:
                 <span className="mt-1 block max-h-20 overflow-y-auto font-semibold text-slate-500 admin-dark:text-slate-400">
@@ -456,7 +456,7 @@ export default function EnrolledStudentsNotificationsPage() {
 
       {/* Existing notifications in this scope */}
       <div className={`mt-6 ${cardClass}`}>
-        <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">
+        <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">
           Enrolled Students Notifications
         </h2>
         {notifications === null ? (

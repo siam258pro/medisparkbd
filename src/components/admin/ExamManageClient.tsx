@@ -209,7 +209,7 @@ function InfoTab({
 
   return (
     <div className={`${cardClass} p-5 sm:p-6`}>
-      <h3 className="text-sm font-extrabold uppercase tracking-widest text-[#0b1e3a] admin-dark:text-white">Exam Information</h3>
+      <h3 className="text-sm font-extrabold uppercase tracking-widest text-[#111113] admin-dark:text-white">Exam Information</h3>
       <p className="mt-1 text-xs text-slate-500">View and edit exam settings. Auto Total Marks = Questions × Marks per Question. Rule Template is auto-selected from the category.</p>
 
       <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -271,12 +271,12 @@ function InfoTab({
         </div>
         <div>
           <label className={labelClass}>Auto Total Marks</label>
-          <div className="flex h-[42px] items-center rounded-xl border border-[#dbeafe] bg-[#f8fbff] px-3.5 text-sm font-extrabold text-[#0b1e3a] admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-white">{totalMarks}</div>
+          <div className="flex h-[42px] items-center rounded-xl border border-[#eaeaea] bg-[#fafafa] px-3.5 text-sm font-extrabold text-[#111113] admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-white">{totalMarks}</div>
           <p className="mt-1 text-[11px] text-slate-500">{form.questionCount} × {form.marksPerQuestion || 0} = {totalMarks} marks</p>
         </div>
         <div>
           <label className={labelClass}>Auto Rule Template</label>
-          <div className="flex h-[42px] items-center rounded-xl border border-[#dbeafe] bg-[#f8fbff] px-3.5 text-sm font-bold capitalize text-[#0b1e3a] admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-white">{rulePreview}</div>
+          <div className="flex h-[42px] items-center rounded-xl border border-[#eaeaea] bg-[#fafafa] px-3.5 text-sm font-bold capitalize text-[#111113] admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-white">{rulePreview}</div>
           <p className="mt-1 text-[11px] text-slate-500">From category → template (medical / academic / university).</p>
         </div>
         <div>
@@ -313,7 +313,7 @@ function InfoTab({
       </div>
       {notice && <p role="status" className={noticeClass(notice)}>{notice.text}</p>}
 
-      <div className="mt-6 rounded-xl border border-[#dbeafe] bg-[#f8fbff] p-3 text-xs leading-relaxed text-slate-600 admin-dark:border-[#1e3a65] admin-dark:bg-[#132a4f] admin-dark:text-slate-300">
+      <div className="mt-6 rounded-xl border border-[#eaeaea] bg-[#fafafa] p-3 text-xs leading-relaxed text-slate-600 admin-dark:border-[#2a2a2f] admin-dark:bg-[#1f1f23] admin-dark:text-slate-300">
         <span className="font-extrabold">Workflow:</span> Save → System auto-creates question slots (30 → Q01..Q30) → open Questions tab → add via Manual / Voice / Image → complete all slots → Publish.
       </div>
     </div>
@@ -326,11 +326,11 @@ function RulesTab({ exam, headers }: { exam: Exam; headers: Record<string, strin
   return (
     <div className="space-y-4">
       <div className={`${cardClass} p-5`}>
-        <h3 className="text-sm font-extrabold uppercase tracking-widest text-[#0b1e3a] admin-dark:text-white">Rules</h3>
+        <h3 className="text-sm font-extrabold uppercase tracking-widest text-[#111113] admin-dark:text-white">Rules</h3>
         <p className="mt-1 text-xs text-slate-500">Selected Rule Template and applicable rules — scoped strictly to this exam.</p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-[#bfdbfe] bg-[#eff6ff] px-3 py-1 text-xs font-extrabold capitalize text-[#1a3a78] admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-[#93c5fd]">Template: {pretty}</span>
-          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600 admin-dark:bg-[#0f2547] admin-dark:text-slate-300">{exam.durationMinutes} min · {exam.totalMarks} marks · {exam.questionCount} Qs</span>
+          <span className="rounded-full border border-[#dcdce1] bg-[#f5f5f7] px-3 py-1 text-xs font-extrabold capitalize text-[#c8102e] admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-[#f4a3ae]">Template: {pretty}</span>
+          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600 admin-dark:bg-[#17171a] admin-dark:text-slate-300">{exam.durationMinutes} min · {exam.totalMarks} marks · {exam.questionCount} Qs</span>
         </div>
       </div>
       <ExamRulesEditor examId={exam.id} authHeaders={headers} />
@@ -366,7 +366,7 @@ function ParticipantsTab({ examId, headers }: { examId: string; headers: Record<
     <div className={`${cardClass} p-5`}>
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h3 className="text-sm font-extrabold uppercase tracking-widest text-[#0b1e3a] admin-dark:text-white">Participants</h3>
+          <h3 className="text-sm font-extrabold uppercase tracking-widest text-[#111113] admin-dark:text-white">Participants</h3>
           <p className="mt-1 text-xs text-slate-500">Students who took / enrolled in this exam.</p>
         </div>
         <button type="button" onClick={() => void load()} disabled={busy} className={buttonSecondaryClass}>{busy ? "…" : "↻ Refresh"}</button>
@@ -383,9 +383,9 @@ function ParticipantsTab({ examId, headers }: { examId: string; headers: Record<
       ) : (
         <ul className="mt-4 space-y-2">
           {(rows ?? []).map((r) => (
-            <li key={r.id} className="flex items-center gap-3 rounded-xl border border-[#eef4ff] bg-[#f8fbff] px-4 py-3 text-sm admin-dark:border-[#1e3a65]/60 admin-dark:bg-[#0f2547]">
+            <li key={r.id} className="flex items-center gap-3 rounded-xl border border-[#f4f4f6] bg-[#fafafa] px-4 py-3 text-sm admin-dark:border-[#2a2a2f]/60 admin-dark:bg-[#17171a]">
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-bold text-[#0b1e3a] admin-dark:text-zinc-100">{r.studentName || r.studentUid}</span>
+                <span className="block truncate font-bold text-[#111113] admin-dark:text-zinc-100">{r.studentName || r.studentUid}</span>
                 <span className="block text-xs text-slate-500">{new Date(r.enrolledAt).toLocaleString()}</span>
               </span>
               <span className="shrink-0 text-[11px] font-bold text-slate-500">{r.studentUid.slice(0, 8)}…</span>
@@ -423,7 +423,7 @@ function ResultsTab({ examId, examTitle, headers }: { examId: string; examTitle:
     <div className={`${cardClass} p-5`}>
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h3 className="text-sm font-extrabold uppercase tracking-widest text-[#0b1e3a] admin-dark:text-white">Results</h3>
+          <h3 className="text-sm font-extrabold uppercase tracking-widest text-[#111113] admin-dark:text-white">Results</h3>
           <p className="mt-1 text-xs text-slate-500">Exam results and rankings for this exam.</p>
         </div>
         <button type="button" onClick={() => void load()} className={buttonSecondaryClass}>↻ Refresh</button>
@@ -441,7 +441,7 @@ function ResultsTab({ examId, examTitle, headers }: { examId: string; examTitle:
       ) : (
         <ul className="mt-4 space-y-2">
           {(rows ?? []).map((r) => (
-            <li key={r.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-[#eef4ff] bg-[#f8fbff] px-4 py-3 admin-dark:border-[#1e3a65]/60 admin-dark:bg-[#0f2547]">
+            <li key={r.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-[#f4f4f6] bg-[#fafafa] px-4 py-3 admin-dark:border-[#2a2a2f]/60 admin-dark:bg-[#17171a]">
               {r.meritPosition != null && (
                 <span
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${r.meritPosition === 1 ? "bg-amber-400/20 text-amber-600" : r.meritPosition === 2 ? "bg-zinc-500/15 text-zinc-600" : r.meritPosition === 3 ? "bg-orange-500/15 text-orange-600" : "bg-zinc-500/10 text-slate-500"}`}
@@ -449,7 +449,7 @@ function ResultsTab({ examId, examTitle, headers }: { examId: string; examTitle:
                 >#{r.meritPosition}</span>
               )}
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-bold text-[#0b1e3a] admin-dark:text-zinc-100">{r.studentName || r.studentUid}</span>
+                <span className="block truncate text-sm font-bold text-[#111113] admin-dark:text-zinc-100">{r.studentName || r.studentUid}</span>
                 <span className="block text-xs text-slate-500">{examTitle} · {new Date(r.submittedAt).toLocaleString()} · ⏱ {formatTime(r.timeTakenSeconds)}</span>
               </span>
               <span className={`rounded-full px-3 py-1 text-xs font-extrabold ${r.totalMarks > 0 && r.score / r.totalMarks >= 0.6 ? "bg-emerald-500/10 text-emerald-600" : "bg-red-500/10 text-red-500"}`}>{r.score}/{r.totalMarks}</span>
@@ -582,16 +582,16 @@ export default function ExamManageClient({ examId }: { examId: string }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <nav className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
-            <Link href="/admin/exams" className="hover:text-[#1a3a78]">Exams</Link>
+            <Link href="/admin/exams" className="hover:text-[#c8102e]">Exams</Link>
             <span aria-hidden>→</span>
-            <Link href="/admin/public-exam" className="hover:text-[#1a3a78]">Public Exam</Link>
+            <Link href="/admin/public-exam" className="hover:text-[#c8102e]">Public Exam</Link>
             <span aria-hidden>→</span>
-            <span className="truncate font-bold text-[#0b1e3a] admin-dark:text-zinc-100">{exam.title}</span>
+            <span className="truncate font-bold text-[#111113] admin-dark:text-zinc-100">{exam.title}</span>
           </nav>
-          <h1 className="mt-2 truncate text-xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white sm:text-2xl">{exam.title}</h1>
+          <h1 className="mt-2 truncate text-xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white sm:text-2xl">{exam.title}</h1>
           <p className="mt-1 text-xs font-semibold text-slate-500">
             {exam.kind} · {exam.subject || "general"} · {exam.questionCount} Qs · {exam.totalMarks} marks · {exam.durationMinutes} min · <span className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${exam.status === "published" ? "bg-emerald-500/10 text-emerald-600" : exam.status === "closed" ? "bg-red-500/10 text-red-500" : "bg-zinc-500/10 text-slate-500"}`}>{exam.status}</span>
-            {exam.ruleTemplate && <span className="ml-2 rounded-full bg-[#eff6ff] px-2 py-0.5 text-[10px] font-bold capitalize text-[#1a3a78] admin-dark:bg-[#0f2547] admin-dark:text-[#93c5fd]">{exam.ruleTemplate}</span>}
+            {exam.ruleTemplate && <span className="ml-2 rounded-full bg-[#f5f5f7] px-2 py-0.5 text-[10px] font-bold capitalize text-[#c8102e] admin-dark:bg-[#17171a] admin-dark:text-[#f4a3ae]">{exam.ruleTemplate}</span>}
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-2">
@@ -608,13 +608,13 @@ export default function ExamManageClient({ examId }: { examId: string }) {
       </div>
 
       {/* Tabs — single page, clean sections */}
-      <div className="mt-6 flex gap-1 overflow-x-auto rounded-2xl border border-[#dbeafe] bg-white p-1.5 shadow-sm admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] sm:gap-1.5">
+      <div className="mt-6 flex gap-1 overflow-x-auto rounded-2xl border border-[#eaeaea] bg-white p-1.5 shadow-sm admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] sm:gap-1.5">
         {TABS.map((tab) => (
           <button
             key={tab.key}
             type="button"
             onClick={() => setTab(tab.key)}
-            className={`shrink-0 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-extrabold tracking-wide transition sm:px-4 sm:text-sm ${active === tab.key ? "bg-[#1a3a78] text-white shadow-md admin-dark:bg-[#234e9f]" : "text-slate-600 hover:bg-[#f1f5f9] hover:text-[#0b1e3a] admin-dark:text-slate-300 admin-dark:hover:bg-[#0f2547]"}`}
+            className={`shrink-0 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-extrabold tracking-wide transition sm:px-4 sm:text-sm ${active === tab.key ? "bg-[#c8102e] text-white shadow-md admin-dark:bg-[#d61532]" : "text-slate-600 hover:bg-[#f6f6f8] hover:text-[#111113] admin-dark:text-slate-300 admin-dark:hover:bg-[#17171a]"}`}
             aria-current={active === tab.key ? "page" : undefined}
           >
             {tab.label}
@@ -628,7 +628,7 @@ export default function ExamManageClient({ examId }: { examId: string }) {
         {active === "questions" && (
           <div className="space-y-3">
             <div className={`${cardClass} flex flex-wrap items-center justify-between gap-3 p-3 sm:p-4`}>
-              <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#0b1e3a] admin-dark:text-white">Question Management</h3>
+              <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#111113] admin-dark:text-white">Question Management</h3>
               <button type="button" onClick={() => setAutoSyncOpen(true)} className={buttonPrimaryClass}>
                 Exam Set Auto-Sync · Bangla Master
               </button>

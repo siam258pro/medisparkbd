@@ -103,31 +103,30 @@ export default async function WhyMediSpark({
     Icon: iconRegistry[record.icon] ?? BookIcon,
   }));
   return (
-    <section className="relative overflow-hidden border-t border-ink/5 bg-dark-900">
-      <div className="pointer-events-none absolute inset-0 bg-grid-lines" />
-      <div className="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-primary-600/10 blur-3xl" />
-      <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+    <section className="relative overflow-hidden border-t border-ink/5 bg-dark-950">
+      <div className="pointer-events-none absolute inset-0 bg-grid-lines opacity-60" />
+      <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <SectionHeading icon={SparkIcon}>Why You Should Choose MediSpark?</SectionHeading>
 
-        <div className="mt-8 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
+        <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2">
           {benefits.length === 0 ? (
-            <p className="col-span-2 rounded-xl border border-dashed border-ink/15 px-4 py-6 text-center text-sm text-neutral-500">
+            <p className="col-span-2 rounded-2xl border border-dashed border-ink/15 px-4 py-8 text-center text-sm text-neutral-500">
               Cards will appear here once published by the admin.
             </p>
           ) : (
             benefits.map((benefit) => (
               <div
                 key={benefit.key}
-                className="group flex items-start gap-3 rounded-xl border border-ink/10 bg-dark-950/60 p-3.5 shadow-lg shadow-black/20 transition duration-300 hover:border-primary-600/60 hover:shadow-primary-900/30 sm:p-4"
+                className="group flex items-start gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-5 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-primary-500/35 hover:shadow-lg hover:shadow-primary-900/10"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-600/15 text-primary-400 transition group-hover:bg-primary-600 group-hover:text-white group-hover:shadow-md group-hover:shadow-primary-900/50 sm:h-10 sm:w-10">
-                  <benefit.Icon className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-600/10 text-primary-500 transition duration-300 group-hover:bg-primary-600 group-hover:text-white">
+                  <benefit.Icon className="h-5 w-5" />
                 </span>
-                <div className="min-w-0 flex-1 pt-0.5">
-                  <h3 className="text-sm font-bold leading-snug text-heading">
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-[15px] font-bold leading-snug text-heading">
                     {benefit.title}
                   </h3>
-                  <p className="mt-0.5 text-xs leading-relaxed text-neutral-400 sm:text-[13px]">
+                  <p className="mt-1 text-[13px] leading-relaxed text-neutral-400">
                     {benefit.description}
                   </p>
                 </div>

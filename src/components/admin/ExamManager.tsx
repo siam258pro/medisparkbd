@@ -897,7 +897,7 @@ export default function ExamManager({
     <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">{title}</h2>
+          <h2 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">{title}</h2>
           <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">{description}</p>
         </div>
         <button type="button" onClick={startCreate} className={buttonPrimaryClass}>+ New Exam</button>
@@ -917,8 +917,8 @@ export default function ExamManager({
                 onClick={() => setModeFilter(m)}
                 className={`shrink-0 rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-wide transition ${
                   active
-                    ? "bg-[#0b1e3a] text-white shadow admin-dark:bg-white admin-dark:text-[#0b1e3a]"
-                    : "bg-white text-slate-600 ring-1 ring-[#dbeafe] hover:bg-[#f1f5f9] admin-dark:bg-[#112544] admin-dark:text-slate-300 admin-dark:ring-[#1e3a65]"
+                    ? "bg-[#111113] text-white shadow admin-dark:bg-white admin-dark:text-[#111113]"
+                    : "bg-white text-slate-600 ring-1 ring-[#eaeaea] hover:bg-[#f6f6f8] admin-dark:bg-[#141416] admin-dark:text-slate-300 admin-dark:ring-[#2a2a2f]"
                 }`}
               >
                 {label}
@@ -944,8 +944,8 @@ export default function ExamManager({
                 onClick={() => setPhaseFilter(ph)}
                 className={`shrink-0 rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-wide transition ${
                   active
-                    ? "bg-[#0b1e3a] text-white shadow admin-dark:bg-white admin-dark:text-[#0b1e3a]"
-                    : "bg-white text-slate-600 ring-1 ring-[#dbeafe] hover:bg-[#f1f5f9] admin-dark:bg-[#112544] admin-dark:text-slate-300 admin-dark:ring-[#1e3a65]"
+                    ? "bg-[#111113] text-white shadow admin-dark:bg-white admin-dark:text-[#111113]"
+                    : "bg-white text-slate-600 ring-1 ring-[#eaeaea] hover:bg-[#f6f6f8] admin-dark:bg-[#141416] admin-dark:text-slate-300 admin-dark:ring-[#2a2a2f]"
                 }`}
               >
                 {label}
@@ -998,7 +998,7 @@ export default function ExamManager({
                     onClick={() => void move(fIdx, -1)}
                     title="Move Up"
                     aria-label={`Move ${exam.title} up`}
-                    className="rounded-xl border border-ink/15 bg-white px-3 py-2 text-xs font-black text-[#0b1e3a] transition hover:border-[#93c5fd] disabled:cursor-not-allowed disabled:opacity-30 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] admin-dark:text-white"
+                    className="rounded-xl border border-ink/15 bg-white px-3 py-2 text-xs font-black text-[#111113] transition hover:border-[#f4a3ae] disabled:cursor-not-allowed disabled:opacity-30 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] admin-dark:text-white"
                   >
                     ↑
                   </button>
@@ -1008,7 +1008,7 @@ export default function ExamManager({
                     onClick={() => void move(fIdx, 1)}
                     title="Move Down"
                     aria-label={`Move ${exam.title} down`}
-                    className="rounded-xl border border-ink/15 bg-white px-3 py-2 text-xs font-black text-[#0b1e3a] transition hover:border-[#93c5fd] disabled:cursor-not-allowed disabled:opacity-30 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] admin-dark:text-white"
+                    className="rounded-xl border border-ink/15 bg-white px-3 py-2 text-xs font-black text-[#111113] transition hover:border-[#f4a3ae] disabled:cursor-not-allowed disabled:opacity-30 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] admin-dark:text-white"
                   >
                     ↓
                   </button>
@@ -1019,7 +1019,7 @@ export default function ExamManager({
               <li key={exam.id} className={`${cardClass} p-4 sm:p-5`}>
                 {/* Admin header row — exam name + admin badges */}
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="min-w-0 flex-1 truncate text-base font-bold leading-tight text-[#0b1e3a] admin-dark:text-zinc-100">{exam.title}</h3>
+                  <h3 className="min-w-0 flex-1 truncate text-base font-bold leading-tight text-[#111113] admin-dark:text-zinc-100">{exam.title}</h3>
                   {phaseBadge && (
                     <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide ring-1 ${phaseBadge.className}`}>
                       {phaseBadge.label}
@@ -1057,7 +1057,7 @@ export default function ExamManager({
       {showForm && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-6" role="dialog" aria-modal="true">
           <div className={`${cardClass} max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-b-none p-5 sm:rounded-2xl sm:p-6`}>
-            <h3 className="text-lg font-extrabold text-[#0b1e3a] admin-dark:text-zinc-100">
+            <h3 className="text-lg font-extrabold text-[#111113] admin-dark:text-zinc-100">
               {editingId ? "Edit Exam" : "New Exam"}
             </h3>
             <form
@@ -1340,7 +1340,7 @@ export default function ExamManager({
                       <div>
                         <label className={labelClass} htmlFor="ex-format">Course Flow 4 exam category</label>
                         {fixedFormat ? (
-                          <p className="mt-1 rounded-xl border border-ink/10 bg-ink/5 px-3.5 py-2.5 text-sm font-bold text-[#0b1e3a] admin-dark:text-white">
+                          <p className="mt-1 rounded-xl border border-ink/10 bg-ink/5 px-3.5 py-2.5 text-sm font-bold text-[#111113] admin-dark:text-white">
                             {fixedFormat === "topic-wise" ? "Topic-wise Exam" : fixedFormat === "paper-final" ? "Paper Final Exam" : fixedFormat === "subject-final" ? "Subject Final Exam" : "Final Model Test"}
                             <span className="ml-2 text-[11px] font-semibold text-slate-500 admin-dark:text-slate-400">(locked for this page)</span>
                           </p>
@@ -1370,7 +1370,7 @@ export default function ExamManager({
                         <div>
                           <label className={labelClass} htmlFor="ex-topic-subject">Topic subject (1 of 8)</label>
                           {fixedTopicSubject ? (
-                            <p className="mt-1 rounded-xl border border-ink/10 bg-ink/5 px-3.5 py-2.5 text-sm font-bold text-[#0b1e3a] admin-dark:text-white">
+                            <p className="mt-1 rounded-xl border border-ink/10 bg-ink/5 px-3.5 py-2.5 text-sm font-bold text-[#111113] admin-dark:text-white">
                               {form.topicSubject || fixedTopicSubject}
                               <span className="ml-2 text-[11px] font-semibold text-slate-500 admin-dark:text-slate-400">(locked for this page)</span>
                             </p>

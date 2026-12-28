@@ -282,10 +282,10 @@ export default function ChapterClassesPage({
     return (
       <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
         <header className="mt-3">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#234e9f] admin-dark:text-[#93c5fd]">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#d61532] admin-dark:text-[#f4a3ae]">
             {decodedSlug.replace(/-/g, " ")} → {chapter.name}
           </p>
-          <h1 className="mt-1 break-words text-2xl font-extrabold text-[#0b1e3a] admin-dark:text-white">
+          <h1 className="mt-1 break-words text-2xl font-extrabold text-[#111113] admin-dark:text-white">
             {chapter.name} — Exams
           </h1>
           <p className="mt-1 text-sm text-slate-500 admin-dark:text-slate-400">
@@ -301,8 +301,8 @@ export default function ChapterClassesPage({
             fixedChapter={{ id: decodedChapterId, name: chapter.name }}
           />
         </div>
-        <p className="mt-6 rounded-xl border border-dashed border-[#bfdbfe] bg-[#f8fbff]/70 px-4 py-3 text-center text-xs leading-relaxed text-slate-500 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]/60 admin-dark:text-slate-400">
-          Hierarchy: {decodedSlug} → exam → {chapter.name} → Exams. Stored in <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px] admin-dark:bg-[#0f2547]">exams</code> linked via <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px] admin-dark:bg-[#0f2547]">chapter_id</code> → <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px] admin-dark:bg-[#0f2547]">course_chapters</code>.
+        <p className="mt-6 rounded-xl border border-dashed border-[#dcdce1] bg-[#fafafa]/70 px-4 py-3 text-center text-xs leading-relaxed text-slate-500 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]/60 admin-dark:text-slate-400">
+          Hierarchy: {decodedSlug} → exam → {chapter.name} → Exams. Stored in <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px] admin-dark:bg-[#17171a]">exams</code> linked via <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px] admin-dark:bg-[#17171a]">chapter_id</code> → <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px] admin-dark:bg-[#17171a]">course_chapters</code>.
         </p>
       </section>
     );
@@ -311,10 +311,10 @@ export default function ChapterClassesPage({
   return (
     <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
       <header className="mt-3">
-        <p className="text-xs font-bold uppercase tracking-widest text-[#234e9f] admin-dark:text-[#93c5fd]">
+        <p className="text-xs font-bold uppercase tracking-widest text-[#d61532] admin-dark:text-[#f4a3ae]">
           {decodedSlug.replace(/-/g, " ")} → {chapter.name}
         </p>
-        <h1 className="mt-1 break-words text-2xl font-extrabold text-[#0b1e3a] admin-dark:text-white">
+        <h1 className="mt-1 break-words text-2xl font-extrabold text-[#111113] admin-dark:text-white">
           {chapter.name} — Classes
         </h1>
         <p className="mt-1 text-sm text-slate-500 admin-dark:text-slate-400">
@@ -324,7 +324,7 @@ export default function ChapterClassesPage({
 
       {/* Add / Edit form */}
       <div className={`${cardClass} mt-6 p-4 sm:p-5`}>
-        <h2 className="text-sm font-extrabold text-[#0b1e3a] admin-dark:text-white">
+        <h2 className="text-sm font-extrabold text-[#111113] admin-dark:text-white">
           {editingId ? "Edit Class" : "Add Class"}
         </h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -348,7 +348,7 @@ export default function ChapterClassesPage({
               onChange={(e) => setForm({ ...form, videoUrl: e.target.value })}
             />
             {previewThumb ? (
-              <div className="mt-2 overflow-hidden rounded-xl border border-[#dbeafe] bg-[#f8fbff] admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547]">
+              <div className="mt-2 overflow-hidden rounded-xl border border-[#eaeaea] bg-[#fafafa] admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={previewThumb} alt="YouTube thumbnail preview" className="aspect-video w-full object-cover" />
                 <p className="px-3 py-1.5 text-[11px] font-semibold text-slate-500 admin-dark:text-slate-400">Thumbnail auto-fetched from YouTube</p>
@@ -367,7 +367,7 @@ export default function ChapterClassesPage({
           </div>
           <div className="flex items-end gap-3 sm:col-span-2">
             <label className="flex items-center gap-2 pb-1 text-sm font-semibold text-slate-700 admin-dark:text-zinc-200">
-              <input type="checkbox" className="h-4 w-4 accent-[#1a3a78]" checked={form.isFree} onChange={(e) => setForm({ ...form, isFree: e.target.checked })} />
+              <input type="checkbox" className="h-4 w-4 accent-[#c8102e]" checked={form.isFree} onChange={(e) => setForm({ ...form, isFree: e.target.checked })} />
               Free preview
             </label>
             <div className="ml-auto flex gap-2">
@@ -380,7 +380,7 @@ export default function ChapterClassesPage({
                     setForm({ title: "", videoUrl: "", noteUrl: "", durationMinutes: "0", isFree: false });
                     setNotice(null);
                   }}
-                  className="rounded-xl border border-[#dbeafe] bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:border-[#93c5fd] admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] admin-dark:text-slate-300"
+                  className="rounded-xl border border-[#eaeaea] bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:border-[#f4a3ae] admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] admin-dark:text-slate-300"
                 >
                   Cancel
                 </button>
@@ -399,7 +399,7 @@ export default function ChapterClassesPage({
           Classes in this chapter — {classes?.length ?? 0}
         </h3>
         {(classes ?? []).length === 0 ? (
-          <p className="mt-3 rounded-xl border border-dashed border-[#dbeafe] bg-white px-4 py-8 text-center text-sm text-slate-500 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] admin-dark:text-slate-400">
+          <p className="mt-3 rounded-xl border border-dashed border-[#eaeaea] bg-white px-4 py-8 text-center text-sm text-slate-500 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] admin-dark:text-slate-400">
             No classes yet. Add Class 01, Class 02 … above. They will appear as course → chapter specific cards with YouTube thumbnails.
           </p>
         ) : (
@@ -407,27 +407,27 @@ export default function ChapterClassesPage({
             {(classes ?? []).map((cls, idx) => {
               const thumb = youtubeThumbnail(cls.videoUrl);
               return (
-                <li key={cls.id} className="flex flex-col overflow-hidden rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 transition hover:border-[#93c5fd] hover:shadow-md admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]">
-                  <div className="relative aspect-video w-full overflow-hidden bg-[#f8fbff] admin-dark:bg-[#0f2547]">
+                <li key={cls.id} className="flex flex-col overflow-hidden rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 transition hover:border-[#f4a3ae] hover:shadow-md admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]">
+                  <div className="relative aspect-video w-full overflow-hidden bg-[#fafafa] admin-dark:bg-[#17171a]">
                     {thumb ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={thumb} alt={`${cls.title} thumbnail`} className="h-full w-full object-cover" />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center text-sm font-bold text-slate-400">No thumbnail</div>
                     )}
-                    <span className="absolute left-2 top-2 rounded-full bg-[#0b1e3a]/85 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur">
+                    <span className="absolute left-2 top-2 rounded-full bg-[#111113]/85 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur">
                       Class {String(idx + 1).padStart(2, "0")}
                     </span>
                     {cls.isFree && <span className="absolute right-2 top-2 rounded-full bg-emerald-500 px-2.5 py-1 text-[11px] font-bold text-white">Free</span>}
                   </div>
                   <div className="flex flex-1 flex-col p-4">
-                    <h4 className="line-clamp-2 break-words text-sm font-extrabold text-[#0b1e3a] admin-dark:text-white">{cls.title}</h4>
+                    <h4 className="line-clamp-2 break-words text-sm font-extrabold text-[#111113] admin-dark:text-white">{cls.title}</h4>
                     {cls.videoUrl && (
                       <a
                         href={cls.videoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-1 break-all text-xs font-medium text-[#234e9f] hover:underline admin-dark:text-[#93c5fd]"
+                        className="mt-1 break-all text-xs font-medium text-[#d61532] hover:underline admin-dark:text-[#f4a3ae]"
                       >
                         {cls.videoUrl}
                       </a>
@@ -437,7 +437,7 @@ export default function ChapterClassesPage({
                         type="button"
                         disabled={busy}
                         onClick={() => startEdit(cls)}
-                        className="rounded-lg border border-[#dbeafe] bg-[#f8fbff] px-3 py-1.5 text-xs font-bold text-[#1a3a78] hover:border-[#93c5fd] admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-slate-300"
+                        className="rounded-lg border border-[#eaeaea] bg-[#fafafa] px-3 py-1.5 text-xs font-bold text-[#c8102e] hover:border-[#f4a3ae] admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-slate-300"
                       >
                         Edit
                       </button>
@@ -455,7 +455,7 @@ export default function ChapterClassesPage({
                           disabled={busy || idx === 0}
                           onClick={() => void handleReorder(idx, -1)}
                           aria-label="Move up"
-                          className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#dbeafe] bg-white text-slate-600 hover:border-[#93c5fd] hover:text-[#1a3a78] disabled:opacity-30 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] admin-dark:text-slate-400"
+                          className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#eaeaea] bg-white text-slate-600 hover:border-[#f4a3ae] hover:text-[#c8102e] disabled:opacity-30 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] admin-dark:text-slate-400"
                         >
                           ↑
                         </button>
@@ -464,7 +464,7 @@ export default function ChapterClassesPage({
                           disabled={busy || idx === (classes?.length ?? 0) - 1}
                           onClick={() => void handleReorder(idx, 1)}
                           aria-label="Move down"
-                          className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#dbeafe] bg-white text-slate-600 hover:border-[#93c5fd] hover:text-[#1a3a78] disabled:opacity-30 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] admin-dark:text-slate-400"
+                          className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#eaeaea] bg-white text-slate-600 hover:border-[#f4a3ae] hover:text-[#c8102e] disabled:opacity-30 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] admin-dark:text-slate-400"
                         >
                           ↓
                         </button>
@@ -475,7 +475,7 @@ export default function ChapterClassesPage({
                         href={cls.videoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#1a3a78] px-4 py-2 text-xs font-bold text-white shadow hover:bg-[#123060] admin-dark:bg-[#234e9f] admin-dark:hover:bg-[#1a3a78]"
+                        className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#c8102e] px-4 py-2 text-xs font-bold text-white shadow hover:bg-[#a60d26] admin-dark:bg-[#d61532] admin-dark:hover:bg-[#c8102e]"
                       >
                         Open / View Class
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5"><path strokeLinecap="round" strokeLinejoin="round" d="M14 5h7m0 0v7m0-7L10 16" /></svg>
@@ -491,8 +491,8 @@ export default function ChapterClassesPage({
 
       {notice && <p role="status" className={noticeClass(notice)}>{notice.text}</p>}
 
-      <p className="mt-6 rounded-xl border border-dashed border-[#bfdbfe] bg-[#f8fbff]/70 px-4 py-3 text-center text-xs leading-relaxed text-slate-500 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]/60 admin-dark:text-slate-400">
-        Hierarchy: {decodedSlug} → {ctype} → {chapter.name} → Classes. Stored in <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px] admin-dark:bg-[#0f2547]">course_classes</code> linked via <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px] admin-dark:bg-[#0f2547]">chapter_id</code> → <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px] admin-dark:bg-[#0f2547]">course_chapters</code> (course_slug, subject_id, paper_id).
+      <p className="mt-6 rounded-xl border border-dashed border-[#dcdce1] bg-[#fafafa]/70 px-4 py-3 text-center text-xs leading-relaxed text-slate-500 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]/60 admin-dark:text-slate-400">
+        Hierarchy: {decodedSlug} → {ctype} → {chapter.name} → Classes. Stored in <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px] admin-dark:bg-[#17171a]">course_classes</code> linked via <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px] admin-dark:bg-[#17171a]">chapter_id</code> → <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px] admin-dark:bg-[#17171a]">course_chapters</code> (course_slug, subject_id, paper_id).
       </p>
     </section>
   );

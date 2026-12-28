@@ -322,15 +322,15 @@ export default function PublicExamResultDetailView({
   return (
     <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
       <nav className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
-        <Link href="/admin/result-control" className="transition hover:text-[#1a3a78]">
+        <Link href="/admin/result-control" className="transition hover:text-[#c8102e]">
           Result Control
         </Link>
         <span aria-hidden="true">→</span>
-        <Link href="/admin/result-control/public-exam" className="transition hover:text-[#1a3a78]">
+        <Link href="/admin/result-control/public-exam" className="transition hover:text-[#c8102e]">
           Public Exam Result
         </Link>
         <span aria-hidden="true">→</span>
-        <span className="text-[#0b1e3a] admin-dark:text-zinc-100">Details</span>
+        <span className="text-[#111113] admin-dark:text-zinc-100">Details</span>
       </nav>
 
       {/* Exam-level summary — MASTER PROMPT §42 */}
@@ -338,7 +338,7 @@ export default function PublicExamResultDetailView({
         <div className={`${cardClass} mt-4 p-5`}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-xl font-extrabold text-[#0b1e3a] admin-dark:text-white">
+              <h1 className="text-xl font-extrabold text-[#111113] admin-dark:text-white">
                 {exam.title}
               </h1>
               {exam.categoryName && (
@@ -372,7 +372,7 @@ export default function PublicExamResultDetailView({
             ].map(([label, value]) => (
               <div key={label}>
                 <dt className="text-[10px] uppercase tracking-wide">{label}</dt>
-                <dd className="text-sm text-[#0b1e3a] admin-dark:text-zinc-200">{value}</dd>
+                <dd className="text-sm text-[#111113] admin-dark:text-zinc-200">{value}</dd>
               </div>
             ))}
           </dl>
@@ -388,7 +388,7 @@ export default function PublicExamResultDetailView({
       {showManualForm && exam && (
         <form onSubmit={saveManualEntry} className={`${cardClass} mt-4 p-5`}>
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-base font-extrabold text-[#0b1e3a] admin-dark:text-white">
+            <h2 className="text-base font-extrabold text-[#111113] admin-dark:text-white">
               {editingManualId ? "Edit Manual Student" : "Add Manual Student to Merit List"}
             </h2>
             <button
@@ -458,7 +458,7 @@ export default function PublicExamResultDetailView({
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Name, student ID or email…"
-                className="mt-1 w-full rounded-xl border border-[#dbeafe] bg-white px-3 py-2 text-sm text-[#0b1e3a] shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-zinc-100"
+                className="mt-1 w-full rounded-xl border border-[#eaeaea] bg-white px-3 py-2 text-sm text-[#111113] shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-zinc-100"
               />
             </label>
             <label className="block">
@@ -467,7 +467,7 @@ export default function PublicExamResultDetailView({
                 <select
                   value={sortField}
                   onChange={(event) => setSortField(event.target.value as SortField)}
-                  className="flex-1 rounded-xl border border-[#dbeafe] bg-white px-2 py-2 text-sm text-[#0b1e3a] admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-zinc-100"
+                  className="flex-1 rounded-xl border border-[#eaeaea] bg-white px-2 py-2 text-sm text-[#111113] admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-zinc-100"
                 >
                   <option value="rank">Rank</option>
                   <option value="marks">Marks</option>
@@ -488,7 +488,7 @@ export default function PublicExamResultDetailView({
               <select
                 value={timerFilter}
                 onChange={(event) => setTimerFilter(event.target.value as TimerFilter)}
-                className="mt-1 w-full rounded-xl border border-[#dbeafe] bg-white px-3 py-2 text-sm text-[#0b1e3a] admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-zinc-100"
+                className="mt-1 w-full rounded-xl border border-[#eaeaea] bg-white px-3 py-2 text-sm text-[#111113] admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-zinc-100"
               >
                 <option value="all">All timers</option>
                 <option value="first">First timer</option>
@@ -500,7 +500,7 @@ export default function PublicExamResultDetailView({
               <select
                 value={submissionFilter}
                 onChange={(event) => setSubmissionFilter(event.target.value as SubmissionFilter)}
-                className="mt-1 w-full rounded-xl border border-[#dbeafe] bg-white px-3 py-2 text-sm text-[#0b1e3a] admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-zinc-100"
+                className="mt-1 w-full rounded-xl border border-[#eaeaea] bg-white px-3 py-2 text-sm text-[#111113] admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-zinc-100"
               >
                 <option value="all">All submissions</option>
                 <option value="manual">Manual submit</option>
@@ -562,7 +562,7 @@ export default function PublicExamResultDetailView({
                     #{row.rank ?? "?"}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-bold text-[#0b1e3a] admin-dark:text-zinc-100">
+                    <span className="block truncate text-sm font-bold text-[#111113] admin-dark:text-zinc-100">
                       {row.studentName || row.studentUid}
                     </span>
                     <span className="block truncate text-xs text-slate-500 admin-dark:text-slate-400">
@@ -673,14 +673,14 @@ export default function PublicExamResultDetailView({
         >
           <div className={`${cardClass} max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-b-none p-5 sm:rounded-2xl sm:p-6`}>
             <div className="flex items-start justify-between gap-3">
-              <h2 className="text-lg font-extrabold text-[#0b1e3a] admin-dark:text-zinc-100">
+              <h2 className="text-lg font-extrabold text-[#111113] admin-dark:text-zinc-100">
                 Student Answer Sheet
               </h2>
               <button
                 type="button"
                 onClick={() => setOpenStudent(null)}
                 aria-label="Close student result"
-                className="rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-zinc-500/10 hover:text-[#0b1e3a] admin-dark:hover:text-zinc-100"
+                className="rounded-lg px-2 py-1 text-sm text-slate-500 transition hover:bg-zinc-500/10 hover:text-[#111113] admin-dark:hover:text-zinc-100"
               >
                 ✕
               </button>
@@ -726,7 +726,7 @@ export default function PublicExamResultDetailView({
                         <dt className="font-semibold uppercase tracking-wide text-[10px] text-slate-500">
                           {label}
                         </dt>
-                        <dd className="font-semibold text-[#0b1e3a] admin-dark:text-zinc-200">{value}</dd>
+                        <dd className="font-semibold text-[#111113] admin-dark:text-zinc-200">{value}</dd>
                       </div>
                     ))}
                   </dl>
@@ -773,7 +773,7 @@ export default function PublicExamResultDetailView({
                         <dt className="font-semibold uppercase tracking-wide text-[10px] text-slate-500">
                           {label}
                         </dt>
-                        <dd className="font-semibold text-[#0b1e3a] admin-dark:text-zinc-200">{value}</dd>
+                        <dd className="font-semibold text-[#111113] admin-dark:text-zinc-200">{value}</dd>
                       </div>
                     ))}
                   </dl>
@@ -799,7 +799,7 @@ export default function PublicExamResultDetailView({
                         }`}
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <p className="text-sm font-bold text-[#0b1e3a] admin-dark:text-zinc-100">
+                          <p className="text-sm font-bold text-[#111113] admin-dark:text-zinc-100">
                             Question {String(question.order).padStart(2, "0")}
                           </p>
                           <span
@@ -846,7 +846,7 @@ export default function PublicExamResultDetailView({
                         <div className="mt-2 grid grid-cols-1 gap-2 text-[11px] font-semibold sm:grid-cols-3">
                           <span className="text-slate-500">
                             Student Answer:{" "}
-                            <span className="text-[#0b1e3a] admin-dark:text-zinc-200">
+                            <span className="text-[#111113] admin-dark:text-zinc-200">
                               {question.studentAnswer == null
                                 ? "Not Answered"
                                 : OPTION_LETTERS[question.studentAnswer] ?? question.studentAnswer + 1}
@@ -854,17 +854,17 @@ export default function PublicExamResultDetailView({
                           </span>
                           <span className="text-slate-500">
                             Correct Answer:{" "}
-                            <span className="text-[#0b1e3a] admin-dark:text-zinc-200">
+                            <span className="text-[#111113] admin-dark:text-zinc-200">
                               {question.correctAnswer == null
                                 ? "—"
                                 : (OPTION_LETTERS[question.correctAnswer] ?? question.correctAnswer + 1)}
                             </span>
                           </span>
                           <span className="text-slate-500">
-                            Marks: <span className="text-[#0b1e3a] admin-dark:text-zinc-200">{question.marks}</span>
+                            Marks: <span className="text-[#111113] admin-dark:text-zinc-200">{question.marks}</span>
                             <span className="ml-2 text-slate-500">
                               Obtained:{" "}
-                              <span className={question.status === "correct" ? "text-emerald-600" : "text-[#0b1e3a] admin-dark:text-zinc-200"}>
+                              <span className={question.status === "correct" ? "text-emerald-600" : "text-[#111113] admin-dark:text-zinc-200"}>
                                 {question.status === "correct" ? `+${question.marks}` : "0"}
                               </span>
                             </span>

@@ -33,10 +33,10 @@ export type AutoEventMeta = {
 };
 
 export const cardClass =
-  "rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6 shadow-lg shadow-black/20";
+  "rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6 shadow-lg shadow-black/20";
 
 export const inputClass =
-  "mt-1 w-full rounded-xl border border-ink/15 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3.5 py-2.5 text-sm text-[#0b1e3a] outline-none admin-dark:text-white focus:border-[#2f6bce]/60";
+  "mt-1 w-full rounded-xl border border-ink/15 bg-[#fafafa] admin-dark:bg-[#17171a] px-3.5 py-2.5 text-sm text-[#111113] outline-none admin-dark:text-white focus:border-[#c8102e]/60";
 
 export const labelClass =
   "text-xs font-semibold text-slate-500 admin-dark:text-slate-400";
@@ -65,10 +65,10 @@ export function AutoEventCard({
     message !== setting.message;
 
   return (
-    <div className="rounded-xl border border-ink/10 bg-[#f8fbff] admin-dark:bg-[#0f2547]/60 px-4 py-4">
+    <div className="rounded-xl border border-ink/10 bg-[#fafafa] admin-dark:bg-[#17171a]/60 px-4 py-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-sm font-extrabold text-[#0b1e3a] admin-dark:text-white">
+          <p className="text-sm font-extrabold text-[#111113] admin-dark:text-white">
             {meta.label}
           </p>
           <p className="mt-0.5 text-xs leading-relaxed text-slate-500 admin-dark:text-slate-400">
@@ -157,10 +157,10 @@ export function SentNotificationsList({
       {items.map((notification) => (
         <li
           key={notification.id}
-          className="flex items-start gap-3 rounded-xl border border-ink/10 bg-[#f1f5f9] admin-dark:bg-[#0a162e]/60 px-4 py-3"
+          className="flex items-start gap-3 rounded-xl border border-ink/10 bg-[#f6f6f8] admin-dark:bg-[#09090b]/60 px-4 py-3"
         >
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-[#0b1e3a] admin-dark:text-white">
+            <p className="truncate text-sm font-semibold text-[#111113] admin-dark:text-white">
               {notification.title}
               {!notification.isActive && (
                 <span className="ml-2 rounded-md bg-slate-400/20 px-1.5 py-0.5 text-[10px] font-bold uppercase text-slate-500">

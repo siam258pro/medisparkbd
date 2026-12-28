@@ -86,7 +86,7 @@ export default function SuccessGallery({
           role="region"
           aria-roledescription="carousel"
           aria-label="Success of MediSpark gallery"
-          className="relative select-none overflow-hidden rounded-2xl border border-ink/10 bg-dark-950 shadow-lg shadow-black/20 sm:rounded-3xl"
+          className="relative select-none overflow-hidden rounded-2xl border border-ink/10 bg-dark-950 shadow-sm sm:rounded-3xl"
           onMouseEnter={() => hasMultiple && setPaused(true)}
           onMouseLeave={() => hasMultiple && setPaused(false)}
           onFocus={() => hasMultiple && setPaused(true)}
@@ -176,7 +176,7 @@ export default function SuccessGallery({
                 pauseTemporarily();
               }}
               aria-label="Previous image"
-              className="absolute left-0 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-ink/10 bg-dark-950/90 text-heading shadow-md shadow-black/30 backdrop-blur transition hover:border-primary-600/60 hover:text-primary-400 sm:h-9 sm:w-9"
+              className="absolute left-0 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-ink/10 bg-dark-950/90 text-heading shadow-md shadow-black/30 backdrop-blur transition hover:border-primary-500/40 hover:text-primary-400 sm:h-9 sm:w-9"
             >
               <svg
                 className="h-4 w-4"
@@ -197,7 +197,7 @@ export default function SuccessGallery({
                 pauseTemporarily();
               }}
               aria-label="Next image"
-              className="absolute right-0 top-1/2 flex h-8 w-8 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-ink/10 bg-dark-950/90 text-heading shadow-md shadow-black/30 backdrop-blur transition hover:border-primary-600/60 hover:text-primary-400 sm:h-9 sm:w-9"
+              className="absolute right-0 top-1/2 flex h-8 w-8 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-ink/10 bg-dark-950/90 text-heading shadow-md shadow-black/30 backdrop-blur transition hover:border-primary-500/40 hover:text-primary-400 sm:h-9 sm:w-9"
             >
               <svg
                 className="h-4 w-4"
@@ -251,7 +251,7 @@ export default function SuccessGallery({
               type="button"
               onClick={() => setLightboxOpen(false)}
               aria-label="Close image view"
-              className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 bg-dark-900/80 text-heading transition hover:border-primary-600/60 hover:text-primary-400"
+              className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 bg-dark-900/80 text-heading transition hover:border-primary-500/40 hover:text-primary-400"
             >
               <svg
                 className="h-5 w-5"

@@ -77,7 +77,7 @@ export default function ExamSettingsPage() {
   return (
     <section className="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-10">
       <header>
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">Exam Settings</h2>
+        <h2 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">Exam Settings</h2>
         <p className="mt-1.5 text-sm text-slate-500 admin-dark:text-slate-400">Defaults applied to new exams.</p>
       </header>
 

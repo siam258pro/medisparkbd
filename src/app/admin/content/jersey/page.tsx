@@ -257,7 +257,7 @@ export default function JerseyPage() {
     <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">Jerseys</h2>
+          <h2 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">Jerseys</h2>
           <p className="mt-1.5 text-sm text-slate-500 admin-dark:text-slate-400">Jersey slider on the home page — list order is the slide order. Active jerseys with images appear automatically.</p>
         </div>
         {sectionActive !== null && (
@@ -354,7 +354,7 @@ export default function JerseyPage() {
               </button>
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-bold text-[#0b1e3a] admin-dark:text-zinc-100">{jersey.name}</span>
+              <span className="block truncate text-sm font-bold text-[#111113] admin-dark:text-zinc-100">{jersey.name}</span>
               <span className="block truncate text-xs text-slate-500">
                 ৳ {jersey.price.toLocaleString("en-IN")}{jersey.note ? ` · ${jersey.note}` : ""}{!jersey.isActive ? " · hidden" : ""}{jersey.featured ? " · ★ featured" : ""}
               </span>

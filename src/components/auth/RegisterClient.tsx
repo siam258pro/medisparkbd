@@ -140,16 +140,17 @@ export default function RegisterClient() {
   };
 
   return (
-    <main className="relative flex flex-1 items-center justify-center overflow-hidden bg-dark-950 px-4 py-16">
-      <div className="pointer-events-none absolute inset-0 bg-neutral-dots opacity-60" />
-      <div className="pointer-events-none absolute -left-32 -top-32 h-80 w-80 rounded-full bg-primary-600/15 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-32 -right-32 h-80 w-80 rounded-full bg-primary-900/30 blur-3xl" />
+    <main className="relative flex flex-1 items-center justify-center overflow-hidden bg-dark-950 px-4 py-16 sm:py-20">
+      <div className="pointer-events-none absolute inset-0 bg-grid-lines opacity-60" />
+      <div className="pointer-events-none absolute -left-32 -top-32 h-80 w-80 rounded-full bg-primary-600/[0.08] blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 -right-32 h-80 w-80 rounded-full bg-primary-600/[0.06] blur-3xl" />
 
-      <div className="relative w-full max-w-xl rounded-2xl border border-ink/10 bg-dark-900 p-8 shadow-2xl shadow-black/40">
+      <div className="relative w-full max-w-xl overflow-hidden rounded-3xl border border-ink/10 bg-dark-900 p-7 shadow-[0_24px_60px_-32px_rgb(0_0_0/0.55)] sm:p-8">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary-600/60 to-transparent" />
         <div className="flex justify-center">
           <Logo />
         </div>
-        <h1 className="mt-6 text-center text-2xl font-extrabold text-heading">
+        <h1 className="mt-6 text-center font-display text-2xl font-bold tracking-tight text-heading">
           Complete Your Registration
         </h1>
         <p className="mt-2 text-center text-sm text-neutral-400">
@@ -343,7 +344,7 @@ export default function RegisterClient() {
           <button
             type="submit"
             disabled={submitting || !user}
-            className="rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? "Completing Registration..." : "Complete Registration"}
           </button>

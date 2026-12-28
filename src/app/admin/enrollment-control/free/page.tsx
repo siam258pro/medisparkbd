@@ -85,17 +85,17 @@ export default function FreeEnrollmentPage() {
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <h1 className="text-2xl font-extrabold text-[#0b1e3a] admin-dark:text-white">Free Course Enrollment</h1>
+      <h1 className="text-2xl font-extrabold text-[#111113] admin-dark:text-white">Free Course Enrollment</h1>
       <p className="mt-1 text-sm text-slate-500 admin-dark:text-slate-400">
         Auto Enrollment switch and course-wise manual enrollment.
       </p>
 
       {/* Auto Enrollment */}
-      <div className="mt-8 rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6 shadow-lg shadow-black/20">
-        <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Auto Enrollment</h2>
-        <div className="mt-4 flex items-center justify-between gap-4 rounded-xl border border-ink/10 bg-[#f1f5f9] admin-dark:bg-[#0a162e]/60 p-4">
+      <div className="mt-8 rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6 shadow-lg shadow-black/20">
+        <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Auto Enrollment</h2>
+        <div className="mt-4 flex items-center justify-between gap-4 rounded-xl border border-ink/10 bg-[#f6f6f8] admin-dark:bg-[#09090b]/60 p-4">
           <div>
-            <p className="font-semibold text-[#0b1e3a] admin-dark:text-white">
+            <p className="font-semibold text-[#111113] admin-dark:text-white">
               Auto Enrollment is{" "}
               <span className={freeAutoEnroll ? "text-emerald-600 admin-dark:text-emerald-400" : "text-yellow-600 admin-dark:text-yellow-400"}>
                 {freeAutoEnroll === null ? "…" : freeAutoEnroll ? "ON" : "OFF"}
@@ -127,7 +127,7 @@ export default function FreeEnrollmentPage() {
       </div>
 
       {/* Manual enrollment — Category → Course → Applications */}
-      <h2 className="mt-8 text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Manual Enrollment</h2>
+      <h2 className="mt-8 text-lg font-bold text-[#111113] admin-dark:text-white">Manual Enrollment</h2>
       <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
         Flow: Category → Course → Applications. No payment info required for
         free courses.

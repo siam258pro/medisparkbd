@@ -264,7 +264,7 @@ export default function SpecificStudentNotificationsPage() {
       >
         ← Notification Control
       </Link>
-      <h1 className="mt-2 text-2xl font-extrabold text-[#0b1e3a] admin-dark:text-white">
+      <h1 className="mt-2 text-2xl font-extrabold text-[#111113] admin-dark:text-white">
         Notification for a Specific Student
       </h1>
       <p className="mt-1 text-sm text-slate-500 admin-dark:text-slate-400">
@@ -346,7 +346,7 @@ export default function SpecificStudentNotificationsPage() {
                 </span>
               )}
               <div className="min-w-0">
-                <p className="truncate text-sm font-extrabold text-[#0b1e3a] admin-dark:text-white">
+                <p className="truncate text-sm font-extrabold text-[#111113] admin-dark:text-white">
                   {selectedStudent.fullName ?? selectedStudent.name}
                 </p>
                 <p className="truncate text-xs text-slate-500 admin-dark:text-slate-400">
@@ -408,7 +408,7 @@ export default function SpecificStudentNotificationsPage() {
 
       {/* Existing notifications in this scope */}
       <div className={`mt-6 ${cardClass}`}>
-        <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">
+        <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">
           Specific Student Notifications
         </h2>
         {notifications === null ? (

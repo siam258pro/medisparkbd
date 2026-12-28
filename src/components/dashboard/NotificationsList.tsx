@@ -269,7 +269,7 @@ export default function NotificationsList() {
                         ? notification.title
                         : `Mark as read: ${notification.title}`
                   }
-                  className={`rounded-2xl border bg-dark-900 p-6 shadow-lg shadow-black/20 transition duration-300 hover:border-primary-600/60 hover:shadow-primary-900/30 sm:p-7 ${
+                  className={`rounded-2xl border bg-dark-900 p-6 shadow-sm transition duration-300 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10 sm:p-7 ${
                     notification.isRead && !notification.link
                       ? "border-ink/10"
                       : "cursor-pointer border-primary-500/40 bg-primary-600/[0.04]"

@@ -66,7 +66,7 @@ export default function CourseExamAdminPage() {
     <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       {/* Header */}
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-extrabold text-[#0b1e3a] admin-dark:text-white">Course Exams</h1>
+        <h1 className="text-2xl font-extrabold text-[#111113] admin-dark:text-white">Course Exams</h1>
       </div>
 
       {/* Course info card */}
@@ -75,7 +75,7 @@ export default function CourseExamAdminPage() {
           <span className="inline-block rounded-md border border-violet-500/40 bg-dark-950/80 px-2.5 py-1 text-xs font-bold text-violet-400">
             {course.category}
           </span>
-          <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">{course.name}</h2>
+          <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">{course.name}</h2>
           <span className="text-xs text-slate-500 admin-dark:text-slate-400">({course.slug})</span>
         </div>
         <p className="mt-2 text-sm text-slate-500 admin-dark:text-slate-400">

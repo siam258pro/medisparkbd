@@ -97,7 +97,7 @@ export default function PermissionGuidanceCard({
             type="button"
             onClick={guidance.onAction}
             disabled={guidance.actionPending}
-            className="mt-7 block w-full rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-7 block w-full rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {guidance.actionPending ? "Please wait..." : guidance.actionLabel}
           </button>
@@ -105,7 +105,7 @@ export default function PermissionGuidanceCard({
           <Link
             href={guidance.actionHref}
             onClick={onClose}
-            className="mt-7 block w-full rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+            className="mt-7 block w-full rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
           >
             {guidance.actionLabel}
           </Link>

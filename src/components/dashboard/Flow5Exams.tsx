@@ -183,7 +183,7 @@ function Flow5CourseContent({ slug }: { slug: string }) {
           <Link
             key={format.key}
             href={examFlowFormatHref(slug, format.key)}
-            className="group/card flex min-h-[150px] flex-col items-center justify-center gap-3 rounded-2xl border border-ink/10 bg-dark-900 p-6 text-center shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-primary-600/60 hover:shadow-primary-900/30"
+            className="group/card flex min-h-[150px] flex-col items-center justify-center gap-3 rounded-2xl border border-ink/10 bg-dark-900 p-6 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10"
           >
             <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition ${FORMAT_ACCENTS[format.key]}`}>
               {FORMAT_ICONS[format.key]}
@@ -226,7 +226,7 @@ function Flow5TopicSubjectsContent({ slug }: { slug: string }) {
           <Link
             key={subject.key}
             href={examFlowSubjectHref(slug, subject.key)}
-            className="group/card flex min-h-[130px] flex-col items-center justify-center gap-3 rounded-2xl border border-ink/10 bg-dark-900 p-6 text-center shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-primary-600/60 hover:shadow-primary-900/30"
+            className="group/card flex min-h-[130px] flex-col items-center justify-center gap-3 rounded-2xl border border-ink/10 bg-dark-900 p-6 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10"
           >
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-600/15 text-sm font-black text-primary-400 transition group-hover/card:bg-primary-600 group-hover/card:text-white">
               {String(index + 1).padStart(2, "0")}

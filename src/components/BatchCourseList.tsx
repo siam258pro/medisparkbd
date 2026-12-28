@@ -39,7 +39,7 @@ export default function BatchCourseList({
                 aria-pressed={active}
                 className={`shrink-0 rounded-full px-5 py-2.5 text-sm font-bold transition ${
                   active
-                    ? "bg-primary-600 text-white shadow-md shadow-primary-900/40 hover:bg-primary-700"
+                    ? "bg-primary-600 text-white shadow-md shadow-primary-900/25 hover:bg-primary-700"
                     : "border border-ink/15 bg-ink/5 font-semibold text-neutral-400 hover:border-primary-500/60 hover:text-heading"
                 }`}
               >

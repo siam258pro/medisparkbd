@@ -106,41 +106,39 @@ export default async function GlanceSection() {
   return (
     <section
       id="glance"
-      className="relative scroll-mt-24 overflow-hidden border-t border-ink/5 bg-dark-900"
+      className="relative scroll-mt-24 overflow-hidden border-t border-ink/5 bg-dark-950"
     >
-      <div className="pointer-events-none absolute inset-0 bg-grid-lines" />
-      <div className="pointer-events-none absolute -left-40 top-1/2 h-96 w-96 -translate-y-1/2 rounded-full bg-primary-600/10 blur-3xl" />
-      <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+      <div className="pointer-events-none absolute inset-0 bg-grid-lines opacity-60" />
+      <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <SectionHeading icon={TrophyIcon}>
           MediSpark at a Glance
         </SectionHeading>
 
-        <div className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-4">
+        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((card, index) => {
             const Icon = cardIcons[index];
             return (
               <article
                 key={card.headline}
-                className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-ink/10 bg-dark-950/60 p-4 shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-primary-600/60 hover:shadow-primary-900/30 sm:gap-5 sm:p-5"
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 p-5 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-primary-500/35 hover:shadow-lg hover:shadow-primary-900/10 sm:p-6"
               >
-                <span className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-primary-600/70 to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
-                <span className="min-w-[72px] shrink-0 bg-gradient-to-br from-primary-400 to-primary-600 bg-clip-text text-center text-3xl font-extrabold tabular-nums tracking-tight text-transparent sm:min-w-[88px] sm:text-4xl">
-                  {card.value.toLocaleString()}
-                </span>
-                <span className="w-px shrink-0 self-stretch bg-ink/10" aria-hidden="true" />
-                <div className="min-w-0 flex-1">
-                  <span className="flex items-center gap-2">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-600/15 text-primary-400 transition group-hover:bg-primary-600 group-hover:text-white group-hover:shadow-md group-hover:shadow-primary-900/50">
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <h3 className="truncate text-sm font-bold text-heading sm:text-base">
-                      {card.headline}
-                    </h3>
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-sm font-semibold text-neutral-400">
+                    {card.headline}
+                  </h3>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-600/10 text-primary-500 transition duration-300 group-hover:bg-primary-600 group-hover:text-white">
+                    <Icon className="h-4 w-4" />
                   </span>
-                  <p className="mt-1.5 text-[11px] leading-snug text-neutral-400 sm:text-xs">
-                    {card.description}
-                  </p>
                 </div>
+                <p className="mt-3 font-display text-3xl font-bold tracking-tight text-heading tabular-nums sm:text-[2rem]">
+                  {card.value.toLocaleString()}
+                </p>
+                <p
+                  lang="bn"
+                  className="mt-2 text-xs leading-relaxed text-neutral-400"
+                >
+                  {card.description}
+                </p>
               </article>
             );
           })}

@@ -4,7 +4,7 @@
  * Tailwind CSS v4 emits modern CSS color functions that html2canvas 1.4.1
  * cannot parse — `oklch()`, `oklab()`, `lab()`, `lch()`, `hwb()`,
  * `color()`, `color-mix()`, `light-dark()`. Any utility with an opacity
- * modifier (e.g. `border-[#0b1e3a]/20`, `bg-white/10`, `text-amber-300`)
+ * modifier (e.g. `border-[#111113]/20`, `bg-white/10`, `text-amber-300`)
  * resolves to `color-mix(in oklab, …)` / `oklch(…)` at computed-style time,
  * which throws `Attempting to parse an unsupported color function "oklab"`.
  *
@@ -46,9 +46,9 @@ const UNSUPPORTED_RE = /oklch|oklab|\blab\s*\(|\blch\s*\(|\bhwb\s*\(|\bcolor\s*\
 
 function fallbackFor(prop: string): string {
   const p = prop.toLowerCase();
-  if (p === "color" || p === "fill" || p === "stroke") return "#0f172a";
+  if (p === "color" || p === "fill" || p === "stroke") return "#171717";
   if (p.includes("border") || p.includes("outline") || p.includes("column-rule"))
-    return "#cbd5e1";
+    return "#d4d4d8";
   // background / background-color default to white so text stays readable.
   return "#ffffff";
 }

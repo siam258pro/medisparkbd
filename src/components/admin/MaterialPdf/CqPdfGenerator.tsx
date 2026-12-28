@@ -574,30 +574,30 @@ export default function CqPdfGenerator({ onBack }: { onBack: () => void }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#f1f5f9] admin-dark:bg-[#0a162e]">
+    <div className="min-h-screen bg-[#f6f6f8] admin-dark:bg-[#09090b]">
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap'); .bangla{font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif} .a4-page *{font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif} .a4-page{break-inside:avoid;page-break-inside:avoid} .a4-page .keep-together{break-inside:avoid;page-break-inside:avoid;-webkit-column-break-inside:avoid} .a4-page ol,.a4-page ul{list-style-type:none !important;list-style:none !important;margin-left:0 !important;padding-left:0 !important} .a4-page li::marker{content:none !important} @media print{.a4-page{break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid} .a4-page h1,.a4-page h2,.a4-page .keep-together{overflow:visible !important;height:auto !important;max-height:none !important;white-space:normal !important;text-overflow:clip !important} .a4-page h1,.a4-page h2{line-height:1.5 !important}}`}</style>
 
       <div className="mx-auto max-w-[1280px] px-3 py-6 sm:px-6 sm:py-8">
         {/* Top Title */}
-        <div className="rounded-2xl border border-[#dbeafe] bg-white p-4 sm:p-6 shadow-sm admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]">
+        <div className="rounded-2xl border border-[#eaeaea] bg-white p-4 sm:p-6 shadow-sm admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]">
           <button
             type="button"
             onClick={onBack}
-            className="mb-3 rounded-xl border border-[#cbd5e1] bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-white"
+            className="mb-3 rounded-xl border border-[#d4d4d8] bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-white"
           >
             ← All Generators
           </button>
           <p className="text-[11px] font-bold uppercase tracking-widest text-emerald-700 admin-dark:text-emerald-300">
             Admin Tool • CQ PDF Generator
           </p>
-          <h1 className="mt-1 text-xl font-extrabold text-[#0b1e3a] sm:text-2xl admin-dark:text-white">
+          <h1 className="mt-1 text-xl font-extrabold text-[#111113] sm:text-2xl admin-dark:text-white">
             CQ PDF Generator
           </h1>
-          <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500 sm:text-sm admin-dark:text-[#8da0c0]">
+          <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500 sm:text-sm admin-dark:text-[#a1a1aa]">
             Material Name → Paste CQs → Detect &amp; Format → Editable single-column A4 Preview → Generate PDF → Download. উদ্দীপক + ক / খ / গ / ঘ parts with marks. Manual image insertion (no OCR).
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <span className="text-xs font-bold text-slate-600 admin-dark:text-[#8da0c0]">
+            <span className="text-xs font-bold text-slate-600 admin-dark:text-[#a1a1aa]">
               {items.length} Questions • {partCount} Parts • {pages.length} Page{pages.length !== 1 ? "s" : ""} • A4 Single-Column
             </span>
             {detection && (
@@ -609,26 +609,26 @@ export default function CqPdfGenerator({ onBack }: { onBack: () => void }) {
         </div>
 
         {/* 1. Material Name */}
-        <div className="mt-6 rounded-2xl border border-[#dbeafe] bg-white p-4 sm:p-6 shadow-sm admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]">
-          <label className="text-sm font-extrabold text-[#0b1e3a] admin-dark:text-white">1. Material Name</label>
-          <p className="mt-1 text-xs text-slate-500 admin-dark:text-[#8da0c0]">
+        <div className="mt-6 rounded-2xl border border-[#eaeaea] bg-white p-4 sm:p-6 shadow-sm admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]">
+          <label className="text-sm font-extrabold text-[#111113] admin-dark:text-white">1. Material Name</label>
+          <p className="mt-1 text-xs text-slate-500 admin-dark:text-[#a1a1aa]">
             This name will appear in the PDF title area (centered below header) if provided.
           </p>
           <input
             value={materialName}
             onChange={(e) => setMaterialName(e.target.value)}
             placeholder="e.g. Biology - Cell - CQ Model Test 01"
-            className="bangla mt-3 w-full rounded-xl border border-[#cbd5e1] bg-[#f8fafc] px-4 py-3 text-sm font-semibold text-slate-900 outline-none placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white admin-dark:border-[#1e3a65] admin-dark:bg-[#0a162e] admin-dark:text-white"
+            className="bangla mt-3 w-full rounded-xl border border-[#d4d4d8] bg-[#fafafa] px-4 py-3 text-sm font-semibold text-slate-900 outline-none placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white admin-dark:border-[#2a2a2f] admin-dark:bg-[#09090b] admin-dark:text-white"
           />
         </div>
 
         {/* 2. Watermark */}
-        <div className="mt-6 rounded-2xl border border-[#dbeafe] bg-white p-4 sm:p-6 shadow-sm admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]">
-          <label className="text-sm font-extrabold text-[#0b1e3a] admin-dark:text-white">2. Watermark</label>
-          <p className="mt-1 text-xs leading-relaxed text-slate-500 admin-dark:text-[#8da0c0]">
+        <div className="mt-6 rounded-2xl border border-[#eaeaea] bg-white p-4 sm:p-6 shadow-sm admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]">
+          <label className="text-sm font-extrabold text-[#111113] admin-dark:text-white">2. Watermark</label>
+          <p className="mt-1 text-xs leading-relaxed text-slate-500 admin-dark:text-[#a1a1aa]">
             Uses the saved watermark logo (upload it once from the MCQ generator). Applied as a centered, transparent background mark on every generated PDF page.
           </p>
-          <div className="mt-4 grid gap-3 rounded-xl border border-[#dbeafe] bg-[#f8fafc] p-3 sm:grid-cols-2 lg:grid-cols-4 admin-dark:border-[#1e3a65] admin-dark:bg-[#0a162e]">
+          <div className="mt-4 grid gap-3 rounded-xl border border-[#eaeaea] bg-[#fafafa] p-3 sm:grid-cols-2 lg:grid-cols-4 admin-dark:border-[#2a2a2f] admin-dark:bg-[#09090b]">
             <label className="flex items-center gap-2 text-xs font-bold text-slate-700 admin-dark:text-white">
               <input
                 type="checkbox"
@@ -668,7 +668,7 @@ export default function CqPdfGenerator({ onBack }: { onBack: () => void }) {
               <select
                 value={watermarkPosition}
                 onChange={(e) => setWatermarkPosition(e.target.value as "top" | "center" | "bottom")}
-                className="rounded-lg border border-[#cbd5e1] bg-white px-2 py-1 text-xs font-bold text-[#0b1e3a] outline-none admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-white"
+                className="rounded-lg border border-[#d4d4d8] bg-white px-2 py-1 text-xs font-bold text-[#111113] outline-none admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-white"
               >
                 <option value="top">Top</option>
                 <option value="center">Center</option>
@@ -682,9 +682,9 @@ export default function CqPdfGenerator({ onBack }: { onBack: () => void }) {
         </div>
 
         {/* 3. Paste CQs + Detect & Format */}
-        <div className="mt-6 rounded-2xl border border-[#dbeafe] bg-white p-4 sm:p-6 shadow-sm admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]">
-          <label className="text-sm font-extrabold text-[#0b1e3a] admin-dark:text-white">3. Paste CQs</label>
-          <p className="mt-1 text-xs leading-relaxed text-slate-500 admin-dark:text-[#8da0c0]">
+        <div className="mt-6 rounded-2xl border border-[#eaeaea] bg-white p-4 sm:p-6 shadow-sm admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]">
+          <label className="text-sm font-extrabold text-[#111113] admin-dark:text-white">3. Paste CQs</label>
+          <p className="mt-1 text-xs leading-relaxed text-slate-500 admin-dark:text-[#a1a1aa]">
             Paste creative questions. Each block starts with a number (1. 2. 3.), parts start with ক) খ) গ) ঘ). Marks like [৩] or ৩ নম্বর are auto-detected. Bangla + English mixed, Unicode fully supported.
           </p>
           <textarea
@@ -703,7 +703,7 @@ Example:
 ক) ... [১]
 খ) ... [২]
 ...`}
-            className="bangla mt-3 min-h-[280px] w-full resize-y rounded-xl border border-[#cbd5e1] bg-[#f8fafc] p-4 text-sm leading-relaxed text-slate-800 outline-none placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white admin-dark:border-[#1e3a65] admin-dark:bg-[#0a162e] admin-dark:text-white"
+            className="bangla mt-3 min-h-[280px] w-full resize-y rounded-xl border border-[#d4d4d8] bg-[#fafafa] p-4 text-sm leading-relaxed text-slate-800 outline-none placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white admin-dark:border-[#2a2a2f] admin-dark:bg-[#09090b] admin-dark:text-white"
           />
           <div className="mt-3 flex flex-wrap gap-2">
             <button
@@ -715,14 +715,14 @@ Example:
             </button>
             <button
               onClick={handleClear}
-              className="rounded-xl border border-[#cbd5e1] bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-white"
+              className="rounded-xl border border-[#d4d4d8] bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-white"
             >
               Clear
             </button>
             <button
               onClick={handleCopyPaste}
               disabled={!pasteText.trim()}
-              className="rounded-xl border border-[#cbd5e1] bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-white"
+              className="rounded-xl border border-[#d4d4d8] bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-white"
             >
               Copy
             </button>
@@ -734,17 +734,17 @@ Example:
 
         {/* 4. Editable A4 Preview */}
         {items.length > 0 && (
-          <div className="mt-6 rounded-2xl border border-[#dbeafe] bg-white p-4 sm:p-6 shadow-sm admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]">
+          <div className="mt-6 rounded-2xl border border-[#eaeaea] bg-white p-4 sm:p-6 shadow-sm admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h2 className="text-sm font-extrabold text-[#0b1e3a] admin-dark:text-white">Editable A4 Preview</h2>
-                <p className="mt-1 text-xs text-slate-500 admin-dark:text-[#8da0c0]">
+                <h2 className="text-sm font-extrabold text-[#111113] admin-dark:text-white">Editable A4 Preview</h2>
+                <p className="mt-1 text-xs text-slate-500 admin-dark:text-[#a1a1aa]">
                   Real-time A4 preview = exact PDF layout. Click any stem/part to edit. Add images — they stay with their question. Edits update pagination instantly.
                 </p>
               </div>
               <button
                 onClick={handleClear}
-                className="rounded-xl border border-[#cbd5e1] bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-white"
+                className="rounded-xl border border-[#d4d4d8] bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-white"
               >
                 Reset
               </button>
@@ -800,9 +800,9 @@ Example:
                 {/* Top Header — fixed every page. Keep together, never split. */}
                 <div className="keep-together flex items-center gap-2 text-[9px] font-semibold tracking-wide text-slate-700"
                   style={{ breakInside: "avoid", pageBreakInside: "avoid" } as React.CSSProperties}>
-                  <span className="shrink-0 font-bold text-[#0b1e3a]">MediSpark Academic and Admission Care</span>
+                  <span className="shrink-0 font-bold text-[#111113]">MediSpark Academic and Admission Care</span>
                   <span className="flex-1 border-b border-dotted border-slate-400 opacity-70" style={{ borderBottomStyle: "dotted", height: 1, marginTop: 6 }} />
-                  <span className="shrink-0 font-bold text-[#0b1e3a]">Page {String(page.pageNumber).padStart(2, "0")}</span>
+                  <span className="shrink-0 font-bold text-[#111113]">Page {String(page.pageNumber).padStart(2, "0")}</span>
                 </div>
                 <div className="mt-1 border-b border-dotted border-slate-300" style={{ borderBottomStyle: "dotted" }} />
 
@@ -811,7 +811,7 @@ Example:
                   <div className="keep-together mt-3 text-center"
                     style={{ breakInside: "avoid", pageBreakInside: "avoid" } as React.CSSProperties}>
                     <h2
-                      className="bangla cursor-text text-[13px] font-extrabold leading-tight text-[#0b1e3a] outline-none focus:bg-yellow-50 focus:ring-1 focus:ring-amber-300 rounded px-1"
+                      className="bangla cursor-text text-[13px] font-extrabold leading-tight text-[#111113] outline-none focus:bg-yellow-50 focus:ring-1 focus:ring-amber-300 rounded px-1"
                       contentEditable
                       suppressContentEditableWarning
                       onBlur={(e) => {
@@ -844,14 +844,14 @@ Example:
                               const n = parseInt(e.target.value, 10);
                               if (Number.isFinite(n) && n > 0) updateItem(item.id, { number: n });
                             }}
-                            className="pdf-number-input w-8 rounded border border-transparent bg-transparent text-center text-[12px] font-extrabold text-[#0f172a] outline-none hover:border-[#cbd5e1] focus:border-emerald-600 focus:bg-white"
+                            className="pdf-number-input w-8 rounded border border-transparent bg-transparent text-center text-[12px] font-extrabold text-[#171717] outline-none hover:border-[#d4d4d8] focus:border-emerald-600 focus:bg-white"
                             style={{ lineHeight: "1" }}
                             title="Edit question number"
                           />
-                          <span className="text-[12px] font-extrabold text-[#0f172a]">.</span>
+                          <span className="text-[12px] font-extrabold text-[#171717]">.</span>
                         </span>
                         <span
-                          className="bangla flex-1 cursor-text text-[12px] font-bold leading-[1.8] text-[#0f172a] outline-none focus:bg-yellow-50 focus:ring-1 focus:ring-amber-300 rounded px-0.5"
+                          className="bangla flex-1 cursor-text text-[12px] font-bold leading-[1.8] text-[#171717] outline-none focus:bg-yellow-50 focus:ring-1 focus:ring-amber-300 rounded px-0.5"
                           contentEditable
                           suppressContentEditableWarning
                           onBlur={(e) => {
@@ -898,7 +898,7 @@ Example:
                               <button
                                 key={w}
                                 onClick={() => handleResizeImage(item.id, w)}
-                                className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${(item.image?.widthPercent ?? 100) === w ? "bg-emerald-600 text-white" : "bg-white border border-[#cbd5e1] text-slate-600 hover:bg-slate-50"}`}
+                                className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${(item.image?.widthPercent ?? 100) === w ? "bg-emerald-600 text-white" : "bg-white border border-[#d4d4d8] text-slate-600 hover:bg-slate-50"}`}
                               >
                                 {w}%
                               </button>
@@ -912,7 +912,7 @@ Example:
                               className="h-1 w-16 accent-emerald-600"
                             />
                             <button onClick={() => handleRemoveImage(item.id)} className="rounded border border-red-200 bg-white px-2 py-0.5 text-[9px] font-bold text-red-600 hover:bg-red-50">Remove</button>
-                            <label className="ml-1 cursor-pointer rounded border border-[#cbd5e1] bg-white px-2 py-0.5 text-[9px] font-bold text-slate-600 hover:bg-slate-50">
+                            <label className="ml-1 cursor-pointer rounded border border-[#d4d4d8] bg-white px-2 py-0.5 text-[9px] font-bold text-slate-600 hover:bg-slate-50">
                               Replace
                               <input
                                 type="file"
@@ -928,7 +928,7 @@ Example:
                         </div>
                       ) : (
                         <div className="mt-1 pl-6 pdf-hide" data-html2canvas-ignore="true">
-                          <label className="cursor-pointer rounded-full border border-dashed border-[#cbd5e1] bg-white px-2 py-1 text-[10px] font-bold text-slate-600 hover:bg-slate-50">
+                          <label className="cursor-pointer rounded-full border border-dashed border-[#d4d4d8] bg-white px-2 py-1 text-[10px] font-bold text-slate-600 hover:bg-slate-50">
                             + Add Image to this question
                             <input
                               type="file"
@@ -944,7 +944,7 @@ Example:
                       )}
 
                       {/* Parts ক/খ/গ/ঘ with marks */}
-                      <div className="bangla mt-2 grid gap-1 pl-6 text-[12px] leading-[1.7] text-[#1e293b]">
+                      <div className="bangla mt-2 grid gap-1 pl-6 text-[12px] leading-[1.7] text-[#1f1f23]">
                         {item.parts.map((part) => (
                           <div key={part.id} className="flex gap-1.5">
                             <span className="shrink-0 font-bold">{part.label}.</span>
@@ -967,7 +967,7 @@ Example:
                                 max={50}
                                 value={part.marks}
                                 onChange={(e) => handlePartUpdate(item.id, part.id, { marks: e.target.value })}
-                                className="w-10 rounded border border-transparent bg-transparent text-center text-[11px] font-bold text-slate-600 outline-none hover:border-[#cbd5e1] focus:border-emerald-600 focus:bg-white"
+                                className="w-10 rounded border border-transparent bg-transparent text-center text-[11px] font-bold text-slate-600 outline-none hover:border-[#d4d4d8] focus:border-emerald-600 focus:bg-white"
                                 title="Marks"
                                 placeholder="–"
                               />
@@ -986,7 +986,7 @@ Example:
                       <div className="mt-1 pl-6 pdf-hide" data-html2canvas-ignore="true">
                         <button
                           onClick={() => handlePartAdd(item.id)}
-                          className="rounded-full border border-[#cbd5e1] bg-white px-2 py-1 text-[10px] font-bold text-slate-600 hover:bg-slate-50"
+                          className="rounded-full border border-[#d4d4d8] bg-white px-2 py-1 text-[10px] font-bold text-slate-600 hover:bg-slate-50"
                         >
                           + Add Part
                         </button>
@@ -1001,8 +1001,8 @@ Example:
             ))}
           </div>
         ) : (
-          <div className="mt-6 rounded-2xl border border-dashed border-[#cbd5e1] bg-white p-10 text-center admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]">
-            <p className="text-sm font-bold text-slate-600 admin-dark:text-[#8da0c0]">No preview yet</p>
+          <div className="mt-6 rounded-2xl border border-dashed border-[#d4d4d8] bg-white p-10 text-center admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]">
+            <p className="text-sm font-bold text-slate-600 admin-dark:text-[#a1a1aa]">No preview yet</p>
             <p className="mt-1 text-xs text-slate-400">Paste CQs above and click Detect &amp; Format to see editable A4 preview</p>
           </div>
         )}
@@ -1027,7 +1027,7 @@ Example:
               <button
                 onClick={handleDownloadPdf}
                 disabled={generating}
-                className="rounded-xl border border-[#cbd5e1] bg-white px-6 py-3 text-sm font-bold text-[#0b1e3a] hover:bg-slate-50 disabled:opacity-40 admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-white"
+                className="rounded-xl border border-[#d4d4d8] bg-white px-6 py-3 text-sm font-bold text-[#111113] hover:bg-slate-50 disabled:opacity-40 admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-white"
                 title={generating ? "Generating PDF…" : pdfReady ? "Download PDF to your device" : "Download PDF (auto-generates if needed) — saves to your device"}
               >
                 {generating ? "Preparing…" : "Download PDF"}
@@ -1038,14 +1038,14 @@ Example:
                 ✓ PDF ready — click Download PDF to save {sanitizeFileName(materialName)}.pdf to your device
               </p>
             ) : !pdfReady && !generating && items.length > 0 ? (
-              <p className="mt-2 text-center text-xs text-slate-500 admin-dark:text-[#8da0c0]">
+              <p className="mt-2 text-center text-xs text-slate-500 admin-dark:text-[#a1a1aa]">
                 Tip: Download PDF auto-generates first if needed — file saves directly to your device (not server)
               </p>
             ) : null}
           </>
         )}
 
-        <p className="mt-6 text-center text-xs text-slate-400 admin-dark:text-[#8da0c0]">
+        <p className="mt-6 text-center text-xs text-slate-400 admin-dark:text-[#a1a1aa]">
           MediSpark CQ PDF Generator • Material Name → Paste → Detect &amp; Format → Edit → Generate → Download • Single-column A4 • Professional print-ready • Images manual only (no OCR)
         </p>
       </div>

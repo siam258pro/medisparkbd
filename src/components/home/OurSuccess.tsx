@@ -134,31 +134,30 @@ export default async function OurSuccess({
   }));
 
   return (
-    <section id="our-success" className="relative scroll-mt-24 overflow-hidden border-t border-ink/5 bg-dark-900">
-      <div className="pointer-events-none absolute inset-0 bg-grid-lines" />
-      <div className="pointer-events-none absolute -left-40 top-1/2 h-96 w-96 -translate-y-1/2 rounded-full bg-primary-600/10 blur-3xl" />
-      <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+    <section id="our-success" className="relative scroll-mt-24 overflow-hidden border-t border-ink/5 bg-dark-950">
+      <div className="pointer-events-none absolute inset-0 bg-grid-lines opacity-60" />
+      <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <SectionHeading icon={TrophyIcon}>Success Of MediSpark</SectionHeading>
 
         <SuccessGallery images={galleryImages} />
 
         {items.length > 0 ? (
-          <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-4">
+          <div className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-4 lg:grid-cols-4">
             {items.map((item) => {
               const Icon = successIcons[item.icon] ?? UsersIcon;
               return (
                 <article
                   key={item.key}
-                  className="group relative flex flex-col items-center overflow-hidden rounded-2xl border border-ink/10 bg-dark-950/60 px-4 py-6 text-center shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-primary-600/60 hover:shadow-primary-900/30"
+                  className="group relative flex flex-col items-center overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 px-4 py-6 text-center shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-primary-500/35 hover:shadow-lg hover:shadow-primary-900/10"
                 >
                   <span className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-primary-600/70 to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-600/15 text-primary-400 transition duration-300 group-hover:bg-primary-600 group-hover:text-white group-hover:shadow-md group-hover:shadow-primary-900/50">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-600/10 text-primary-500 transition duration-300 group-hover:bg-primary-600 group-hover:text-white">
                     <Icon className="h-5 w-5" />
                   </span>
-                  <p className="mt-4 bg-gradient-to-br from-primary-400 to-primary-600 bg-clip-text text-3xl font-extrabold tabular-nums tracking-tight text-transparent">
+                  <p className="mt-4 font-display text-3xl font-bold tabular-nums tracking-tight text-heading">
                     {item.value}
                   </p>
-                  <h3 className="mt-1.5 text-sm font-bold uppercase tracking-wider text-heading">
+                  <h3 className="mt-1.5 text-xs font-semibold uppercase tracking-wider text-neutral-400">
                     {item.title}
                   </h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-neutral-400">
@@ -169,7 +168,7 @@ export default async function OurSuccess({
             })}
           </div>
         ) : (
-          <div className="mx-auto mt-12 max-w-xl rounded-2xl border border-dashed border-ink/15 bg-dark-950/60 p-10 text-center">
+          <div className="mx-auto mt-12 max-w-xl rounded-2xl border border-dashed border-ink/15 bg-dark-900 p-10 text-center">
             <p className="font-semibold text-heading">Success stories coming soon</p>
             <p className="mt-1.5 text-sm leading-relaxed text-neutral-400">
               Real achievements and statistics will appear here once they are

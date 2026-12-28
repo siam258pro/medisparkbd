@@ -132,7 +132,7 @@ export default function StudentActivityPage() {
 
   return (
     <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-      <h1 className="text-2xl font-extrabold text-[#0b1e3a] admin-dark:text-white">Student Activity</h1>
+      <h1 className="text-2xl font-extrabold text-[#111113] admin-dark:text-white">Student Activity</h1>
       <p className="mt-1 text-sm text-slate-500 admin-dark:text-slate-400">
         Live feed — registrations, course enrollments and exam submissions.
       </p>
@@ -143,7 +143,7 @@ export default function StudentActivityPage() {
           <button
             type="button"
             onClick={() => void load()}
-            className="mt-2 rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-bold text-[#0b1e3a] hover:border-[#93c5fd] admin-dark:text-white"
+            className="mt-2 rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-bold text-[#111113] hover:border-[#f4a3ae] admin-dark:text-white"
           >
             Retry
           </button>
@@ -157,7 +157,7 @@ export default function StudentActivityPage() {
           {feed.map((item, index) => (
             <li
               key={`${item.kind}-${index}`}
-              className="flex items-center gap-3 rounded-xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] px-4 py-3"
+              className="flex items-center gap-3 rounded-xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] px-4 py-3"
             >
               <span
                 className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${
@@ -171,7 +171,7 @@ export default function StudentActivityPage() {
                 {item.kind}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-[#0b1e3a] admin-dark:text-white">{item.title}</p>
+                <p className="truncate text-sm font-semibold text-[#111113] admin-dark:text-white">{item.title}</p>
                 <p className="truncate text-[11px] text-slate-500 admin-dark:text-slate-400">{item.detail}</p>
               </div>
               <span className="shrink-0 text-[11px] text-slate-500 admin-dark:text-slate-400">{fmt(item.whenMs)}</span>

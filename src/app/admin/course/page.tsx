@@ -83,13 +83,13 @@ export default async function AdminCourseControlPage() {
       <div className="mt-10 flex flex-wrap gap-3">
         <Link
           href="/admin/courses/categories"
-          className="rounded-xl border border-[#bfdbfe] px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:border-[#93c5fd] hover:text-[#1a3a78] admin-dark:border-zinc-700 admin-dark:text-zinc-200"
+          className="rounded-xl border border-[#dcdce1] px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:border-[#f4a3ae] hover:text-[#c8102e] admin-dark:border-zinc-700 admin-dark:text-zinc-200"
         >
           Edit Categories
         </Link>
         <Link
           href="/admin/courses/categories?add=1"
-          className="rounded-xl border border-[#bfdbfe] px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:border-[#93c5fd] hover:text-[#1a3a78] admin-dark:border-zinc-700 admin-dark:text-zinc-200"
+          className="rounded-xl border border-[#dcdce1] px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:border-[#f4a3ae] hover:text-[#c8102e] admin-dark:border-zinc-700 admin-dark:text-zinc-200"
         >
           + Add Category
         </Link>

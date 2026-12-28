@@ -173,7 +173,7 @@ export function MediaUploadField({
           {uploading ? "Uploading…" : "⬆ Upload"}
         </button>
         {uploading && (
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1a3a78] admin-dark:text-[#93c5fd]">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#c8102e] admin-dark:text-[#f4a3ae]">
             <span className="h-3 w-3 animate-spin rounded-full border-2 border-primary-500 border-t-transparent" aria-hidden />
             Uploading…
           </span>

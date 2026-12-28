@@ -80,7 +80,7 @@ export default function ResultsPage() {
   return (
     <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
       <header>
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">Results</h2>
+        <h2 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">Results</h2>
         <p className="mt-1.5 text-sm text-slate-500 admin-dark:text-slate-400">Submitted exam results by students.</p>
       </header>
 
@@ -88,7 +88,7 @@ export default function ResultsPage() {
         <label htmlFor="res-exam" className="sr-only">Filter by exam</label>
         <select id="res-exam" value={examId}
           onChange={(event) => setExamId(event.target.value)}
-          className="w-full rounded-xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 px-3 py-2 text-sm admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547]">
+          className="w-full rounded-xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 px-3 py-2 text-sm admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a]">
           <option value="">All exams</option>
           {exams.map((exam) => (
             <option key={exam.id} value={exam.id}>{exam.title}</option>
@@ -121,7 +121,7 @@ export default function ResultsPage() {
                 </span>
               )}
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-bold text-[#0b1e3a] admin-dark:text-zinc-100">
+                <span className="block truncate text-sm font-bold text-[#111113] admin-dark:text-zinc-100">
                   {result.studentName || result.studentUid}
                 </span>
                 <span className="block text-xs text-slate-500">

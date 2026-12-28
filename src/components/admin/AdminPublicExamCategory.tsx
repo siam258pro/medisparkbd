@@ -113,9 +113,9 @@ export default function AdminPublicExamCategory({
   }
 
   return (
-    <main className="flex-1 bg-[#f1f5f9] admin-dark:bg-[#0a162e]">
+    <main className="flex-1 bg-[#f6f6f8] admin-dark:bg-[#09090b]">
       <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
-        <h1 className="mt-3 text-2xl font-extrabold text-[#0b1e3a] admin-dark:text-white sm:text-3xl">
+        <h1 className="mt-3 text-2xl font-extrabold text-[#111113] admin-dark:text-white sm:text-3xl">
           {categoryLabels[category]} Public Exams
         </h1>
         <p className="mt-1 text-sm text-slate-500 admin-dark:text-slate-400">
@@ -141,7 +141,7 @@ export default function AdminPublicExamCategory({
               type="button"
               disabled={busy}
               onClick={() => void togglePublish(exam)}
-              className="flex-1 rounded-lg border border-ink/15 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3 py-2 text-xs font-bold text-slate-600 transition hover:border-primary-500/50 hover:text-[#0b1e3a] admin-dark:text-slate-300 admin-dark:hover:text-white disabled:opacity-50"
+              className="flex-1 rounded-lg border border-ink/15 bg-[#fafafa] admin-dark:bg-[#17171a] px-3 py-2 text-xs font-bold text-slate-600 transition hover:border-primary-500/50 hover:text-[#111113] admin-dark:text-slate-300 admin-dark:hover:text-white disabled:opacity-50"
             >
               {exam.published ? "Unpublish" : "Publish"}
             </button>

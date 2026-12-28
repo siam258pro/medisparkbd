@@ -121,7 +121,7 @@ export default function EnrolledExamCourseSelection({ embedded = false }: { embe
       ) : (
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items?.map((course) => (
-            <button key={course.course_id} type="button" disabled={opening !== null} onClick={() => void openCourse(course.course_id)} className="group overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 text-left shadow-lg shadow-black/20 transition hover:-translate-y-1 hover:border-primary-600/60 disabled:cursor-wait disabled:opacity-70">
+            <button key={course.course_id} type="button" disabled={opening !== null} onClick={() => void openCourse(course.course_id)} className="group overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 text-left shadow-sm transition hover:-translate-y-1 hover:border-primary-500/40 disabled:cursor-wait disabled:opacity-70">
               {course.banner_image_url ? (
                 // Course banners use the same arbitrary admin-upload URLs as the catalog.
                 // eslint-disable-next-line @next/next/no-img-element
@@ -293,7 +293,7 @@ function EmbeddedCourseExams() {
 
   if (authLoading) {
     return (
-      <section className="mx-auto max-w-6xl px-4 py-4 sm:px-6" aria-label="Courses Exams">
+      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8" aria-label="Courses Exams">
         <div className="mt-6 flex flex-col items-center rounded-2xl border border-ink/10 bg-dark-900/60 p-10" role="status">
           <div className="h-10 w-10 animate-spin rounded-full border-2 border-primary-500 border-t-transparent" />
           <p className="mt-4 text-sm font-semibold text-neutral-400">
@@ -305,7 +305,7 @@ function EmbeddedCourseExams() {
   }
   if (!user) {
     return (
-      <section className="mx-auto max-w-6xl px-4 py-4 sm:px-6" aria-label="Courses Exams">
+      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8" aria-label="Courses Exams">
         <div className="mt-6">
           <AccessMessage
             title="Login Required"
@@ -349,7 +349,7 @@ function EmbeddedCourseExams() {
       : (filterCourses ?? []).find((course) => course.id === selected)?.name ?? null;
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-4 sm:px-6" aria-label="Courses Exams">
+    <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8" aria-label="Courses Exams">
       <div className="mt-6">
         {filterCourses === null && !loadError ? (
           <div className="flex flex-col items-center rounded-2xl border border-ink/10 bg-dark-900/60 p-10" role="status">

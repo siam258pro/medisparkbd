@@ -179,11 +179,11 @@ export default function RulesManager({ standalone = false }: { standalone?: bool
   return (
     <section className="mx-auto max-w-4xl px-3 py-6 sm:px-6 sm:py-8">
       <header>
-        <p className="text-xs font-bold uppercase tracking-widest text-[#234e9f] admin-dark:text-[#93c5fd]">শুধু অ্যাডমিনদের জন্য</p>
-        <h1 className="mt-1 text-2xl font-extrabold text-[#0b1e3a] sm:text-3xl admin-dark:text-white">
+        <p className="text-xs font-bold uppercase tracking-widest text-[#d61532] admin-dark:text-[#f4a3ae]">শুধু অ্যাডমিনদের জন্য</p>
+        <h1 className="mt-1 text-2xl font-extrabold text-[#111113] sm:text-3xl admin-dark:text-white">
           Readme
         </h1>
-        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-500 admin-dark:text-[#8da0c0]">
+        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-500 admin-dark:text-[#a1a1aa]">
           ওয়েবসাইটের সব নিয়ম এক জায়গায় — লগইন, কোর্স,
           পরীক্ষা, পেমেন্ট, প্রশ্নোত্তর, মিডিয়া, ডাটাবেজ আর সার্ভার। প্রতিটার সাথে সোর্স ফাইল
           লেখা আছে।{updated ? ` সর্বশেষ চেক ${updated}।` : ""}
@@ -191,11 +191,11 @@ export default function RulesManager({ standalone = false }: { standalone?: bool
       </header>
 
       <div className={`${cardClass} mt-5 p-4`}>
-        <h2 className="text-sm font-extrabold text-[#0b1e3a] admin-dark:text-white">On this page</h2>
+        <h2 className="text-sm font-extrabold text-[#111113] admin-dark:text-white">On this page</h2>
         <ol className="mt-2 grid gap-1 sm:grid-cols-2">
           {sections.map((s) => (
             <li key={s.id}>
-              <a href={`#${s.id}`} className="text-sm font-semibold text-[#234e9f] hover:underline admin-dark:text-[#93c5fd]">
+              <a href={`#${s.id}`} className="text-sm font-semibold text-[#d61532] hover:underline admin-dark:text-[#f4a3ae]">
                 {s.title}
               </a>
               <span className="text-xs text-slate-400"> · {s.items.length}</span>
@@ -229,14 +229,14 @@ export default function RulesManager({ standalone = false }: { standalone?: bool
       </div>
 
       <div className={`${cardClass} mt-4 p-4`}>
-        <h2 className="text-sm font-extrabold text-[#0b1e3a] admin-dark:text-white">Supported Input Formats</h2>
+        <h2 className="text-sm font-extrabold text-[#111113] admin-dark:text-white">Supported Input Formats</h2>
         <p className="mt-0.5 text-xs text-slate-500">
           সারা ওয়েবসাইটে এই format-গুলো লিখলে input validate হবে — ভুল format-এ error দেখাবে।
         </p>
         <ul className="mt-3 space-y-2">
           {INPUT_FORMATS.map((f) => (
             <li key={f.field} className="rounded-xl border border-neutral-200 p-3 admin-dark:border-zinc-700">
-              <p className="text-xs font-extrabold text-[#0b1e3a] admin-dark:text-zinc-100">
+              <p className="text-xs font-extrabold text-[#111113] admin-dark:text-zinc-100">
                 {f.field} <span className="ml-1 font-mono font-bold text-primary-600">{f.format}</span>
               </p>
               <p className="mt-1 text-xs leading-relaxed text-emerald-600 admin-dark:text-emerald-400">
@@ -260,24 +260,24 @@ export default function RulesManager({ standalone = false }: { standalone?: bool
         </div>
       ) : sections.length === 0 ? (
         <div className={`${cardClass} mt-4 p-10 text-center`}>
-          <p className="text-base font-extrabold text-[#0b1e3a] admin-dark:text-white">কিছু পাওয়া যায়নি</p>
+          <p className="text-base font-extrabold text-[#111113] admin-dark:text-white">কিছু পাওয়া যায়নি</p>
           <p className="mt-1 text-sm text-slate-500">অন্য শব্দ বা বিভাগ দিয়ে খুঁজে দেখুন।</p>
         </div>
       ) : (
         <div className="mt-6 space-y-8">
           {sections.map((s) => (
             <article key={s.id} id={s.id} className="scroll-mt-24">
-              <h2 className="text-lg font-extrabold text-[#0b1e3a] admin-dark:text-white">{s.title}</h2>
-              <p className="mt-0.5 text-sm text-slate-500 admin-dark:text-[#8da0c0]">{s.intro}</p>
+              <h2 className="text-lg font-extrabold text-[#111113] admin-dark:text-white">{s.title}</h2>
+              <p className="mt-0.5 text-sm text-slate-500 admin-dark:text-[#a1a1aa]">{s.intro}</p>
               <div className="mt-3 space-y-3">
                 {s.items.map((item) => (
                   <div key={item.id} className={`${cardClass} p-4`}>
                     <div className="flex flex-wrap items-baseline gap-x-2">
-                      <span className="font-mono text-[11px] font-bold text-[#234e9f] admin-dark:text-[#93c5fd]">{item.id}</span>
-                      <h3 className="text-sm font-extrabold text-[#0b1e3a] admin-dark:text-slate-100">{item.title}</h3>
+                      <span className="font-mono text-[11px] font-bold text-[#d61532] admin-dark:text-[#f4a3ae]">{item.id}</span>
+                      <h3 className="text-sm font-extrabold text-[#111113] admin-dark:text-slate-100">{item.title}</h3>
                     </div>
                     <p className="mt-1.5 text-sm leading-relaxed text-slate-600 admin-dark:text-slate-300">{item.text}</p>
-                    <p className="mt-2 font-mono text-[11px] leading-relaxed text-slate-400 admin-dark:text-[#8da0c0]">
+                    <p className="mt-2 font-mono text-[11px] leading-relaxed text-slate-400 admin-dark:text-[#a1a1aa]">
                       সোর্স: {item.source}
                     </p>
                   </div>

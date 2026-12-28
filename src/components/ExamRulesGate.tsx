@@ -231,7 +231,7 @@ export default function ExamRulesGate({ examId }: { examId: string }) {
   }
 
   return (
-    <div className="mt-8 rounded-2xl border border-ink/10 bg-dark-900 p-5 shadow-lg shadow-black/20 sm:p-6">
+    <div className="mt-8 rounded-2xl border border-ink/10 bg-dark-900 p-5 shadow-sm sm:p-6">
       <h2 className="text-lg font-extrabold text-heading">Exam Rules</h2>
       <p className="mt-1 text-sm text-neutral-400">
         Read the rules carefully before starting this exam.
@@ -385,7 +385,7 @@ export default function ExamRulesGate({ examId }: { examId: string }) {
               onClick={() => {
                 router.push(beginHref());
               }}
-              className="w-full sm:w-auto rounded-xl bg-primary-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:border disabled:border-ink/10 disabled:bg-dark-800 disabled:text-neutral-500 disabled:shadow-none"
+              className="w-full sm:w-auto rounded-xl bg-primary-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:border disabled:border-ink/10 disabled:bg-dark-800 disabled:text-neutral-500 disabled:shadow-none"
             >
               Agree & Continue →
             </button>
@@ -515,7 +515,7 @@ export default function ExamRulesGate({ examId }: { examId: string }) {
                       ? "Select a Timer Type first"
                       : undefined
               }
-              className="w-full sm:w-auto rounded-xl bg-primary-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:border disabled:border-ink/10 disabled:bg-dark-800 disabled:text-neutral-500 disabled:shadow-none"
+              className="w-full sm:w-auto rounded-xl bg-primary-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:border disabled:border-ink/10 disabled:bg-dark-800 disabled:text-neutral-500 disabled:shadow-none"
             >
               Agree & Continue →
             </button>

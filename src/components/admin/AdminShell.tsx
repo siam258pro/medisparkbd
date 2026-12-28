@@ -399,11 +399,11 @@ function loadReadIds(): number[] {
     <>
       <Link
         href="/admin"
-        className={`flex h-16 shrink-0 items-center gap-3 border-b border-white/10 px-5 ${
+        className={`flex h-16 shrink-0 items-center gap-3 border-b border-white/[0.06] px-5 ${
           collapsed ? "justify-center px-0" : ""
         }`}
       >
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-600 text-white shadow-lg shadow-primary-900/40">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-600 text-white shadow-lg shadow-primary-900/30">
           <WebsiteIcon className="h-5 w-5" />
         </span>
         {!collapsed && (
@@ -428,7 +428,7 @@ function loadReadIds(): number[] {
             collapsed ? "justify-center" : ""
           } ${
             isActive(homeItem.href)
-              ? "bg-primary-600 text-white shadow-md shadow-primary-900/40"
+              ? "bg-primary-600 text-white shadow-md shadow-primary-900/30"
               : "text-zinc-400 hover:bg-white/5 hover:text-white"
           }`}
         >
@@ -458,7 +458,7 @@ function loadReadIds(): number[] {
                     collapsed ? "justify-center" : ""
                   } ${
                     activeItem
-                      ? "bg-primary-600 text-white shadow-md shadow-primary-900/40"
+                      ? "bg-primary-600 text-white shadow-md shadow-primary-900/30"
                       : "text-zinc-400 hover:bg-white/5 hover:text-white"
                   }`}
                 >
@@ -495,11 +495,11 @@ function loadReadIds(): number[] {
     <AdminToastProvider>
       <div
         data-admin-theme={theme}
-        className="flex min-h-screen bg-neutral-100 transition-colors duration-300 admin-dark:bg-zinc-950"
+        className="flex min-h-screen bg-[var(--admin-bg)] transition-colors duration-300"
       >
       {/* Desktop sidebar */}
       <aside
-        className={`sticky top-0 hidden h-screen shrink-0 flex-col bg-zinc-950 lg:flex ${
+        className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-white/[0.06] bg-[var(--admin-sidebar)] lg:flex ${
           collapsed ? "w-[76px]" : "w-64"
         } transition-[width] duration-300`}
       >
@@ -520,7 +520,7 @@ function loadReadIds(): number[] {
             }}
             className="absolute inset-0 bg-black/70 backdrop-blur-sm"
           />
-          <aside className="absolute left-0 top-0 z-10 flex h-full w-72 max-w-[85vw] flex-col bg-zinc-950 shadow-2xl shadow-black/60">
+          <aside className="absolute left-0 top-0 z-10 flex h-full w-72 max-w-[85vw] flex-col bg-[var(--admin-sidebar)] shadow-2xl shadow-black/50">
             <button
               type="button"
               aria-label="Close menu"
@@ -565,7 +565,7 @@ function loadReadIds(): number[] {
                     <li key={crumb.href + index} className="flex items-center gap-1.5">
                       <Link
                         href={crumb.href}
-                        className="transition hover:text-[#1a3a78] admin-dark:hover:text-primary-400"
+                        className="transition hover:text-[#c8102e] admin-dark:hover:text-primary-400"
                       >
                         {crumb.label}
                       </Link>

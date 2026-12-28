@@ -281,18 +281,18 @@ export default function CourseCategoryManager({
   }
 
   const inputClass =
-    "mt-1 w-full rounded-xl border border-ink/10 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3.5 py-2.5 text-sm text-[#0b1e3a] outline-none transition placeholder:text-slate-500 admin-dark:text-white admin-dark:placeholder:text-slate-400 focus:border-[#2f6bce]/60";
+    "mt-1 w-full rounded-xl border border-ink/10 bg-[#fafafa] admin-dark:bg-[#17171a] px-3.5 py-2.5 text-sm text-[#111113] outline-none transition placeholder:text-slate-500 admin-dark:text-white admin-dark:placeholder:text-slate-400 focus:border-[#c8102e]/60";
   const iconButtonClass =
-    "flex h-8 w-8 items-center justify-center rounded-lg border border-ink/15 text-neutral-400 transition hover:border-[#93c5fd] hover:text-heading disabled:cursor-not-allowed disabled:opacity-30";
+    "flex h-8 w-8 items-center justify-center rounded-lg border border-ink/15 text-neutral-400 transition hover:border-[#f4a3ae] hover:text-heading disabled:cursor-not-allowed disabled:opacity-30";
 
   return (
-    <main className="flex-1 bg-[#f1f5f9] admin-dark:bg-[#0a162e]">
+    <main className="flex-1 bg-[#f6f6f8] admin-dark:bg-[#09090b]">
       <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
         <header>
           <p className="text-xs font-bold uppercase tracking-widest text-primary-500">
             Admin Panel — Courses
           </p>
-          <h1 className="mt-2 text-3xl font-extrabold text-[#0b1e3a] admin-dark:text-white">Categories</h1>
+          <h1 className="mt-2 text-3xl font-extrabold text-[#111113] admin-dark:text-white">Categories</h1>
           <p className="mt-2 text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">
             Organize courses into categories for the website — create, edit,
             delete, enable or disable categories, change their image and change
@@ -307,8 +307,8 @@ export default function CourseCategoryManager({
         ) : (
           <>
             {/* Add form */}
-            <div className="mt-8 rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6">
-              <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">New Category</h2>
+            <div className="mt-8 rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6">
+              <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">New Category</h2>
               {adding ? (
                 <div className="mt-5 grid gap-5 sm:grid-cols-2">
                   <label className="block">
@@ -382,7 +382,7 @@ export default function CourseCategoryManager({
                         setAddFile(null);
                       }}
                       disabled={busy}
-                      className="rounded-xl px-4 py-2.5 text-sm font-medium text-slate-500 transition hover:text-[#0b1e3a] admin-dark:text-slate-400 admin-dark:hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                      className="rounded-xl px-4 py-2.5 text-sm font-medium text-slate-500 transition hover:text-[#111113] admin-dark:text-slate-400 admin-dark:hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       Cancel
                     </button>
@@ -393,7 +393,7 @@ export default function CourseCategoryManager({
                   type="button"
                   onClick={() => setAdding(true)}
                   disabled={busy}
-                  className="mt-4 rounded-xl border border-ink/15 px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-[#93c5fd] hover:text-[#0b1e3a] admin-dark:text-slate-300 admin-dark:hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                  className="mt-4 rounded-xl border border-ink/15 px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-[#f4a3ae] hover:text-[#111113] admin-dark:text-slate-300 admin-dark:hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   + Add New Category
                 </button>
@@ -401,8 +401,8 @@ export default function CourseCategoryManager({
             </div>
 
             {/* Category list */}
-            <section className="mt-6 rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6">
-              <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Category List</h2>
+            <section className="mt-6 rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6">
+              <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Category List</h2>
               <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
                 Use the checkbox to enable or disable a category, the arrows to
                 change display order, the pencil to edit and ✕ to delete.

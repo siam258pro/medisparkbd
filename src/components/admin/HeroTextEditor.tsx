@@ -80,7 +80,7 @@ export default function HeroTextEditor() {
   }
 
   const inputClass =
-    "mt-1 w-full rounded-xl border border-neutral-200 bg-[#f8fbff] px-3 py-2 text-sm text-[#0b1e3a] outline-none transition placeholder:text-slate-400 focus:border-[#2f6bce]/60 focus:bg-white admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-zinc-100 disabled:opacity-60";
+    "mt-1 w-full rounded-xl border border-neutral-200 bg-[#fafafa] px-3 py-2 text-sm text-[#111113] outline-none transition placeholder:text-slate-400 focus:border-[#c8102e]/60 focus:bg-white admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-zinc-100 disabled:opacity-60";
 
   return (
     <AdminToastProvider>
@@ -96,9 +96,9 @@ export default function HeroTextEditor() {
 
       {open && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-2xl border border-[#1e3a65] bg-white p-6 shadow-2xl admin-dark:bg-[#112544]">
+          <div className="w-full max-w-lg rounded-2xl border border-[#2a2a2f] bg-white p-6 shadow-2xl admin-dark:bg-[#141416]">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">
+              <h3 className="text-lg font-extrabold tracking-tight text-[#111113] admin-dark:text-white">
                 Hero Text <span className="text-primary-500">|</span> সম্পাদনা
               </h3>
               <button
@@ -106,7 +106,7 @@ export default function HeroTextEditor() {
                 aria-label="Close"
                 onClick={() => setOpen(false)}
                 disabled={saving}
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 text-zinc-500 transition hover:border-red-500/40 hover:text-red-500 admin-dark:border-[#1e3a65] admin-dark:text-zinc-300"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 text-zinc-500 transition hover:border-red-500/40 hover:text-red-500 admin-dark:border-[#2a2a2f] admin-dark:text-zinc-300"
               >
                 ✕
               </button>
@@ -165,7 +165,7 @@ export default function HeroTextEditor() {
                 type="button"
                 onClick={() => setOpen(false)}
                 disabled={saving}
-                className="rounded-xl border border-neutral-200 px-5 py-2.5 text-sm font-semibold text-zinc-600 transition hover:bg-neutral-50 disabled:opacity-50 admin-dark:border-[#1e3a65] admin-dark:text-zinc-300"
+                className="rounded-xl border border-neutral-200 px-5 py-2.5 text-sm font-semibold text-zinc-600 transition hover:bg-neutral-50 disabled:opacity-50 admin-dark:border-[#2a2a2f] admin-dark:text-zinc-300"
               >
                 Cancel
               </button>

@@ -106,14 +106,14 @@ export default function ResultControlPage() {
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <h1 className="text-2xl font-extrabold text-[#0b1e3a] admin-dark:text-white">Result Control</h1>
+      <h1 className="text-2xl font-extrabold text-[#111113] admin-dark:text-white">Result Control</h1>
       <p className="mt-1 text-sm text-slate-500 admin-dark:text-slate-400">
         Public Exam results and the Course Exam Result sheet.
       </p>
 
       {/* Manual Exam Ranking */}
-      <div className="mt-8 rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6 shadow-lg shadow-black/20">
-        <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Manual Exam Ranking</h2>
+      <div className="mt-8 rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6 shadow-lg shadow-black/20">
+        <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Manual Exam Ranking</h2>
         <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
           Create, edit, search, and publish exam-wise manual merit lists with automatic tie ranking.
         </p>
@@ -126,8 +126,8 @@ export default function ResultControlPage() {
       </div>
 
       {/* Public exam results */}
-      <div className="mt-6 rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6 shadow-lg shadow-black/20">
-        <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Public Exam Result</h2>
+      <div className="mt-6 rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6 shadow-lg shadow-black/20">
+        <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Public Exam Result</h2>
         <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
           All submitted public exam results with scores and answer sheets.
         </p>
@@ -140,8 +140,8 @@ export default function ResultControlPage() {
       </div>
 
       {/* Course exam result flow */}
-      <div className="mt-6 rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6 shadow-lg shadow-black/20">
-        <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Course Exam Result</h2>
+      <div className="mt-6 rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6 shadow-lg shadow-black/20">
+        <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Course Exam Result</h2>
         <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
           Flow: Category → Course → Result Sheet
         </p>
@@ -154,7 +154,7 @@ export default function ResultControlPage() {
             <select
               value={categoryId}
               onChange={(event) => selectCategory(event.target.value)}
-              className="mt-1 w-full rounded-xl border border-ink/15 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3 py-2.5 text-sm text-[#0b1e3a] outline-none admin-dark:text-white focus:border-[#2f6bce]/60"
+              className="mt-1 w-full rounded-xl border border-ink/15 bg-[#fafafa] admin-dark:bg-[#17171a] px-3 py-2.5 text-sm text-[#111113] outline-none admin-dark:text-white focus:border-[#c8102e]/60"
             >
               <option value="">Select a category…</option>
               {categories.map((category) => (
@@ -186,7 +186,7 @@ export default function ResultControlPage() {
                 value={courseSlug}
                 onChange={(event) => setCourseSlug(event.target.value)}
                 disabled={!categoryId || courses.length === 0}
-                className="mt-1 w-full rounded-xl border border-ink/15 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3 py-2.5 text-sm text-[#0b1e3a] outline-none admin-dark:text-white focus:border-[#2f6bce]/60 disabled:opacity-50"
+                className="mt-1 w-full rounded-xl border border-ink/15 bg-[#fafafa] admin-dark:bg-[#17171a] px-3 py-2.5 text-sm text-[#111113] outline-none admin-dark:text-white focus:border-[#c8102e]/60 disabled:opacity-50"
               >
                 <option value="">
                   {categoryId ? "Select a course…" : "Select a category first…"}
@@ -223,7 +223,7 @@ export default function ResultControlPage() {
           <div className="mt-6 space-y-6">
             {sheets.map((sheet) => (
               <div key={sheet.examId} className="overflow-x-auto">
-                <h3 className="text-sm font-bold text-[#0b1e3a] admin-dark:text-white">{sheet.title}</h3>
+                <h3 className="text-sm font-bold text-[#111113] admin-dark:text-white">{sheet.title}</h3>
                 {sheet.results.length === 0 ? (
                   <p className="mt-2 text-xs text-slate-500 admin-dark:text-slate-400">No submissions yet.</p>
                 ) : (
@@ -244,11 +244,11 @@ export default function ResultControlPage() {
                           key={`${sheet.examId}-${result.studentUid}`}
                           className="border-b border-ink/5 text-slate-600 admin-dark:text-slate-300"
                         >
-                          <td className="py-2 pr-3 font-bold text-[#1a3a78] admin-dark:text-primary-400">#{result.position}</td>
+                          <td className="py-2 pr-3 font-bold text-[#c8102e] admin-dark:text-primary-400">#{result.position}</td>
                           <td className="py-2 pr-3">{result.studentName}</td>
                           <td className="py-2 pr-3">{sheet.title}</td>
                           <td className="py-2 pr-3">{sheet.totalMarks}</td>
-                          <td className="py-2 pr-3 font-bold text-[#0b1e3a] admin-dark:text-white">{result.obtained}</td>
+                          <td className="py-2 pr-3 font-bold text-[#111113] admin-dark:text-white">{result.obtained}</td>
                           <td className="py-2 font-bold text-emerald-700 admin-dark:text-emerald-400">{sheet.highestMark}</td>
                         </tr>
                       ))}

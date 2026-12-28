@@ -466,16 +466,16 @@ export default function CategoryCourseManager({
   return (
     <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
       <nav className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
-        <Link href="/admin/course" className="transition hover:text-[#1a3a78]">
+        <Link href="/admin/course" className="transition hover:text-[#c8102e]">
           Course Control
         </Link>
         <span aria-hidden="true">→</span>
-        <span className="text-[#0b1e3a] admin-dark:text-zinc-100">{category.name}</span>
+        <span className="text-[#111113] admin-dark:text-zinc-100">{category.name}</span>
       </nav>
 
       <header className="mt-2 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">
+          <h1 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">
             {category.name} — Courses
           </h1>
           <p className="mt-1 max-w-xl text-sm text-slate-500 admin-dark:text-slate-400">
@@ -570,7 +570,7 @@ export default function CategoryCourseManager({
                     <div className="flex flex-wrap items-center gap-2">
                       <Link
                         href={`/admin/course/category/${encodeURIComponent(category.id)}/course/${encodeURIComponent(course.slug)}`}
-                        className="truncate text-base font-bold text-[#0b1e3a] transition hover:text-[#1a3a78] admin-dark:text-zinc-100"
+                        className="truncate text-base font-bold text-[#111113] transition hover:text-[#c8102e] admin-dark:text-zinc-100"
                       >
                         {course.name}
                       </Link>
@@ -702,7 +702,7 @@ export default function CategoryCourseManager({
           aria-modal="true"
         >
           <div className={`${cardClass} max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-b-none p-5 sm:rounded-2xl sm:p-6`}>
-            <h3 className="text-lg font-extrabold text-[#0b1e3a] admin-dark:text-zinc-100">
+            <h3 className="text-lg font-extrabold text-[#111113] admin-dark:text-zinc-100">
               {editingSlug ? "Edit Course" : "Add Course"}
             </h3>
 
@@ -711,7 +711,7 @@ export default function CategoryCourseManager({
               <p className="text-xs font-bold uppercase tracking-wide text-primary-600">
                 Category (locked)
               </p>
-              <p className="mt-0.5 text-sm font-bold text-[#0b1e3a] admin-dark:text-zinc-100">
+              <p className="mt-0.5 text-sm font-bold text-[#111113] admin-dark:text-zinc-100">
                 {category.name}
               </p>
             </div>

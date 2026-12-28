@@ -172,12 +172,12 @@ export default function SubjectsPage() {
   }
 
   const iconButton =
-    "flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 text-slate-500 transition hover:border-[#93c5fd] hover:text-[#1a3a78] admin-dark:border-zinc-700 admin-dark:text-slate-400 disabled:cursor-not-allowed disabled:opacity-30";
+    "flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 text-slate-500 transition hover:border-[#f4a3ae] hover:text-[#c8102e] admin-dark:border-zinc-700 admin-dark:text-slate-400 disabled:cursor-not-allowed disabled:opacity-30";
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
       <header>
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">Subjects</h2>
+        <h2 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">Subjects</h2>
         <p className="mt-1.5 text-sm text-slate-500 admin-dark:text-slate-400">
           Create, edit, reorder and enable/disable subjects — and assign them to
           courses. Changes go live immediately.
@@ -203,7 +203,7 @@ export default function SubjectsPage() {
             return (
               <li key={subject.id} className={`rounded-xl border px-4 py-3 ${
                 subject.isActive
-                  ? "border-transparent bg-[#f8fbff] admin-dark:bg-[#132a4f]/60"
+                  ? "border-transparent bg-[#fafafa] admin-dark:bg-[#1f1f23]/60"
                   : "border-dashed border-neutral-300 opacity-60 admin-dark:border-zinc-700"
               }`}>
                 <div className="flex items-center gap-3">
@@ -226,7 +226,7 @@ export default function SubjectsPage() {
                     </span>
                   ) : (
                     <span className="min-w-0 flex-1">
-                      <span className={`block truncate text-sm font-semibold ${subject.isActive ? "text-[#0b1e3a] admin-dark:text-zinc-100" : "text-slate-400 line-through"}`}>
+                      <span className={`block truncate text-sm font-semibold ${subject.isActive ? "text-[#111113] admin-dark:text-zinc-100" : "text-slate-400 line-through"}`}>
                         {index + 1}. {subject.name}
                       </span>
                       <span className="block text-xs text-slate-500 admin-dark:text-slate-400">

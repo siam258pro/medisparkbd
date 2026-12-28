@@ -52,7 +52,7 @@ export default async function ExamDetailPage({ params }: ExamPageProps) {
           {/* Exam banner + info — hidden once the result shows (see data-exam-result). */}
           <div className="exam-page-info">
           {/* Exam banner */}
-          <div className="mt-4 overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-lg shadow-black/20">
+          <div className="mt-4 overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-sm">
             <div className="relative h-36 w-full bg-gradient-to-br from-primary-600/30 via-dark-900 to-dark-950 sm:h-48">
               {exam.bannerUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element

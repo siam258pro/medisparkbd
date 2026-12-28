@@ -21,11 +21,11 @@ export default async function FeaturedCourses({
 
   return (
     <section id="featured-courses" className="scroll-mt-24 border-t border-ink/5 bg-dark-950">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <SectionHeading icon={BookIcon}>Start Your Journey With a Featured Course</SectionHeading>
 
         <div
-          className={`mx-auto mt-12 grid gap-6 ${
+          className={`mx-auto mt-12 grid gap-5 sm:gap-6 ${
             featured.length > 2 ? "max-w-5xl sm:grid-cols-2 lg:grid-cols-3" : "max-w-4xl sm:grid-cols-2"
           }`}
         >
@@ -37,7 +37,7 @@ export default async function FeaturedCourses({
         <div className="mt-10 text-center">
           <Link
             href="/courses"
-            className="inline-block rounded-xl border border-ink/15 bg-ink/5 px-6 py-3 font-semibold text-heading transition hover:border-primary-500/60 hover:bg-primary-600/15 hover:text-primary-400"
+            className="ms-btn-secondary px-6 py-3"
           >
             View All Courses
           </Link>

@@ -101,7 +101,7 @@ export default function TeacherRolesPage() {
   return (
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <header className="mt-3">
-        <h1 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">Teacher Role</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">Teacher Role</h1>
         <p className="mt-1.5 text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">
           Admin Center → Teacher Roles. Configure which Admin Panel controls Teachers can access.
         </p>
@@ -114,7 +114,7 @@ export default function TeacherRolesPage() {
             T
           </span>
           <div>
-            <h2 className="text-lg font-extrabold text-[#0b1e3a] admin-dark:text-white">Teacher Permissions</h2>
+            <h2 className="text-lg font-extrabold text-[#111113] admin-dark:text-white">Teacher Permissions</h2>
             <p className="text-xs text-neutral-500">Only an Admin can change these permissions. Teachers cannot modify their own or others&apos; permissions.</p>
           </div>
         </div>
@@ -157,7 +157,7 @@ export default function TeacherRolesPage() {
                   />
                 </button>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-bold text-[#0b1e3a] admin-dark:text-white">{perm.label}</p>
+                  <p className="text-sm font-bold text-[#111113] admin-dark:text-white">{perm.label}</p>
                   <p className="text-[11px] text-neutral-500">{perm.desc}</p>
                 </div>
                 <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${

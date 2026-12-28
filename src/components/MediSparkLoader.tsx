@@ -96,7 +96,7 @@ function LoaderCore({
             r={RADIUS}
             fill="none"
             strokeWidth="8"
-            className="stroke-white/10"
+            className="stroke-ink/10"
           />
           {/* progress arc: MediSpark red, driven by the same state as the percentage */}
           <circle
@@ -112,10 +112,10 @@ function LoaderCore({
             style={{ transition: "stroke-dashoffset 150ms linear" }}
           />
         </svg>
-        <span className="absolute inset-[10px] rounded-full bg-white/5 backdrop-blur" />
+        <span className="absolute inset-[10px] rounded-full bg-ink/5 backdrop-blur" />
         {/* center percentage — perfectly centered, big and readable */}
         <span
-          className={`relative font-extrabold tabular-nums text-heading ${cfg.percentText}`}
+          className={`relative font-display font-bold tabular-nums text-heading ${cfg.percentText}`}
           aria-hidden="true"
         >
           {percent}%
@@ -124,7 +124,7 @@ function LoaderCore({
 
       {showBranding && (
         <>
-          <p className="mt-5 text-sm font-extrabold tracking-tight text-heading">
+          <p className="mt-5 font-display text-sm font-bold tracking-tight text-heading">
             MediSpark <span className="font-semibold text-primary-400">BD</span>
           </p>
           <p className="mt-1 text-xs font-medium tracking-wide text-neutral-400">

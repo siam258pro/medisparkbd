@@ -185,20 +185,20 @@ function VariantManager({
   const checkerboardStyle: React.CSSProperties = {
     backgroundColor: "#ffffff",
     backgroundImage:
-      "linear-gradient(45deg, #e2e8f0 25%, transparent 25%), linear-gradient(-45deg, #e2e8f0 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e2e8f0 75%), linear-gradient(-45deg, transparent 75%, #e2e8f0 75%)",
+      "linear-gradient(45deg, #e4e4e7 25%, transparent 25%), linear-gradient(-45deg, #e4e4e7 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e4e4e7 75%), linear-gradient(-45deg, transparent 75%, #e4e4e7 75%)",
     backgroundSize: "20px 20px",
     backgroundPosition: "0 0, 0 10px, 10px -10px, -10px 0px",
   };
 
   return (
-    <section className="rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6">
+    <section className="rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6">
       <div className="flex items-center gap-2">
         <span
           className={`h-3 w-3 rounded-full ${
             mode === "light" ? "bg-yellow-300" : "bg-primary-500"
           }`}
         />
-        <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">{title}</h2>
+        <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">{title}</h2>
         <span className="rounded-full bg-dark-800 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-neutral-400">
           {current ? "Custom" : "Not set"}
         </span>
@@ -274,7 +274,7 @@ function VariantManager({
             fileInputRef.current?.click();
           }
         }}
-        className="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-ink/20 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-6 py-8 text-center transition hover:border-primary-500/50 hover:bg-primary-500/5"
+        className="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-ink/20 bg-[#fafafa] admin-dark:bg-[#17171a] px-6 py-8 text-center transition hover:border-primary-500/50 hover:bg-primary-500/5"
         aria-label="Choose logo image"
       >
         <svg
@@ -290,7 +290,7 @@ function VariantManager({
           <path d="M17 8l-5-5-5 5" />
           <path d="M12 3v12" />
         </svg>
-        <span className="mt-3 text-sm font-semibold text-[#0b1e3a] admin-dark:text-white">
+        <span className="mt-3 text-sm font-semibold text-[#111113] admin-dark:text-white">
           {selected ? selected.name : "Click to choose a logo image"}
         </span>
         <span className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
@@ -356,7 +356,7 @@ export default function LogoManager() {
   return (
     <>
       <div className="rounded-2xl border border-primary-600/30 bg-primary-600/10 p-5">
-        <h1 className="text-base font-extrabold text-[#0b1e3a] admin-dark:text-white sm:text-lg">
+        <h1 className="text-base font-extrabold text-[#111113] admin-dark:text-white sm:text-lg">
           Theme-Based Dual Logo System
         </h1>
         <p className="mt-1 text-sm leading-relaxed text-slate-600 admin-dark:text-slate-300">
@@ -394,13 +394,13 @@ function SharedLogoInfo() {
   const checkerboardStyle: React.CSSProperties = {
     backgroundColor: "#ffffff",
     backgroundImage:
-      "linear-gradient(45deg, #e2e8f0 25%, transparent 25%), linear-gradient(-45deg, #e2e8f0 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e2e8f0 75%), linear-gradient(-45deg, transparent 75%, #e2e8f0 75%)",
+      "linear-gradient(45deg, #e4e4e7 25%, transparent 25%), linear-gradient(-45deg, #e4e4e7 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e4e4e7 75%), linear-gradient(-45deg, transparent 75%, #e4e4e7 75%)",
     backgroundSize: "20px 20px",
     backgroundPosition: "0 0, 0 10px, 10px -10px, -10px 0px",
   };
   return (
-    <section className="rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6">
-      <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Shared Logo (Fallback)</h2>
+    <section className="rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6">
+      <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Shared Logo (Fallback)</h2>
       <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
         Used for any theme whose specific logo is not uploaded yet. Manage this
         logo from Admin Panel → Website Settings → Branding.
@@ -426,7 +426,7 @@ function SharedLogoInfo() {
       </div>
       <p className="mt-3 text-xs text-slate-500 admin-dark:text-slate-400">
         Status:{" "}
-        <span className={isCustom ? "font-semibold text-[#1a3a78] admin-dark:text-primary-400" : "font-semibold text-[#0b1e3a] admin-dark:text-white"}>
+        <span className={isCustom ? "font-semibold text-[#c8102e] admin-dark:text-primary-400" : "font-semibold text-[#111113] admin-dark:text-white"}>
           {isCustom ? "Custom logo" : "Default MediSpark logo"}
         </span>{" "}
         · File: <span className="font-mono">{isCustom ? logo.fileName : "medispark-logo.png"}</span>

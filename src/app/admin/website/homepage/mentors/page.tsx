@@ -191,16 +191,16 @@ export default function MentorSectionPage() {
   }
 
   const inputClass =
-    "mt-1 w-full rounded-xl border border-ink/10 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3.5 py-2.5 text-sm text-[#0b1e3a] outline-none transition placeholder:text-slate-500 admin-dark:text-white admin-dark:placeholder:text-slate-400 focus:border-[#2f6bce]/60";
+    "mt-1 w-full rounded-xl border border-ink/10 bg-[#fafafa] admin-dark:bg-[#17171a] px-3.5 py-2.5 text-sm text-[#111113] outline-none transition placeholder:text-slate-500 admin-dark:text-white admin-dark:placeholder:text-slate-400 focus:border-[#c8102e]/60";
 
   return (
-    <main className="flex-1 bg-[#f1f5f9] admin-dark:bg-[#0a162e]">
+    <main className="flex-1 bg-[#f6f6f8] admin-dark:bg-[#09090b]">
       <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         <header>
           <p className="text-xs font-bold uppercase tracking-widest text-primary-500">
             Admin Panel — Website
           </p>
-          <h1 className="mt-2 text-3xl font-extrabold text-[#0b1e3a] admin-dark:text-white">
+          <h1 className="mt-2 text-3xl font-extrabold text-[#111113] admin-dark:text-white">
             Mentor Section
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">
@@ -218,11 +218,11 @@ export default function MentorSectionPage() {
           <>
             <div className="mt-8 space-y-6">
               {/* Visibility */}
-              <section className="rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6">
-                <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Visibility</h2>
-                <label className="mt-4 flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-ink/10 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-4 py-3.5">
+              <section className="rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6">
+                <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Visibility</h2>
+                <label className="mt-4 flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-ink/10 bg-[#fafafa] admin-dark:bg-[#17171a] px-4 py-3.5">
                   <span>
-                    <span className="block text-sm font-semibold text-[#0b1e3a] admin-dark:text-white">
+                    <span className="block text-sm font-semibold text-[#111113] admin-dark:text-white">
                       Show mentors section on the homepage
                     </span>
                     <span className="mt-0.5 block text-xs text-slate-500 admin-dark:text-slate-400">
@@ -253,8 +253,8 @@ export default function MentorSectionPage() {
               </section>
 
               {/* Section text */}
-              <section className="rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6">
-                <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Section Text</h2>
+              <section className="rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6">
+                <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Section Text</h2>
 
                 <div className="mt-6 grid gap-5">
                   <label className="block">
@@ -287,8 +287,8 @@ export default function MentorSectionPage() {
               </section>
 
               {/* Mentors */}
-              <section className="rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6">
-                <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Mentors</h2>
+              <section className="rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6">
+                <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Mentors</h2>
                 <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
                   Tick the mentors that appear on the homepage and use the
                   arrows to change their display order.
@@ -300,8 +300,8 @@ export default function MentorSectionPage() {
                       key={mentor.id}
                       className={`flex flex-wrap items-center gap-3 rounded-xl border px-4 py-3 transition ${
                         mentor.isActive
-                          ? "border-ink/10 bg-[#f8fbff] admin-dark:bg-[#0f2547]"
-                          : "border-dashed border-ink/15 bg-white admin-dark:bg-[#112544] opacity-60"
+                          ? "border-ink/10 bg-[#fafafa] admin-dark:bg-[#17171a]"
+                          : "border-dashed border-ink/15 bg-white admin-dark:bg-[#141416] opacity-60"
                       }`}
                     >
                       <input
@@ -323,7 +323,7 @@ export default function MentorSectionPage() {
                         {mentor.initials}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-semibold text-[#0b1e3a] admin-dark:text-white">
+                        <span className="block truncate text-sm font-semibold text-[#111113] admin-dark:text-white">
                           {mentor.name}
                         </span>
                         <span className="block truncate text-xs text-slate-500 admin-dark:text-slate-400">
@@ -336,7 +336,7 @@ export default function MentorSectionPage() {
                           onClick={() => moveMentor(index, -1)}
                           disabled={index === 0}
                           aria-label={`Move ${mentor.name} up`}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-ink/15 text-slate-500 transition hover:border-[#93c5fd] hover:text-[#0b1e3a] admin-dark:text-slate-400 admin-dark:hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-ink/15 text-slate-500 transition hover:border-[#f4a3ae] hover:text-[#111113] admin-dark:text-slate-400 admin-dark:hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
                         >
                           ↑
                         </button>
@@ -345,7 +345,7 @@ export default function MentorSectionPage() {
                           onClick={() => moveMentor(index, 1)}
                           disabled={index === mentors.length - 1}
                           aria-label={`Move ${mentor.name} down`}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-ink/15 text-slate-500 transition hover:border-[#93c5fd] hover:text-[#0b1e3a] admin-dark:text-slate-400 admin-dark:hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-ink/15 text-slate-500 transition hover:border-[#f4a3ae] hover:text-[#111113] admin-dark:text-slate-400 admin-dark:hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
                         >
                           ↓
                         </button>

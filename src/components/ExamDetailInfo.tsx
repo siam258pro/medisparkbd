@@ -106,7 +106,7 @@ export default function ExamDetailInfo({ exam }: { exam: PublicExam }) {
   ];
 
   return (
-    <div className="mt-6 rounded-2xl border border-ink/10 bg-dark-900 p-5 shadow-lg shadow-black/20 sm:p-6">
+    <div className="mt-6 rounded-2xl border border-ink/10 bg-dark-900 p-5 shadow-sm sm:p-6">
       <h2 className="text-lg font-extrabold text-heading">Exam Details</h2>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">

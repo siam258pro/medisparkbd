@@ -144,15 +144,15 @@ export default function AllStudentsPage() {
   }
 
   const cardClass =
-    "rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 shadow-sm transition-colors duration-300 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]";
+    "rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 shadow-sm transition-colors duration-300 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]";
   const inputClass =
-    "w-full rounded-xl border border-neutral-200 bg-[#f8fbff] px-3 py-2.5 text-sm text-[#0b1e3a] outline-none transition placeholder:text-slate-400 focus:border-[#2f6bce]/60 focus:bg-white admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-zinc-100";
+    "w-full rounded-xl border border-neutral-200 bg-[#fafafa] px-3 py-2.5 text-sm text-[#111113] outline-none transition placeholder:text-slate-400 focus:border-[#c8102e]/60 focus:bg-white admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-zinc-100";
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
       {/* Page header */}
       <header>
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">
+        <h2 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">
           All Students
         </h2>
         <p className="mt-1.5 text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">
@@ -208,7 +208,7 @@ export default function AllStudentsPage() {
               <span className="w-7 shrink-0 text-center text-xs font-extrabold tabular-nums text-slate-400 admin-dark:text-slate-500">
                 {index + 1}
               </span>
-              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-neutral-200 bg-[#f1f5f9] admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] sm:h-11 sm:w-11">
+              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-neutral-200 bg-[#f6f6f8] admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] sm:h-11 sm:w-11">
                 {student.profilePictureUrl ? (
                   <Image
                     src={student.profilePictureUrl}
@@ -226,7 +226,7 @@ export default function AllStudentsPage() {
 
               {/* 2-line info: line-1 name, line-2 number + WA/TG */}
               <div className="w-full min-w-0 flex-1">
-                <p className="break-words text-sm font-bold leading-snug text-[#0b1e3a] admin-dark:text-zinc-100 sm:truncate">
+                <p className="break-words text-sm font-bold leading-snug text-[#111113] admin-dark:text-zinc-100 sm:truncate">
                   {student.fullName}
                 </p>
                 <div className="mt-0.5 flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">
@@ -269,7 +269,7 @@ export default function AllStudentsPage() {
 
                 <Link
                   href={`/admin/students/details/${encodeURIComponent(student.uid)}`}
-                  className="rounded-lg border border-[#dbeafe] bg-[#eff6ff] px-2.5 py-1.5 text-xs font-bold text-[#1a3a78] transition hover:border-[#93c5fd] hover:bg-[#dbeafe] admin-dark:border-[#1e3a65] admin-dark:bg-[#132a4f] admin-dark:text-[#93c5fd] admin-dark:hover:border-[#2f5aa0] admin-dark:hover:bg-[#1e3a65]"
+                  className="rounded-lg border border-[#eaeaea] bg-[#f5f5f7] px-2.5 py-1.5 text-xs font-bold text-[#c8102e] transition hover:border-[#f4a3ae] hover:bg-[#eaeaea] admin-dark:border-[#2a2a2f] admin-dark:bg-[#1f1f23] admin-dark:text-[#f4a3ae] admin-dark:hover:border-[#d61532] admin-dark:hover:bg-[#2a2a2f]"
                 >
                   <span className="sm:hidden">Details</span>
                   <span className="hidden sm:inline">View Details →</span>

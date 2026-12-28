@@ -153,7 +153,7 @@ export default function ExamRulesEditor({
     <div className="rounded-2xl border border-neutral-200 p-4 admin-dark:border-zinc-700 sm:col-span-2">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h4 className="text-sm font-extrabold uppercase tracking-wide text-[#0b1e3a] admin-dark:text-zinc-100">
+          <h4 className="text-sm font-extrabold uppercase tracking-wide text-[#111113] admin-dark:text-zinc-100">
             Exam Rules ({lang === "bangla" ? "বাংলা" : "English"})
           </h4>
           <p className="mt-0.5 text-xs text-slate-500">
@@ -219,7 +219,7 @@ export default function ExamRulesEditor({
             >
               <div className="min-w-0 flex-1">
                 {rule.title && (
-                  <p className="text-xs font-bold text-[#0b1e3a] admin-dark:text-zinc-100">
+                  <p className="text-xs font-bold text-[#111113] admin-dark:text-zinc-100">
                     {index + 1}. {rule.title}
                   </p>
                 )}

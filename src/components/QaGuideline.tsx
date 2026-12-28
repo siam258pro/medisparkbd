@@ -20,7 +20,7 @@ export default function QaGuideline() {
         {qaGuideline.map((section, index) => (
           <div
             key={section.title}
-            className="rounded-2xl border border-ink/10 bg-dark-900 p-6 shadow-lg shadow-black/20 transition hover:border-primary-600/50"
+            className="rounded-2xl border border-ink/10 bg-dark-900 p-6 shadow-sm transition hover:border-primary-500/40"
           >
             <div className="flex items-center gap-3">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary-500 to-primary-800 text-sm font-extrabold text-white shadow-md shadow-primary-900/20">

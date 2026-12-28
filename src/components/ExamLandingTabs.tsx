@@ -38,7 +38,7 @@ export default function ExamLandingTabs({
         <div
           role="tablist"
           aria-label="Exam navigation"
-          className="grid grid-cols-2 gap-1 rounded-2xl border border-ink/10 bg-dark-900 p-1.5 shadow-lg shadow-black/20"
+          className="grid grid-cols-2 gap-1 rounded-2xl border border-ink/10 bg-dark-900 p-1.5 shadow-sm"
         >
           <button
             type="button"

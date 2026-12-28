@@ -12,7 +12,7 @@ import { formatFee, getPayableFee } from "@/lib/courses";
 import type { Course } from "@/lib/courses";
 
 const primaryButtonClass =
-  "w-full rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60";
+  "w-full rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60";
 
 const secondaryButtonClass =
   "w-full rounded-xl border border-ink/15 bg-ink/5 px-6 py-3 font-semibold text-heading transition hover:border-primary-500/60 hover:bg-ink/10";
@@ -694,7 +694,7 @@ export default function EnrollModal({
               type="button"
               onClick={handleEnroll}
               disabled={submitting}
-              className="min-w-0 flex-1 rounded-xl bg-primary-600 px-3 py-2 text-xs font-bold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:px-6 sm:py-3 sm:text-sm"
+              className="min-w-0 flex-1 rounded-xl bg-primary-600 px-3 py-2 text-xs font-bold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:px-6 sm:py-3 sm:text-sm"
             >
               {submitting ? (paymentCard?.submittingLabel || "Submitting Payment...") : (paymentCard?.submitLabel || "Submit Payment")}
             </button>

@@ -123,7 +123,7 @@ export default function NotificationsPage() {
   return (
     <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
       <header>
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">Notifications</h2>
+        <h2 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">Notifications</h2>
         <p className="mt-1.5 text-sm text-slate-500 admin-dark:text-slate-400">Broadcast notices to students or admins.</p>
       </header>
 
@@ -168,7 +168,7 @@ export default function NotificationsPage() {
         {(items ?? []).map((item) => (
           <li key={item.id} className={`${cardClass} flex items-start gap-3 px-4 py-3`}>
             <span className="min-w-0 flex-1">
-              <span className={`block truncate text-sm font-bold ${item.isActive ? "text-[#0b1e3a] admin-dark:text-zinc-100" : "text-slate-400 line-through"}`}>
+              <span className={`block truncate text-sm font-bold ${item.isActive ? "text-[#111113] admin-dark:text-zinc-100" : "text-slate-400 line-through"}`}>
                 {item.title}
               </span>
               <span className="block line-clamp-2 text-xs text-slate-500 admin-dark:text-slate-400">{item.message}</span>

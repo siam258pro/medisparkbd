@@ -35,7 +35,7 @@ export default function FavouriteMaterialsView() {
         ) : (
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
             {items.map((item) => (
-              <li key={String(item.item_id)} className="group rounded-2xl border border-ink/10 bg-dark-900 p-5 shadow-lg shadow-black/20 transition hover:border-emerald-500/40">
+              <li key={String(item.item_id)} className="group rounded-2xl border border-ink/10 bg-dark-900 p-5 shadow-sm transition hover:border-emerald-500/40">
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="min-w-0 flex-1 truncate text-sm font-bold text-heading group-hover:text-emerald-400">{item.title}</h3>
                   <span className="inline-flex shrink-0 items-center rounded-full bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-400">{item.material_type.toUpperCase()}</span>

@@ -1,13 +1,4 @@
 import type { SVGProps, ReactNode } from "react";
-import { Space_Grotesk } from "next/font/google";
-
-// Premium distinctive heading font — visually different from body (Inter = sans)
-// Space Grotesk is geometric, modern, premium — clearly distinct yet elegant
-const headingFont = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  display: "swap",
-});
 
 type Props = {
   icon: (props: SVGProps<SVGSVGElement>) => React.JSX.Element;
@@ -16,17 +7,14 @@ type Props = {
 
 export default function SectionHeading({ icon: Icon, children }: Props) {
   return (
-    <div className="mx-auto flex max-w-full justify-center px-2">
-      <div className="inline-flex max-w-full items-center gap-2 overflow-hidden rounded-2xl bg-primary-600 px-3 py-3 shadow-xl shadow-primary-600/25 ring-1 ring-primary-600 sm:gap-3 sm:px-6 sm:py-4">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/20 shadow-sm backdrop-blur sm:h-10 sm:w-10 lg:h-11 lg:w-11">
-          <Icon className="h-4 w-4 sm:h-5 sm:w-5 lg:h-6 lg:w-6" />
-        </span>
-        <h2
-          className={`${headingFont.className} whitespace-nowrap text-[11px] font-bold tracking-tight text-white min-[360px]:text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl 2xl:text-[22px] leading-none`}
-        >
-          {children}
-        </h2>
-      </div>
+    <div className="mx-auto flex max-w-3xl flex-col items-center gap-3 px-2 text-center">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary-600/15 bg-primary-600/10 text-primary-500 shadow-sm shadow-primary-600/10">
+        <Icon className="h-[18px] w-[18px]" />
+      </span>
+      <h2 className="font-display text-2xl font-bold leading-tight tracking-tight text-heading sm:text-[1.75rem]">
+        {children}
+      </h2>
+      <span aria-hidden className="h-0.5 w-10 rounded-full bg-primary-600/30" />
     </div>
   );
 }

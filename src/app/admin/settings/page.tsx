@@ -46,7 +46,7 @@ const EMPTY_FORM: SettingsForm = {
 };
 
 const inputClass =
-  "mt-1 w-full rounded-xl border border-ink/10 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3.5 py-2.5 text-sm text-[#0b1e3a] outline-none transition placeholder:text-slate-500 admin-dark:text-white admin-dark:placeholder:text-slate-400 focus:border-[#2f6bce]/60";
+  "mt-1 w-full rounded-xl border border-ink/10 bg-[#fafafa] admin-dark:bg-[#17171a] px-3.5 py-2.5 text-sm text-[#111113] outline-none transition placeholder:text-slate-500 admin-dark:text-white admin-dark:placeholder:text-slate-400 focus:border-[#c8102e]/60";
 
 export default function GeneralSettingsPage() {
   const { user, authLoading } = useAuth();
@@ -192,13 +192,13 @@ export default function GeneralSettingsPage() {
   }
 
   return (
-    <main className="flex-1 bg-[#f1f5f9] admin-dark:bg-[#0a162e]">
+    <main className="flex-1 bg-[#f6f6f8] admin-dark:bg-[#09090b]">
       <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         <header>
           <p className="text-xs font-bold uppercase tracking-widest text-primary-500">
             Admin Panel — Website
           </p>
-          <h1 className="mt-2 text-3xl font-extrabold text-[#0b1e3a] admin-dark:text-white">General Settings</h1>
+          <h1 className="mt-2 text-3xl font-extrabold text-[#111113] admin-dark:text-white">General Settings</h1>
           <p className="mt-2 text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">
             Manage your website name, tagline, contact details and social links.
             Changes are saved to MySQL and applied immediately across the live
@@ -208,8 +208,8 @@ export default function GeneralSettingsPage() {
 
         <div className="mt-8 space-y-6">
           {/* Website Identity */}
-          <section className="rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6">
-            <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Website Identity</h2>
+          <section className="rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6">
+            <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Website Identity</h2>
             <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">Basic branding that appears across the website.</p>
 
             <div className="mt-6 grid gap-5">
@@ -238,8 +238,8 @@ export default function GeneralSettingsPage() {
           </section>
 
           {/* Contact */}
-          <section className="rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6">
-            <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Contact Information</h2>
+          <section className="rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6">
+            <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Contact Information</h2>
             <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">Displayed in the footer and contact areas.</p>
 
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -267,8 +267,8 @@ export default function GeneralSettingsPage() {
           </section>
 
           {/* Social Links */}
-          <section className="rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6">
-            <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Social Links</h2>
+          <section className="rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6">
+            <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Social Links</h2>
             <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">Links shown in the footer.</p>
 
             <div className="mt-6 grid gap-5">

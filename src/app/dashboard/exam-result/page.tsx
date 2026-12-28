@@ -71,7 +71,7 @@ export default function ExamResultPage() {
               <Link
                 key={card.href}
                 href={card.href}
-                className="group relative flex flex-col items-center rounded-2xl border border-ink/10 bg-dark-900 p-5 text-center shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-primary-600/60 hover:shadow-primary-900/30 active:scale-[0.98] sm:p-6"
+                className="group relative flex flex-col items-center rounded-2xl border border-ink/10 bg-dark-900 p-5 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10 active:scale-[0.98] sm:p-6"
               >
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-600/15 text-primary-500 transition group-hover:bg-primary-600 group-hover:text-heading group-hover:shadow-md group-hover:shadow-primary-900/50 sm:h-14 sm:w-14">
                   {card.icon}

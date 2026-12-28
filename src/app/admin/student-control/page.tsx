@@ -371,7 +371,7 @@ export default function StudentControlPage() {
 
       {/* Phone Numbers — one-click copy / TXT / CSV / Excel */}
       {students !== null && !courseLoadingState && !error && (
-        <div className="mt-4 rounded-xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] px-4 py-4">
+        <div className="mt-4 rounded-xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] px-4 py-4">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-sm font-extrabold text-heading">
               Phone Numbers ({phoneRows.length})
@@ -484,7 +484,7 @@ export default function StudentControlPage() {
           {visible.map((student, index) => (
             <li
               key={student.uid}
-              className="flex flex-col gap-3 rounded-xl border border-[#dbeafe] bg-white px-4 py-3 shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] sm:flex-row sm:items-center"
+              className="flex flex-col gap-3 rounded-xl border border-[#eaeaea] bg-white px-4 py-3 shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] sm:flex-row sm:items-center"
             >
               <span className="hidden w-7 shrink-0 text-center text-xs font-extrabold tabular-nums text-neutral-500 sm:block">
                 {index + 1}

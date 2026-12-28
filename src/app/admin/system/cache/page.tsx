@@ -64,7 +64,7 @@ export default function CachePage() {
   return (
     <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
       <header>
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">Cache</h2>
+        <h2 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">Cache</h2>
         <p className="mt-1.5 text-sm text-slate-500 admin-dark:text-slate-400">
           Clear application caches to serve fresh content. Database data is never deleted.
         </p>
@@ -77,7 +77,7 @@ export default function CachePage() {
               <ZapIcon className="h-5 w-5" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-sm font-bold text-[#0b1e3a] admin-dark:text-zinc-100">{target.label}</span>
+              <span className="block text-sm font-bold text-[#111113] admin-dark:text-zinc-100">{target.label}</span>
               <span className="block text-xs text-slate-500">{target.description}</span>
             </span>
           </div>

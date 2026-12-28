@@ -35,7 +35,7 @@ export default function FavouriteQaView() {
         ) : (
           <ul className="mt-8 space-y-4">
             {items.map((item) => (
-              <li key={item.item_id} className="group rounded-2xl border border-ink/10 bg-dark-900 p-5 shadow-lg shadow-black/20 transition hover:border-amber-500/30">
+              <li key={item.item_id} className="group rounded-2xl border border-ink/10 bg-dark-900 p-5 shadow-sm transition hover:border-amber-500/30">
                 <div className="flex items-center gap-2">
                   <span className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-bold ${item.status === "answered" ? "bg-emerald-500/15 text-emerald-400" : "bg-ink/10 text-neutral-400"}`}>{item.status === "answered" ? "Answered" : "Unanswered"}</span>
                   {(item.subject_name || item.course_name) && (

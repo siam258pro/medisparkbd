@@ -39,25 +39,29 @@ export default async function Footer() {
 
   return (
     <footer className="relative overflow-hidden border-t border-ink/10 bg-dark-950 text-neutral-400">
-      <div className="pointer-events-none absolute inset-0 bg-medical-cross opacity-60" />
-      <div className="pointer-events-none absolute -right-32 -top-32 h-72 w-72 rounded-full bg-primary-600/10 blur-3xl" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary-600/50 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-medical-cross opacity-50" />
 
-      <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
-        <div>
+      <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-12">
+        <div className="sm:col-span-2 lg:col-span-1">
           <Logo />
-          <p className="mt-4 text-sm leading-relaxed">{settings.tagline}</p>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-neutral-400">
+            {settings.tagline}
+          </p>
         </div>
 
         {settings.showExplore && (
           <div>
-            <h3 className="text-sm font-semibold text-heading">Explore</h3>
+            <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-heading">
+              Explore
+            </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {footerLinks.map((link) => (
                 <li key={link.href + link.label}>
                   {link.href.startsWith("/") ? (
                     <Link
                       href={link.href}
-                      className="transition hover:text-primary-400"
+                      className="text-neutral-400 transition hover:text-primary-400"
                     >
                       {link.label}
                     </Link>
@@ -66,7 +70,7 @@ export default async function Footer() {
                       href={link.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="transition hover:text-primary-400"
+                      className="text-neutral-400 transition hover:text-primary-400"
                     >
                       {link.label}
                     </a>
@@ -76,7 +80,7 @@ export default async function Footer() {
               <li>
                 <Link
                   href="/login"
-                  className="transition hover:text-primary-400"
+                  className="text-neutral-400 transition hover:text-primary-400"
                 >
                   Login
                 </Link>
@@ -87,55 +91,78 @@ export default async function Footer() {
 
         {settings.showPrograms && programLinks && (
           <div>
-            <h3 className="text-sm font-semibold text-heading">Programs</h3>
+            <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-heading">
+              Programs
+            </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {programLinks.map((link) => (
                 <li key={link.href + link.label}>
                   <Link
                     href={link.href}
-                    className="transition hover:text-primary-400"
+                    className="text-neutral-400 transition hover:text-primary-400"
                   >
                     {link.label}
                   </Link>
                 </li>
               ))}
-              <li>Model Tests</li>
-              <li>Expert Q&amp;A</li>
+              <li className="text-neutral-400">Model Tests</li>
+              <li className="text-neutral-400">Expert Q&amp;A</li>
             </ul>
           </div>
         )}
 
         {settings.showContact && (
           <div>
-            <h3 className="text-sm font-semibold text-heading">Contact</h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {settings.contactEmail && <li>{settings.contactEmail}</li>}
-              {settings.contactPhone && <li>{settings.contactPhone}</li>}
+            <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-heading">
+              Contact
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-neutral-400">
+              {settings.contactEmail && (
+                <li>
+                  <a
+                    href={`mailto:${settings.contactEmail}`}
+                    className="transition hover:text-primary-400"
+                  >
+                    {settings.contactEmail}
+                  </a>
+                </li>
+              )}
+              {settings.contactPhone && (
+                <li>
+                  <a
+                    href={`tel:${settings.contactPhone}`}
+                    className="transition hover:text-primary-400"
+                  >
+                    {settings.contactPhone}
+                  </a>
+                </li>
+              )}
               {settings.address && <li>{settings.address}</li>}
-              {/* Social platforms come from Admin → Social Links
-                  (social_links table; falls back to website_settings). */}
-              {socialLinks.map((link) => {
-                const icon = getSocialPlatformIcon(link.key);
-                return (
-                  <li key={link.key}>
-                    <a
-                      href={link.url ?? "#"}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={link.label}
-                      title={link.label}
-                      className="inline-flex items-center gap-2 transition hover:text-primary-400"
-                    >
-                      {icon ? (
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className="h-4.5 w-4.5 h-[18px] w-[18px]">
-                          <path d={icon} />
-                        </svg>
-                      ) : null}
-                      <span className="sr-only sm:not-sr-only">{link.label}</span>
-                    </a>
-                  </li>
-                );
-              })}
+              {socialLinks.length > 0 && (
+                <li className="flex flex-wrap items-center gap-2 pt-1">
+                  {socialLinks.map((link) => {
+                    const icon = getSocialPlatformIcon(link.key);
+                    return (
+                      <a
+                        key={link.key}
+                        href={link.url ?? "#"}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={link.label}
+                        title={link.label}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-ink/10 bg-ink/[0.03] text-neutral-400 transition hover:border-primary-500/35 hover:bg-primary-600/10 hover:text-primary-400"
+                      >
+                        {icon ? (
+                          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className="h-[18px] w-[18px]">
+                            <path d={icon} />
+                          </svg>
+                        ) : null}
+                        <span className="sr-only">{link.label}</span>
+                      </a>
+                    );
+                  })}
+                </li>
+              )}
               {(settings.otherContactLinks ?? []).map((link) => (
                 <li key={link.href + link.label}>
                   {link.href.startsWith("/") ? (
@@ -162,7 +189,7 @@ export default async function Footer() {
         )}
       </div>
 
-      <div className="relative border-t border-ink/10 py-6 text-center text-sm text-neutral-500">
+      <div className="relative border-t border-ink/10 py-6 pb-24 text-center text-xs text-neutral-500 sm:pb-6">
         {settings.copyrightText ??
           `© ${new Date().getFullYear()} ${settings.siteName}. All rights reserved.`}
       </div>

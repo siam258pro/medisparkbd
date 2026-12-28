@@ -22,11 +22,32 @@ import {
   DEFAULT_THEME_SETTINGS,
 } from "@/lib/theme-settings";
 import { Suspense } from "react";
+import { Inter, Plus_Jakarta_Sans, Hind_Siliguri } from "next/font/google";
 import { unstable_cache } from "next/cache";
 import { GlobalLoadingProvider } from "@/components/GlobalLoading";
 import PwaRegister from "@/components/pwa/PwaRegister";
 import { SWRConfig } from "swr";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  weight: ["500", "600", "700", "800"],
+  display: "swap",
+});
+
+const hindSiliguri = Hind_Siliguri({
+  subsets: ["bengali", "latin"],
+  variable: "--font-hind",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
 
 // Branding/settings change rarely — cache layout data long (30-60min) to
 // minimize Vercel Data Cache / ISR writes. Admin edits bust instantly via
@@ -64,7 +85,7 @@ const DEFAULT_META_DESCRIPTION =
   "MediSpark is an HSC academic and medical admission preparation platform — courses, exams, and Q&A built for future medical students.";
 
 export const viewport: Viewport = {
-  themeColor: "#0b1220",
+  themeColor: "#c8102e",
 };
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -148,7 +169,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang="en"
-      className="h-full antialiased"
+      className={`h-full antialiased ${inter.variable} ${jakarta.variable} ${hindSiliguri.variable}`}
       data-button-style={themeSettings.buttonStyle}
       data-radius={themeSettings.borderRadius}
       suppressHydrationWarning

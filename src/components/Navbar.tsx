@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
 import { loginHref } from "@/lib/nav-links";
@@ -15,7 +15,8 @@ import {
   type NavbarConfig,
 } from "@/lib/navbar-constants";
 
-/** Per-item menu icons — only items listed here show an icon. */
+const PRIMARY_NAV_KEYS = new Set(["home", "dashboard", "courses", "public-exam", "qa"]);
+
 const MENU_ITEM_ICONS: Record<string, React.ReactNode> = {
   qa: (
     <svg
@@ -37,6 +38,7 @@ const MENU_ITEM_ICONS: Record<string, React.ReactNode> = {
 
 export default function Navbar({ config }: { config?: NavbarConfig }) {
   const router = useRouter();
+  const pathname = usePathname();
   const settings = config ?? DEFAULT_NAVBAR_CONFIG;
   const { user } = useAuth();
   const { isLocked, requestExit } = useExamLock();
@@ -44,21 +46,23 @@ export default function Navbar({ config }: { config?: NavbarConfig }) {
   const actionLabel = user ? "Dashboard" : "Login";
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  /**
-   * Unread notification count — database-backed (survives refresh).
-   * The indicator dot renders ONLY when this is > 0. Null = unknown /
-   * logged out → hidden. Refreshed instantly via the
-   * "medispark:notifications-read" event, on window focus, and by polling
-   * so newly arrived notifications light the dot again.
-   */
   const [unreadCount, setUnreadCount] = useState<number | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
-    onScroll();
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    const frame = window.requestAnimationFrame(onScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
+
+  // Close the dropdown on route change.
+  useEffect(() => {
+    const timer = window.setTimeout(() => setMenuOpen(false), 0);
+    return () => window.clearTimeout(timer);
+  }, [pathname]);
 
   const userUid = user?.uid ?? null;
   const loadUnread = useCallback(async () => {
@@ -80,8 +84,6 @@ export default function Navbar({ config }: { config?: NavbarConfig }) {
     }
   }, [user]);
 
-  // Visible-tab only, every 10 min — notification dot stays fresh
-  // via the instant read-event + focus refetch below anyway.
   useVisibleInterval(loadUnread, userUid ? 10 * 60 * 1000 : 0);
 
   useEffect(() => {
@@ -116,11 +118,19 @@ export default function Navbar({ config }: { config?: NavbarConfig }) {
       href: item.href ?? NAVBAR_SECTION_FALLBACKS[item.key] ?? null,
     }));
 
-  /**
-   * Smooth-scroll to a "/#section" target, navigating home first if needed.
-   * Waits (with retries) for the Home page to render the section before
-   * scrolling, so slow loads don't silently skip the anchor.
-   */
+  const desktopPrimary = menuItems.filter(
+    (item) => item.href && PRIMARY_NAV_KEYS.has(item.key),
+  );
+  const desktopMore = menuItems.filter(
+    (item) => !PRIMARY_NAV_KEYS.has(item.key),
+  );
+
+  function isItemActive(href: string): boolean {
+    if (href.startsWith("/#") || href.startsWith("http")) return false;
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(href + "/");
+  }
+
   async function goToSection(hashHref: string) {
     const sectionId = hashHref.slice(2);
     if (window.location.pathname !== "/") {
@@ -131,7 +141,6 @@ export default function Navbar({ config }: { config?: NavbarConfig }) {
         behavior: "smooth",
         block: "start",
       });
-    // Retry until the section exists on the page (max ~5s).
     for (let attempt = 0; attempt < 50; attempt++) {
       if (document.getElementById(sectionId)) {
         scroll();
@@ -157,7 +166,6 @@ export default function Navbar({ config }: { config?: NavbarConfig }) {
         void goToSection(href);
       });
     } else {
-      // absolute URL for pending navigation
       const url = href.startsWith("http") ? href : window.location.origin + href;
       requestExit(() => {
         window.location.href = url;
@@ -165,36 +173,125 @@ export default function Navbar({ config }: { config?: NavbarConfig }) {
     }
   }
 
+  function onMenuItemClick(
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) {
+    if (isLocked) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (isSectionLink(href)) {
+        requestExit(() => void goToSection(href));
+      } else {
+        const url = href.startsWith("http") ? href : window.location.origin + href;
+        requestExit(() => {
+          window.location.href = url;
+        });
+      }
+      return;
+    }
+    if (isSectionLink(href)) {
+      event.preventDefault();
+      void goToSection(href);
+      setMenuOpen(false);
+      return;
+    }
+    setMenuOpen(false);
+  }
+
+  const dropdownItems = (
+    <div
+      role="menu"
+      aria-label="Menu"
+      className="absolute right-0 top-full z-50 mt-2 max-h-[70vh] min-w-56 overflow-y-auto rounded-2xl border border-ink/10 bg-dark-950/95 p-2 shadow-2xl shadow-black/30 backdrop-blur-xl"
+    >
+      {menuItems.map((item) =>
+        item.href ? (
+          <Link
+            key={item.key}
+            href={item.href}
+            role="menuitem"
+            onClick={(event) => onMenuItemClick(event, item.href as string)}
+            className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
+              isItemActive(item.href)
+                ? "bg-primary-500/10 text-primary-400"
+                : "text-neutral-300 hover:bg-ink/5 hover:text-heading"
+            } ${PRIMARY_NAV_KEYS.has(item.key) ? "md:hidden" : ""}`}
+          >
+            {MENU_ITEM_ICONS[item.key]}
+            <span>{item.label}</span>
+          </Link>
+        ) : (
+          <span
+            key={item.key}
+            role="menuitem"
+            aria-disabled="true"
+            className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium text-neutral-500"
+          >
+            {item.label}
+            <span className="rounded-full border border-ink/10 bg-ink/5 px-2 py-0.5 text-[10px] font-semibold text-neutral-500">
+              Soon
+            </span>
+          </span>
+        ),
+      )}
+    </div>
+  );
+
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-ink/10 bg-dark-950/90 backdrop-blur transition-all duration-300 ${
-        scrolled ? "lg:shadow-xl lg:shadow-black/25" : ""
+      className={`sticky top-0 z-50 border-b border-ink/10 bg-dark-950/85 backdrop-blur-xl transition-all duration-300 supports-[backdrop-filter]:bg-dark-950/70 ${
+        scrolled ? "shadow-[0_10px_30px_-16px_rgb(0_0_0/0.35)]" : ""
       }`}
     >
-      <nav
-        className={`mx-auto flex max-w-6xl items-center justify-between px-4 py-3 transition-all duration-300 sm:px-6 ${
-          scrolled ? "lg:py-1.5" : ""
-        }`}
-      >
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href="/"
           onClick={(e) => handleGuardedNav(e, "/")}
-          className={`flex w-1/3 max-w-[330px] shrink-0 transition-all duration-300 hover:opacity-90 ${
-            scrolled ? "lg:max-w-[220px]" : ""
-          }`}
+          className="flex shrink-0 items-center transition-opacity duration-200 hover:opacity-90"
+          aria-label="MediSpark Academy home"
         >
-          <Logo size="large" />
+          <Logo size="default" />
         </Link>
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        {/* Desktop primary navigation */}
+        <div className="hidden items-center gap-0.5 md:flex">
+          {desktopPrimary.map((item) =>
+            item.href ? (
+              <Link
+                key={item.key}
+                href={item.href}
+                onClick={(e) => {
+                  if (isLocked) {
+                    handleGuardedNav(e, item.href as string);
+                    return;
+                  }
+                  if (isSectionLink(item.href as string)) {
+                    e.preventDefault();
+                    void goToSection(item.href as string);
+                  }
+                }}
+                className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                  isItemActive(item.href)
+                    ? "bg-primary-500/10 text-primary-400"
+                    : "text-neutral-400 hover:bg-ink/5 hover:text-heading"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ) : null,
+          )}
+        </div>
+
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <Link
             href="/dashboard/notifications"
             aria-label="Notifications"
             onClick={(e) => handleGuardedNav(e, "/dashboard/notifications")}
-            className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-ink/10 bg-ink/5 text-neutral-300 transition hover:border-primary-500/50 hover:bg-primary-500/10 hover:text-heading"
+            className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-ink/10 bg-ink/[0.04] text-neutral-400 transition hover:border-primary-500/40 hover:bg-primary-500/10 hover:text-heading"
           >
             <svg
-              className="h-5 w-5"
+              className="h-[18px] w-[18px]"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.8"
@@ -207,7 +304,7 @@ export default function Navbar({ config }: { config?: NavbarConfig }) {
             </svg>
             {userUid && unreadCount !== null && unreadCount > 0 && (
               <span
-                className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary-500 px-1 text-[10px] font-extrabold leading-none text-white"
+                className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary-600 px-1 text-[10px] font-bold leading-none text-white ring-2 ring-dark-950"
                 aria-label={`${unreadCount} unread notifications`}
               >
                 {unreadCount > 99 ? "99+" : unreadCount}
@@ -215,8 +312,7 @@ export default function Navbar({ config }: { config?: NavbarConfig }) {
             )}
           </Link>
 
-          {/* Compact theme toggle — sits immediately beside the notification icon. */}
-          <ThemeToggle />
+          {settings.showThemeToggle && <ThemeToggle />}
 
           {settings.showLoginButton && (
             <Link
@@ -226,25 +322,17 @@ export default function Navbar({ config }: { config?: NavbarConfig }) {
               aria-label={user ? "Dashboard" : undefined}
               className={
                 user
-                  ? "relative flex h-10 w-10 items-center justify-center rounded-xl bg-primary-600 text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
-                  : "flex items-center gap-2 rounded-xl bg-primary-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98] sm:px-4"
+                  ? "flex items-center gap-2 rounded-xl bg-primary-600 py-1.5 pl-1.5 pr-3 text-sm font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
+                  : "flex items-center gap-2 rounded-xl bg-primary-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
               }
             >
               {user ? (
-                <svg
-                  className="h-5 w-5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  viewBox="0 0 24 24"
-                >
-                  <rect x="3" y="3" width="7" height="9" rx="1" />
-                  <rect x="14" y="3" width="7" height="5" rx="1" />
-                  <rect x="14" y="12" width="7" height="9" rx="1" />
-                  <rect x="3" y="16" width="7" height="5" rx="1" />
-                </svg>
+                <>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/15 text-xs font-bold">
+                    {(user.displayName || user.email || "M").charAt(0).toUpperCase()}
+                  </span>
+                  <span className="hidden sm:inline">Dashboard</span>
+                </>
               ) : (
                 <>
                   <svg
@@ -265,8 +353,9 @@ export default function Navbar({ config }: { config?: NavbarConfig }) {
             </Link>
           )}
 
+          {/* Mobile menu trigger */}
           {settings.showMoreMenu && (
-            <div className="relative">
+            <div className="relative md:hidden">
               <button
                 type="button"
                 onClick={() => setMenuOpen((open) => !open)}
@@ -275,12 +364,12 @@ export default function Navbar({ config }: { config?: NavbarConfig }) {
                 aria-expanded={menuOpen}
                 className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition ${
                   menuOpen
-                    ? "border-primary-500/50 bg-primary-500/10 text-heading"
-                    : "border-ink/10 bg-ink/5 text-neutral-300 hover:border-primary-500/50 hover:bg-primary-500/10 hover:text-heading"
+                    ? "border-primary-500/40 bg-primary-500/10 text-heading"
+                    : "border-ink/10 bg-ink/[0.04] text-neutral-400 hover:border-primary-500/40 hover:bg-primary-500/10 hover:text-heading"
                 }`}
               >
                 <svg
-                  className="h-5 w-5"
+                  className="h-[18px] w-[18px]"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2"
@@ -288,10 +377,13 @@ export default function Navbar({ config }: { config?: NavbarConfig }) {
                   strokeLinejoin="round"
                   viewBox="0 0 24 24"
                 >
-                  <path d="M4 6h16M4 12h16M4 18h16" />
+                  {menuOpen ? (
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  ) : (
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                  )}
                 </svg>
               </button>
-
               {menuOpen && (
                 <>
                   <div
@@ -299,65 +391,46 @@ export default function Navbar({ config }: { config?: NavbarConfig }) {
                     onClick={() => setMenuOpen(false)}
                     aria-hidden="true"
                   />
+                  {dropdownItems}
+                </>
+              )}
+            </div>
+          )}
+
+          {/* Desktop "More" menu for secondary links */}
+          {settings.showMoreMenu && desktopMore.length > 0 && (
+            <div className="relative hidden md:block">
+              <button
+                type="button"
+                onClick={() => setMenuOpen((open) => !open)}
+                aria-label="More navigation"
+                aria-haspopup="menu"
+                aria-expanded={menuOpen}
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition ${
+                  menuOpen
+                    ? "border-primary-500/40 bg-primary-500/10 text-heading"
+                    : "border-ink/10 bg-ink/[0.04] text-neutral-400 hover:border-primary-500/40 hover:bg-primary-500/10 hover:text-heading"
+                }`}
+              >
+                <svg
+                  className="h-[18px] w-[18px]"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden
+                >
+                  <circle cx="5" cy="12" r="1.8" />
+                  <circle cx="12" cy="12" r="1.8" />
+                  <circle cx="19" cy="12" r="1.8" />
+                </svg>
+              </button>
+              {menuOpen && (
+                <>
                   <div
-                    role="menu"
-                    aria-label="Menu"
-                    className="absolute right-0 top-full z-50 mt-2 min-w-52 rounded-xl border border-ink/10 bg-dark-950/95 p-1.5 shadow-2xl shadow-black/40 backdrop-blur"
-                  >
-                    {menuItems.map((item) =>
-                      item.href ? (
-                        <Link
-                          key={item.key}
-                          href={item.href}
-                          role="menuitem"
-                          onClick={(event) => {
-                            if (isLocked) {
-                              event.preventDefault();
-                              event.stopPropagation();
-                              const href = item.href as string;
-                              if (isSectionLink(href)) {
-                                requestExit(() => void goToSection(href));
-                              } else {
-                                const url = href.startsWith("http")
-                                  ? href
-                                  : window.location.origin + href;
-                                requestExit(() => {
-                                  window.location.href = url;
-                                });
-                              }
-                              return;
-                            }
-                            if (isSectionLink(item.href as string)) {
-                              event.preventDefault();
-                              void goToSection(item.href as string);
-                              return;
-                            }
-                            setMenuOpen(false);
-                          }}
-                          className={
-                            MENU_ITEM_ICONS[item.key]
-                              ? "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-neutral-300 transition hover:bg-primary-500/10 hover:text-heading"
-                              : "block rounded-lg px-3 py-2 text-sm font-medium text-neutral-300 transition hover:bg-primary-500/10 hover:text-heading"
-                          }
-                        >
-                          {MENU_ITEM_ICONS[item.key]}
-                          <span>{item.label}</span>
-                        </Link>
-                      ) : (
-                        <span
-                          key={item.key}
-                          role="menuitem"
-                          aria-disabled="true"
-                          className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-neutral-600"
-                        >
-                          {item.label}
-                          <span className="rounded-full border border-ink/10 bg-ink/5 px-2 py-0.5 text-[10px] font-semibold text-neutral-500">
-                            Soon
-                          </span>
-                        </span>
-                      ),
-                    )}
-                  </div>
+                    className="fixed inset-0 z-40"
+                    onClick={() => setMenuOpen(false)}
+                    aria-hidden="true"
+                  />
+                  {dropdownItems}
                 </>
               )}
             </div>

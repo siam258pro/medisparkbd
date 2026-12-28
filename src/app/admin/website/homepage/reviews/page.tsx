@@ -441,15 +441,15 @@ export default function ReviewsManagementPage() {
   }
 
   const cardClass =
-    "rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 p-5 shadow-sm transition-colors duration-300 sm:p-6 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]";
+    "rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 p-5 shadow-sm transition-colors duration-300 sm:p-6 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]";
   const inputClass =
-    "mt-1 w-full rounded-xl border border-neutral-200 bg-[#f8fbff] px-3 py-2 text-sm text-[#0b1e3a] outline-none transition placeholder:text-slate-400 focus:border-[#2f6bce]/60 focus:bg-white admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-zinc-100 disabled:opacity-60";
+    "mt-1 w-full rounded-xl border border-neutral-200 bg-[#fafafa] px-3 py-2 text-sm text-[#111113] outline-none transition placeholder:text-slate-400 focus:border-[#c8102e]/60 focus:bg-white admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-zinc-100 disabled:opacity-60";
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
       {/* Page header */}
       <header>
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">
+        <h2 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">
           Reviews Section
         </h2>
         <p className="mt-1.5 text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">
@@ -460,7 +460,7 @@ export default function ReviewsManagementPage() {
 
       {/* Add review */}
       <div className={`${cardClass} mt-6`}>
-        <h3 className="text-sm font-extrabold text-[#0b1e3a] admin-dark:text-zinc-100">
+        <h3 className="text-sm font-extrabold text-[#111113] admin-dark:text-zinc-100">
           Add New Review
         </h3>
         <div className="mt-4 grid gap-3">
@@ -551,14 +551,14 @@ export default function ReviewsManagementPage() {
 
       {/* Existing reviews */}
       <div className="mt-8 flex items-center justify-between gap-3">
-        <h3 className="text-sm font-extrabold text-[#0b1e3a] admin-dark:text-zinc-100">
+        <h3 className="text-sm font-extrabold text-[#111113] admin-dark:text-zinc-100">
           All Reviews ({reviews.length})
         </h3>
         <button
           type="button"
           onClick={handleSaveOrder}
           disabled={saving}
-          className="rounded-lg border border-neutral-200 px-3 py-1.5 text-xs font-bold text-zinc-600 transition hover:border-primary-500/50 hover:text-[#1a3a78] disabled:opacity-60 admin-dark:border-zinc-700 admin-dark:text-zinc-300"
+          className="rounded-lg border border-neutral-200 px-3 py-1.5 text-xs font-bold text-zinc-600 transition hover:border-primary-500/50 hover:text-[#c8102e] disabled:opacity-60 admin-dark:border-zinc-700 admin-dark:text-zinc-300"
         >
           {saving ? "Saving…" : "Save Order"}
         </button>
@@ -591,7 +591,7 @@ export default function ReviewsManagementPage() {
                   className="h-12 w-12 shrink-0 rounded-full border border-neutral-200 object-cover admin-dark:border-zinc-700"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold text-[#0b1e3a] admin-dark:text-zinc-100">
+                  <p className="truncate text-sm font-bold text-[#111113] admin-dark:text-zinc-100">
                     {review.studentName}
                   </p>
                   <p className="truncate text-xs text-slate-500 admin-dark:text-slate-400">
@@ -605,7 +605,7 @@ export default function ReviewsManagementPage() {
                       Submitted by student
                     </span>
                   ) : (
-                    <span className="mt-1 inline-block rounded-full border border-zinc-300 bg-zinc-100 px-2 py-px text-[10px] font-bold text-slate-500 admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-slate-400">
+                    <span className="mt-1 inline-block rounded-full border border-zinc-300 bg-zinc-100 px-2 py-px text-[10px] font-bold text-slate-500 admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-slate-400">
                       Added by admin
                     </span>
                   )}
@@ -617,7 +617,7 @@ export default function ReviewsManagementPage() {
                     aria-label={`Move review ${index + 1} up`}
                     onClick={() => moveReview(index, -1)}
                     disabled={index === 0}
-                    className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 text-xs text-zinc-600 transition hover:border-primary-500/50 hover:text-[#1a3a78] disabled:cursor-not-allowed disabled:opacity-40 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] admin-dark:text-zinc-300"
+                    className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 text-xs text-zinc-600 transition hover:border-primary-500/50 hover:text-[#c8102e] disabled:cursor-not-allowed disabled:opacity-40 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] admin-dark:text-zinc-300"
                   >
                     ▲
                   </button>
@@ -626,7 +626,7 @@ export default function ReviewsManagementPage() {
                     aria-label={`Move review ${index + 1} down`}
                     onClick={() => moveReview(index, 1)}
                     disabled={index === reviews.length - 1}
-                    className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 text-xs text-zinc-600 transition hover:border-primary-500/50 hover:text-[#1a3a78] disabled:cursor-not-allowed disabled:opacity-40 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] admin-dark:text-zinc-300"
+                    className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 text-xs text-zinc-600 transition hover:border-primary-500/50 hover:text-[#c8102e] disabled:cursor-not-allowed disabled:opacity-40 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] admin-dark:text-zinc-300"
                   >
                     ▼
                   </button>
@@ -637,7 +637,7 @@ export default function ReviewsManagementPage() {
                     className={`ml-1 rounded-full border px-3 py-1 text-[11px] font-bold transition ${
                       review.isPublished
                         ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20 admin-dark:text-emerald-400"
-                        : "border-zinc-300 bg-zinc-100 text-slate-500 hover:bg-zinc-200 admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-slate-400"
+                        : "border-zinc-300 bg-zinc-100 text-slate-500 hover:bg-zinc-200 admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-slate-400"
                     }`}
                   >
                     {review.isPublished ? "Approved" : "Hidden"}
@@ -730,7 +730,7 @@ export default function ReviewsManagementPage() {
                     type="button"
                     onClick={() => startEdit(review)}
                     disabled={busy}
-                    className="rounded-lg border border-neutral-200 px-3 py-1.5 text-xs font-bold text-zinc-600 transition hover:border-primary-500/50 hover:text-[#1a3a78] disabled:opacity-40 admin-dark:border-zinc-700 admin-dark:text-zinc-300"
+                    className="rounded-lg border border-neutral-200 px-3 py-1.5 text-xs font-bold text-zinc-600 transition hover:border-primary-500/50 hover:text-[#c8102e] disabled:opacity-40 admin-dark:border-zinc-700 admin-dark:text-zinc-300"
                   >
                     Edit
                   </button>
@@ -748,7 +748,7 @@ export default function ReviewsManagementPage() {
                       type="button"
                       onClick={() => setEditingId(null)}
                       disabled={busy}
-                      className="rounded-lg border border-neutral-200 px-3 py-1.5 text-xs font-bold text-zinc-600 transition hover:bg-[#f8fbff] disabled:opacity-40 admin-dark:border-zinc-700 admin-dark:text-zinc-300 admin-dark:hover:bg-zinc-800"
+                      className="rounded-lg border border-neutral-200 px-3 py-1.5 text-xs font-bold text-zinc-600 transition hover:bg-[#fafafa] disabled:opacity-40 admin-dark:border-zinc-700 admin-dark:text-zinc-300 admin-dark:hover:bg-zinc-800"
                     >
                       Cancel
                     </button>

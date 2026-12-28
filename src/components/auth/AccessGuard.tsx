@@ -24,7 +24,7 @@ export function AccessMessage({
   secondaryHref?: string;
 }) {
   return (
-    <div className="mx-auto max-w-lg rounded-2xl border border-ink/10 bg-dark-900 p-10 text-center shadow-lg shadow-black/20">
+    <div className="mx-auto max-w-lg rounded-2xl border border-ink/10 bg-dark-900 p-10 text-center shadow-sm">
       <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-600/15 text-primary-500">
         <svg
           className="h-7 w-7"
@@ -45,7 +45,7 @@ export function AccessMessage({
       </p>
       <Link
         href={actionHref}
-        className="mt-6 block rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+        className="mt-6 block rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
       >
         {actionLabel}
       </Link>

@@ -31,15 +31,15 @@ export default function TopicSubjectExamsPage({
   return (
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-        <Link href="/admin/course-content-control" className="font-semibold text-neutral-400 hover:text-[#1a3a78]">
+        <Link href="/admin/course-content-control" className="font-semibold text-neutral-400 hover:text-[#c8102e]">
           Course Content Control
         </Link>
         <span className="text-neutral-600">/</span>
-        <Link href={base} className="font-semibold capitalize text-neutral-400 hover:text-[#1a3a78]">
+        <Link href={base} className="font-semibold capitalize text-neutral-400 hover:text-[#c8102e]">
           {courseName}
         </Link>
         <span className="text-neutral-600">/</span>
-        <Link href={`${base}/exam-flow/topic-wise`} className="font-semibold text-neutral-400 hover:text-[#1a3a78]">
+        <Link href={`${base}/exam-flow/topic-wise`} className="font-semibold text-neutral-400 hover:text-[#c8102e]">
           Topic-wise Exam
         </Link>
       </div>

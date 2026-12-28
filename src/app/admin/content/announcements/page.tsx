@@ -25,7 +25,7 @@ function toLocalInput(iso: string | null): string {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-ink/15 bg-[#f8fbff] admin-dark:bg-[#0f2547] px-3.5 py-2.5 text-sm text-[#0b1e3a] outline-none admin-dark:text-white focus:border-[#2f6bce]/60";
+  "w-full rounded-xl border border-ink/15 bg-[#fafafa] admin-dark:bg-[#17171a] px-3.5 py-2.5 text-sm text-[#111113] outline-none admin-dark:text-white focus:border-[#c8102e]/60";
 const labelClass =
   "text-xs font-semibold uppercase tracking-wide text-slate-500 admin-dark:text-slate-400";
 
@@ -201,7 +201,7 @@ export default function AnnouncementsAdminPage() {
     <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#0b1e3a] admin-dark:text-white">Announcements</h1>
+          <h1 className="text-2xl font-extrabold text-[#111113] admin-dark:text-white">Announcements</h1>
           <p className="mt-1 text-sm text-slate-500 admin-dark:text-slate-400">
             Published announcements appear on the Main Website announcement bar.
           </p>
@@ -218,7 +218,7 @@ export default function AnnouncementsAdminPage() {
       </div>
 
       {editingId !== null && (
-        <div className="mt-6 rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6 shadow-lg shadow-black/20">
+        <div className="mt-6 rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6 shadow-lg shadow-black/20">
           <h2 className="text-sm font-bold uppercase tracking-wide text-slate-500 admin-dark:text-slate-400">
             {editingId === "new" ? "New" : "Edit"} Announcement
           </h2>
@@ -300,7 +300,7 @@ export default function AnnouncementsAdminPage() {
               <button
                 type="button"
                 onClick={() => setEditingId(null)}
-                className="rounded-xl border border-ink/15 px-5 py-2.5 text-sm font-bold text-slate-600 hover:border-[#93c5fd] hover:text-[#0b1e3a] admin-dark:text-slate-300 admin-dark:hover:text-white"
+                className="rounded-xl border border-ink/15 px-5 py-2.5 text-sm font-bold text-slate-600 hover:border-[#f4a3ae] hover:text-[#111113] admin-dark:text-slate-300 admin-dark:hover:text-white"
               >
                 Cancel
               </button>
@@ -320,10 +320,10 @@ export default function AnnouncementsAdminPage() {
           items.map((item) => (
             <div
               key={item.id}
-              className="flex flex-wrap items-center gap-3 rounded-xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] px-4 py-3"
+              className="flex flex-wrap items-center gap-3 rounded-xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] px-4 py-3"
             >
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-[#0b1e3a] admin-dark:text-white">
+                <p className="truncate text-sm font-semibold text-[#111113] admin-dark:text-white">
                   {item.title}{" "}
                   {!item.isActive && (
                     <span className="ml-1 rounded-full bg-yellow-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-yellow-700 admin-dark:text-yellow-300">
@@ -358,7 +358,7 @@ export default function AnnouncementsAdminPage() {
               <button
                 type="button"
                 onClick={() => openEdit(item)}
-                className="rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-bold text-[#0b1e3a] hover:border-[#93c5fd] admin-dark:text-white"
+                className="rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-bold text-[#111113] hover:border-[#f4a3ae] admin-dark:text-white"
               >
                 Edit
               </button>

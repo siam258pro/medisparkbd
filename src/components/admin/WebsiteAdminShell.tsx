@@ -72,15 +72,15 @@ function WebsiteAdminShellInner({
 
   if (!gate.ready) {
     return gate.denied ? (
-      <div data-admin-theme={theme} className="flex min-h-screen items-center justify-center bg-[#f1f5f9] px-4 admin-dark:bg-[#0a162e]">
-        <div className="max-w-md rounded-2xl border border-[#dbeafe] bg-white p-8 text-center shadow-lg admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]">
-          <p className="font-bold text-[#1a3a78] admin-dark:text-[#93c5fd]">Administrators only</p>
-          <p className="mt-1 text-sm text-slate-500 admin-dark:text-[#8da0c0]">
+      <div data-admin-theme={theme} className="flex min-h-screen items-center justify-center bg-[#f6f6f8] px-4 admin-dark:bg-[#09090b]">
+        <div className="max-w-md rounded-2xl border border-[#eaeaea] bg-white p-8 text-center shadow-lg admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]">
+          <p className="font-bold text-[#c8102e] admin-dark:text-[#f4a3ae]">Administrators only</p>
+          <p className="mt-1 text-sm text-slate-500 admin-dark:text-[#a1a1aa]">
             The Admin Panel is restricted to authorized administrators.
           </p>
           <Link
             href="/"
-            className="mt-6 inline-block rounded-xl bg-[#1a3a78] px-6 py-3 font-semibold text-white shadow-md transition hover:bg-[#123060] admin-dark:bg-[#234e9f] admin-dark:hover:bg-[#1a3a78]"
+            className="mt-6 inline-block rounded-xl bg-[#c8102e] px-6 py-3 font-semibold text-white shadow-md transition hover:bg-[#a60d26] admin-dark:bg-[#d61532] admin-dark:hover:bg-[#c8102e]"
           >
             Back to Website
           </Link>
@@ -125,10 +125,10 @@ function WebsiteAdminShellInner({
   return (
     <div
       data-admin-theme={theme}
-      className="flex min-h-screen flex-col overflow-x-hidden bg-[#f1f5f9] admin-dark:bg-[#0a162e]"
+      className="flex min-h-screen flex-col overflow-x-hidden bg-[#f6f6f8] admin-dark:bg-[#09090b]"
     >
       {/* Premium Navy Header — clean white / light-blue surface */}
-      <header className="sticky top-0 z-50 border-b border-[#dbeafe] bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80 shadow-sm admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547]/95">
+      <header className="sticky top-0 z-50 border-b border-[#eaeaea] bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80 shadow-sm admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a]/95">
         <nav className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6 xl:gap-3">
           <div className="flex items-center gap-3">
             {/* Hamburger — opens left-side drawer on all screen sizes (laptop, tablet, mobile and desktop) */}
@@ -142,7 +142,7 @@ function WebsiteAdminShellInner({
               }}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#dbeafe] bg-[#f8fbff] text-[#1a3a78] transition hover:border-[#93c5fd] hover:bg-[#eff6ff] focus:outline-none focus:ring-2 focus:ring-[#2f6bce]/20 admin-dark:border-[#1e3a65] admin-dark:bg-[#132a4f] admin-dark:text-[#93c5fd] admin-dark:hover:bg-[#1a3a78]"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#eaeaea] bg-[#fafafa] text-[#c8102e] transition hover:border-[#f4a3ae] hover:bg-[#f5f5f7] focus:outline-none focus:ring-2 focus:ring-[#c8102e]/20 admin-dark:border-[#2a2a2f] admin-dark:bg-[#1f1f23] admin-dark:text-[#f4a3ae] admin-dark:hover:bg-[#c8102e]"
             >
               {menuOpen ? (
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5" strokeLinecap="round">
@@ -155,23 +155,23 @@ function WebsiteAdminShellInner({
               )}
             </button>
             <Link href="/admin" aria-label="MediSpark Admin" className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0b1e3a] text-white shadow-md admin-dark:bg-[#234e9f]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#111113] text-white shadow-md admin-dark:bg-[#d61532]">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5">
                   <circle cx="12" cy="12" r="9" />
                   <path d="M3 12h18" />
                   <path d="M12 3a13.5 13.5 0 0 1 0 18a13.5 13.5 0 0 1 0-18Z" />
                 </svg>
               </span>
-              <span className="whitespace-nowrap text-base font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white xl:text-lg">
-                Medi<span className="text-[#234e9f] admin-dark:text-[#93c5fd]">Spark</span>
-                <span className="ml-2 rounded-full border border-[#bfdbfe] bg-[#eff6ff] px-2 py-0.5 align-middle text-[10px] font-bold uppercase tracking-wider text-[#1a3a78] admin-dark:border-[#1e3a65] admin-dark:bg-[#132a4f] admin-dark:text-[#93c5fd]">
+              <span className="whitespace-nowrap text-base font-extrabold tracking-tight text-[#111113] admin-dark:text-white xl:text-lg">
+                Medi<span className="text-[#d61532] admin-dark:text-[#f4a3ae]">Spark</span>
+                <span className="ml-2 rounded-full border border-[#dcdce1] bg-[#f5f5f7] px-2 py-0.5 align-middle text-[10px] font-bold uppercase tracking-wider text-[#c8102e] admin-dark:border-[#2a2a2f] admin-dark:bg-[#1f1f23] admin-dark:text-[#f4a3ae]">
                   Admin
                 </span>
               </span>
             </Link>
           </div>
 
-          {/* Desktop nav — cohesive navy active highlight (xl+ only) */}
+          {/* Desktop nav — cohesive crimson active highlight (xl+ only) */}
           <ul className="hidden items-center gap-1 xl:flex">
             {visibleNav.map((item) => (
               <li key={item.href}>
@@ -180,8 +180,8 @@ function WebsiteAdminShellInner({
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={`rounded-xl px-2.5 py-2 text-[13px] font-semibold transition xl:px-3 xl:text-sm ${
                     isActive(item.href)
-                      ? "bg-[#1a3a78] text-white shadow-md shadow-[#0b1e3a]/15 admin-dark:bg-[#234e9f] admin-dark:text-white"
-                      : "text-slate-600 hover:bg-[#eff6ff] hover:text-[#1a3a78] admin-dark:text-[#8da0c0] admin-dark:hover:bg-[#132a4f] admin-dark:hover:text-[#93c5fd]"
+                      ? "bg-[#c8102e] text-white shadow-md shadow-[#111113]/15 admin-dark:bg-[#d61532] admin-dark:text-white"
+                      : "text-slate-600 hover:bg-[#f5f5f7] hover:text-[#c8102e] admin-dark:text-[#a1a1aa] admin-dark:hover:bg-[#1f1f23] admin-dark:hover:text-[#f4a3ae]"
                   }`}
                 >
                   {item.label}
@@ -194,14 +194,14 @@ function WebsiteAdminShellInner({
             <AdminThemeToggle />
             <Link
               href="/"
-              className="hidden whitespace-nowrap rounded-xl border border-[#dbeafe] bg-[#f8fbff] px-3 py-2 text-[13px] font-semibold text-[#1a3a78] transition hover:border-[#93c5fd] hover:bg-[#eff6ff] sm:inline-block xl:px-3.5 xl:text-sm admin-dark:border-[#1e3a65] admin-dark:bg-[#132a4f] admin-dark:text-[#93c5fd] admin-dark:hover:bg-[#1a3a78]"
+              className="hidden whitespace-nowrap rounded-xl border border-[#eaeaea] bg-[#fafafa] px-3 py-2 text-[13px] font-semibold text-[#c8102e] transition hover:border-[#f4a3ae] hover:bg-[#f5f5f7] sm:inline-block xl:px-3.5 xl:text-sm admin-dark:border-[#2a2a2f] admin-dark:bg-[#1f1f23] admin-dark:text-[#f4a3ae] admin-dark:hover:bg-[#c8102e]"
             >
               View Website
             </Link>
             <button
               type="button"
               onClick={() => void handleLogout()}
-              className="whitespace-nowrap rounded-xl bg-[#1a3a78] px-3 py-2 text-[13px] font-semibold text-white shadow-md shadow-[#0b1e3a]/20 transition hover:bg-[#123060] active:scale-[0.98] xl:px-3.5 xl:text-sm admin-dark:bg-[#234e9f] admin-dark:hover:bg-[#1a3a78]"
+              className="whitespace-nowrap rounded-xl bg-[#c8102e] px-3 py-2 text-[13px] font-semibold text-white shadow-md shadow-[#111113]/20 transition hover:bg-[#a60d26] active:scale-[0.98] xl:px-3.5 xl:text-sm admin-dark:bg-[#d61532] admin-dark:hover:bg-[#c8102e]"
             >
               Logout
             </button>
@@ -238,7 +238,7 @@ function WebsiteAdminShellInner({
           role="dialog"
           aria-modal="false"
           aria-label="Admin navigation"
-          className={`absolute left-0 top-0 z-10 flex h-full w-[85vw] max-w-[340px] flex-col overflow-y-auto border-r border-[#0f2a4d] bg-[#0b1e3a] shadow-2xl transition-transform duration-300 ease-out ${
+          className={`absolute left-0 top-0 z-10 flex h-full w-[85vw] max-w-[340px] flex-col overflow-y-auto border-r border-[var(--admin-card-border)] bg-[#111113] shadow-2xl transition-transform duration-300 ease-out ${
             menuOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >
@@ -273,7 +273,7 @@ function WebsiteAdminShellInner({
                       aria-current={isActive(homeItem.href) ? "page" : undefined}
                       className={`block rounded-xl px-4 py-3 text-sm font-semibold transition ${
                         isActive(homeItem.href)
-                          ? "bg-[#234e9f] text-white shadow-md"
+                          ? "bg-[#d61532] text-white shadow-md"
                           : "text-slate-300 hover:bg-white/10 hover:text-white"
                       }`}
                     >
@@ -292,7 +292,7 @@ function WebsiteAdminShellInner({
                           aria-current={isActive(item.href) ? "page" : undefined}
                           className={`block rounded-xl px-4 py-3 text-sm font-semibold transition ${
                             isActive(item.href)
-                              ? "bg-[#234e9f] text-white shadow-md"
+                              ? "bg-[#d61532] text-white shadow-md"
                               : "text-slate-300 hover:bg-white/10 hover:text-white"
                           }`}
                         >
@@ -315,11 +315,11 @@ function WebsiteAdminShellInner({
               <p className="text-lg font-extrabold text-yellow-700 admin-dark:text-yellow-300">Access denied for your role</p>
               <p className="mt-2 text-sm leading-relaxed text-neutral-600 admin-dark:text-slate-400">
                 Your current role (<span className="font-bold capitalize">{gate.role ?? "unknown"}</span>) does not have permission to access{" "}
-                <span className="font-mono text-xs font-bold text-[#1a3a78] admin-dark:text-[#93c5fd]">{pathname}</span>. Teacher accounts are limited to Course Content, Public Exam, Q&A and Result controls.
+                <span className="font-mono text-xs font-bold text-[#c8102e] admin-dark:text-[#f4a3ae]">{pathname}</span>. Teacher accounts are limited to Course Content, Public Exam, Q&A and Result controls.
               </p>
               <Link
                 href="/admin"
-                className="mt-6 inline-block rounded-xl bg-[#1a3a78] px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-[#123060] admin-dark:bg-[#234e9f]"
+                className="mt-6 inline-block rounded-xl bg-[#c8102e] px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-[#a60d26] admin-dark:bg-[#d61532]"
               >
                 Back to Admin Home
               </Link>
@@ -330,7 +330,7 @@ function WebsiteAdminShellInner({
         )}
       </main>
 
-      <footer className="border-t border-[#dbeafe] bg-white px-4 py-6 text-center text-xs font-medium text-slate-500 sm:px-6 admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-[#8da0c0]">
+      <footer className="border-t border-[#eaeaea] bg-white px-4 py-6 text-center text-xs font-medium text-slate-500 sm:px-6 admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-[#a1a1aa]">
         MediSpark Admin Panel — Premium Navy Smart Dashboard
       </footer>
     </div>

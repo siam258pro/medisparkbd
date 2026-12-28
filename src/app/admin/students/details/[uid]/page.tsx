@@ -170,7 +170,7 @@ export default function StudentDetailsPage({
       <div className={`${cardClass} mt-6 p-6`}>
         <div className="flex flex-wrap items-center gap-4">
           {/* Profile photo */}
-          <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-2 border-[#dbeafe] bg-[#f1f5f9] shadow-md admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547]">
+          <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-2 border-[#eaeaea] bg-[#f6f6f8] shadow-md admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a]">
             {student.profilePictureUrl ? (
               <Image
                 src={student.profilePictureUrl}
@@ -188,7 +188,7 @@ export default function StudentDetailsPage({
 
           {/* Name + status */}
           <div className="min-w-0 flex-1">
-            <h1 className="text-xl font-extrabold text-[#0b1e3a] admin-dark:text-white">
+            <h1 className="text-xl font-extrabold text-[#111113] admin-dark:text-white">
               {student.fullName}
             </h1>
             <p className="mt-0.5 text-sm text-slate-500">{student.studentId}</p>
@@ -196,7 +196,7 @@ export default function StudentDetailsPage({
               <span className={`rounded-full px-3 py-1 text-xs font-bold ${student.isActive ? "bg-emerald-500/10 text-emerald-600 admin-dark:text-emerald-400" : "bg-red-500/10 text-red-500 admin-dark:text-red-400"}`}>
                 {student.isActive ? "Active" : "Deactivated"}
               </span>
-              <span className="rounded-full bg-[#dbeafe] px-3 py-1 text-xs font-bold text-[#1a3a78] admin-dark:bg-[#1e3a65] admin-dark:text-[#93c5fd]">
+              <span className="rounded-full bg-[#eaeaea] px-3 py-1 text-xs font-bold text-[#c8102e] admin-dark:bg-[#2a2a2f] admin-dark:text-[#f4a3ae]">
                 {student.hscBatch || "N/A"} Batch
               </span>
             </div>
@@ -248,10 +248,10 @@ export default function StudentDetailsPage({
       <div className={`${cardClass} mt-4 p-5`}>
         <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">Enrollment Summary</h3>
         <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <StatCard label="Total Enrollments" value={String(enrollments.length)} color="text-[#1a3a78] admin-dark:text-[#93c5fd]" />
+          <StatCard label="Total Enrollments" value={String(enrollments.length)} color="text-[#c8102e] admin-dark:text-[#f4a3ae]" />
           <StatCard label="Active Courses" value={String(activeEnrollments.length)} color="text-emerald-600 admin-dark:text-emerald-400" />
           <StatCard label="Paid Courses" value={String(paidEnrollments.length)} color="text-amber-600 admin-dark:text-amber-400" />
-          <StatCard label="Total Spent" value={formatFee(totalEnrolledFee)} color="text-[#1a3a78] admin-dark:text-[#93c5fd]" />
+          <StatCard label="Total Spent" value={formatFee(totalEnrolledFee)} color="text-[#c8102e] admin-dark:text-[#f4a3ae]" />
         </div>
       </div>
 
@@ -269,10 +269,10 @@ export default function StudentDetailsPage({
             {enrollments.map((enrollment) => (
               <li
                 key={enrollment.courseId}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#f8fbff] px-4 py-3 admin-dark:bg-[#132a4f]/60"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#fafafa] px-4 py-3 admin-dark:bg-[#1f1f23]/60"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-[#0b1e3a] admin-dark:text-zinc-100">
+                  <p className="truncate text-sm font-semibold text-[#111113] admin-dark:text-zinc-100">
                     {enrollment.courseName}
                   </p>
                   <p className="text-[11px] text-slate-500">
@@ -302,18 +302,18 @@ export default function StudentDetailsPage({
             {progress.map((course) => (
               <li
                 key={course.courseId}
-                className="rounded-xl bg-[#f8fbff] px-4 py-3 admin-dark:bg-[#132a4f]/60"
+                className="rounded-xl bg-[#fafafa] px-4 py-3 admin-dark:bg-[#1f1f23]/60"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="min-w-0 flex-1 truncate text-sm font-semibold text-[#0b1e3a] admin-dark:text-zinc-100">
+                  <p className="min-w-0 flex-1 truncate text-sm font-semibold text-[#111113] admin-dark:text-zinc-100">
                     {course.courseName}
                   </p>
-                  <span className="text-xs font-extrabold text-[#1a3a78] admin-dark:text-[#93c5fd]">
+                  <span className="text-xs font-extrabold text-[#c8102e] admin-dark:text-[#f4a3ae]">
                     {course.completedClasses}/{course.totalClasses} · {course.percent}%
                   </span>
                 </div>
                 <div
-                  className="mt-2 h-2 overflow-hidden rounded-full bg-[#e2e8f0] admin-dark:bg-[#0f2547]"
+                  className="mt-2 h-2 overflow-hidden rounded-full bg-[#e4e4e7] admin-dark:bg-[#17171a]"
                   role="progressbar"
                   aria-valuenow={course.percent}
                   aria-valuemin={0}
@@ -321,7 +321,7 @@ export default function StudentDetailsPage({
                   aria-label={`${course.courseName} progress`}
                 >
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#1a3a78] to-[#2f6bce] admin-dark:from-[#234e9f] admin-dark:to-[#3b82f6]"
+                    className="h-full rounded-full bg-gradient-to-r from-[#c8102e] to-[#c8102e] admin-dark:from-[#d61532] admin-dark:to-[#c8102e]"
                     style={{ width: `${Math.min(100, Math.max(0, course.percent))}%` }}
                   />
                 </div>
@@ -345,10 +345,10 @@ export default function StudentDetailsPage({
             {examResults.map((result) => (
               <li
                 key={result.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#f8fbff] px-4 py-3 admin-dark:bg-[#132a4f]/60"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#fafafa] px-4 py-3 admin-dark:bg-[#1f1f23]/60"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-[#0b1e3a] admin-dark:text-zinc-100">
+                  <p className="truncate text-sm font-semibold text-[#111113] admin-dark:text-zinc-100">
                     {result.examTitle}
                   </p>
                   <p className="text-[11px] text-slate-500">
@@ -356,7 +356,7 @@ export default function StudentDetailsPage({
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-extrabold text-[#0b1e3a] admin-dark:text-zinc-100">
+                  <span className="text-sm font-extrabold text-[#111113] admin-dark:text-zinc-100">
                     {result.score}/{result.totalMarks}
                   </span>
                   <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
@@ -405,7 +405,7 @@ function InfoRow({ label, value }: { label: string; value: string }) {
 
 function StatCard({ label, value, color }: { label: string; value: string; color: string }) {
   return (
-    <div className="rounded-xl border border-[#dbeafe] bg-[#f8fbff] p-3 text-center admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547]">
+    <div className="rounded-xl border border-[#eaeaea] bg-[#fafafa] p-3 text-center admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a]">
       <p className={`text-lg font-extrabold ${color}`}>{value}</p>
       <p className="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">{label}</p>
     </div>

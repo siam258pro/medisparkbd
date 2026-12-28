@@ -194,7 +194,7 @@ export default function AllStudentsNotificationsPage() {
       >
         ← Notification Control
       </Link>
-      <h1 className="mt-2 text-2xl font-extrabold text-[#0b1e3a] admin-dark:text-white">
+      <h1 className="mt-2 text-2xl font-extrabold text-[#111113] admin-dark:text-white">
         Notification for All Students
       </h1>
       <p className="mt-1 text-sm text-slate-500 admin-dark:text-slate-400">
@@ -279,7 +279,7 @@ export default function AllStudentsNotificationsPage() {
 
       {/* Existing notifications in this scope */}
       <div className={`mt-6 ${cardClass}`}>
-        <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">
+        <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">
           All Students Notifications
         </h2>
         {notifications === null ? (

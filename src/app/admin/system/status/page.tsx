@@ -108,7 +108,7 @@ export default function StatusPage() {
     <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">System Status</h2>
+          <h2 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">System Status</h2>
           <p className="mt-1.5 text-sm text-slate-500 admin-dark:text-slate-400">Live health checks of the platform backend and services.</p>
         </div>
         <button type="button" onClick={() => void load()} disabled={refreshing} className={buttonSecondaryClass}>
@@ -175,7 +175,7 @@ export default function StatusPage() {
           {Object.entries(COUNT_LABELS).map(([key, label]) => (
             <div key={key} className="flex items-center justify-between px-5 py-3">
               <span className="text-sm font-semibold text-zinc-600 admin-dark:text-zinc-300">{label}</span>
-              <span className="text-sm font-extrabold tabular-nums text-[#0b1e3a] admin-dark:text-zinc-100">
+              <span className="text-sm font-extrabold tabular-nums text-[#111113] admin-dark:text-zinc-100">
                 {(status.counts[key] ?? 0).toLocaleString("en-IN")}
               </span>
             </div>

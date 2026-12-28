@@ -98,7 +98,7 @@ export default function StaffByRolePage({
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#0b1e3a] admin-dark:text-white">Staff Profiles — {selectedRoleLabel}</h1>
+          <h1 className="text-2xl font-extrabold text-[#111113] admin-dark:text-white">Staff Profiles — {selectedRoleLabel}</h1>
           <p className="mt-1 text-sm text-slate-500 admin-dark:text-slate-400">
             All staff members assigned to the {selectedRoleLabel} level.
           </p>
@@ -111,7 +111,7 @@ export default function StaffByRolePage({
           <button
             type="button"
             onClick={() => void load()}
-            className="mt-2 rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-bold text-[#0b1e3a] hover:border-[#93c5fd] admin-dark:text-white"
+            className="mt-2 rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-bold text-[#111113] hover:border-[#f4a3ae] admin-dark:text-white"
           >
             Retry
           </button>
@@ -127,7 +127,7 @@ export default function StaffByRolePage({
           {staff.map((member) => (
             <li
               key={member.email}
-              className="flex flex-wrap items-center gap-3 rounded-xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] px-4 py-3"
+              className="flex flex-wrap items-center gap-3 rounded-xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] px-4 py-3"
             >
               {member.photoUrl ? (
                 <>
@@ -152,7 +152,7 @@ export default function StaffByRolePage({
                 </span>
               )}
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-[#0b1e3a] admin-dark:text-white">
+                <p className="truncate text-sm font-semibold text-[#111113] admin-dark:text-white">
                   {member.displayName || member.email}
                 </p>
                 <p className="truncate text-[11px] text-slate-500 admin-dark:text-slate-400">

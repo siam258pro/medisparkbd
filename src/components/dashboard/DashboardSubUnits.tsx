@@ -17,7 +17,7 @@ export default function DashboardSubUnits({
       {items.map((item, index) => (
         <div
           key={item.title}
-          className="flex items-center gap-3 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-lg shadow-black/20 transition duration-300 hover:border-primary-600/60"
+          className="flex items-center gap-3 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-sm transition duration-300 hover:border-primary-500/40"
         >
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-600/15 text-sm font-bold text-primary-400">
             {index + 1}

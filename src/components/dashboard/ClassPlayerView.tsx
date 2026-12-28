@@ -272,7 +272,7 @@ function ClassPlayerBody({
           <button
             type="button"
             onClick={() => setState("loading")}
-            className="mt-6 rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700"
+            className="mt-6 rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700"
           >
             Try Again
           </button>
@@ -291,7 +291,7 @@ function ClassPlayerBody({
           </p>
           <Link
             href={`/dashboard/enrolled-courses/${encodeURIComponent(slug)}`}
-            className="mt-6 inline-block rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700"
+            className="mt-6 inline-block rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700"
           >
             Back to Course
           </Link>
@@ -305,7 +305,7 @@ function ClassPlayerBody({
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-      <div className="mt-4 overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-lg shadow-black/20">
+      <div className="mt-4 overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-sm">
         {/* Player */}
         <div className="relative aspect-video w-full bg-black">
           {embed ? (
@@ -447,7 +447,7 @@ function ClassPlayerBody({
                   className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-semibold transition ${
                     sibling.id === cls.id
                       ? "border-primary-600/60 bg-primary-600/10 text-primary-400"
-                      : "border-ink/10 bg-dark-900 text-heading hover:border-primary-600/50 hover:bg-ink/5"
+                      : "border-ink/10 bg-dark-900 text-heading hover:border-primary-500/40 hover:bg-ink/5"
                   }`}
                 >
                   <span className="truncate">{sibling.title}</span>

@@ -162,7 +162,7 @@ export default function AdminHold({
       {menu && (
         <div
           role="menu"
-          className="absolute z-50 w-40 overflow-hidden rounded-xl border border-primary-500/40 bg-[#f1f5f9] admin-dark:bg-[#0a162e] shadow-2xl shadow-black/60"
+          className="absolute z-50 w-40 overflow-hidden rounded-xl border border-primary-500/40 bg-[#f6f6f8] admin-dark:bg-[#09090b] shadow-2xl shadow-black/60"
           style={{ left: Math.max(menu.x, 4), top: menu.y }}
           onClick={(event) => event.stopPropagation()}
         >
@@ -178,7 +178,7 @@ export default function AdminHold({
                   setMenu(null);
                   onEdit();
                 }}
-                className="block w-full px-3 py-2 text-left text-xs font-bold text-[#0b1e3a] transition hover:bg-primary-600/15 hover:text-primary-700 admin-dark:text-white admin-dark:hover:text-primary-300"
+                className="block w-full px-3 py-2 text-left text-xs font-bold text-[#111113] transition hover:bg-primary-600/15 hover:text-primary-700 admin-dark:text-white admin-dark:hover:text-primary-300"
               >
                 ✎ Edit
               </button>
@@ -187,7 +187,7 @@ export default function AdminHold({
                 href={editHref ?? "#"}
                 role="menuitem"
                 onClick={() => setMenu(null)}
-                className="block w-full px-3 py-2 text-left text-xs font-bold text-[#0b1e3a] transition hover:bg-primary-600/15 hover:text-primary-700 admin-dark:text-white admin-dark:hover:text-primary-300"
+                className="block w-full px-3 py-2 text-left text-xs font-bold text-[#111113] transition hover:bg-primary-600/15 hover:text-primary-700 admin-dark:text-white admin-dark:hover:text-primary-300"
               >
                 ✎ Edit
               </Link>
@@ -212,8 +212,8 @@ export default function AdminHold({
 
       {confirming && (
         <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/70 p-6 backdrop-blur-sm">
-          <div className="max-w-sm rounded-2xl border border-red-500/30 bg-white admin-dark:bg-[#112544] p-6 text-center shadow-2xl">
-            <p className="font-bold text-[#0b1e3a] admin-dark:text-white">Remove “{label}”?</p>
+          <div className="max-w-sm rounded-2xl border border-red-500/30 bg-white admin-dark:bg-[#141416] p-6 text-center shadow-2xl">
+            <p className="font-bold text-[#111113] admin-dark:text-white">Remove “{label}”?</p>
             <p className="mt-2 text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">
               This will be removed from MySQL and disappear from the Main
               Website immediately.
@@ -222,7 +222,7 @@ export default function AdminHold({
               <button
                 type="button"
                 onClick={() => setConfirming(false)}
-                className="rounded-xl border border-ink/15 bg-ink/5 px-4 py-2.5 text-sm font-semibold text-[#0b1e3a] transition hover:bg-ink/10 admin-dark:text-white"
+                className="rounded-xl border border-ink/15 bg-ink/5 px-4 py-2.5 text-sm font-semibold text-[#111113] transition hover:bg-ink/10 admin-dark:text-white"
               >
                 Cancel
               </button>

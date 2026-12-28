@@ -135,7 +135,7 @@ function CoursesViewInner({
     const batchOptions = [...seen.values()];
     return (
       <main className="flex-1 bg-dark-950">
-        <section className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+        <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
           <BatchCourseList options={batchOptions} courses={paidCourses} />
         </section>
       </main>
@@ -148,7 +148,7 @@ function CoursesViewInner({
     );
     return (
       <main className="flex-1 bg-dark-950">
-        <section className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+        <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
           <BatchCourseList
             options={category === "ssc" ? optionsFor("ssc") : optionsFor("hsc")}
             courses={typeCourses}
@@ -171,7 +171,7 @@ function DefaultGrid({
 }) {
   return (
     <main className="flex-1 bg-dark-950">
-      <section className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
         <ContextCard
           title="Explore Our Programs"
           instruction="তোমার পছন্দের কোর্স ক্যাটাগরিটি নির্বাচন করো"

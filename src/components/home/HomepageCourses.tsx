@@ -21,7 +21,7 @@ export default async  function HomepageCourses({
 
   return (
     <section id="homepage-courses" className="border-t border-ink/5 bg-dark-950">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <SectionHeader
           label="Our Courses"
           title={title ?? "Explore Our Courses"}
@@ -35,7 +35,7 @@ export default async  function HomepageCourses({
             return (
               <article
                 key={card.slug}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-primary-600/60 hover:shadow-primary-900/30"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-900/10"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-dark-950">
                   {image ? (

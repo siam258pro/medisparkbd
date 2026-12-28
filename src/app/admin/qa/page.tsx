@@ -439,10 +439,10 @@ export default function AdminQaControlPage() {
       </div>
 
       {/* Ask a Question Card Maintenance */}
-      <div className="mt-10 rounded-2xl border border-[#dbeafe] bg-white p-6 shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] sm:p-8">
+      <div className="mt-10 rounded-2xl border border-[#eaeaea] bg-white p-6 shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] sm:p-8">
         <div className="flex flex-col gap-2">
           <h2 className="text-lg font-extrabold text-heading">Ask a Question Card Maintenance</h2>
-          <p className="text-xs leading-relaxed text-neutral-500 admin-dark:text-[#8da0c0]">
+          <p className="text-xs leading-relaxed text-neutral-500 admin-dark:text-[#a1a1aa]">
             Maintain the card/form that students see when they click <span className="font-bold text-primary-600 admin-dark:text-primary-400">Ask a Question</span> on the Main Website. Edit the content and preview the exact same card below. Existing student functionality (text, image, audio, teacher answers) remains unchanged.
           </p>
         </div>
@@ -460,7 +460,7 @@ export default function AdminQaControlPage() {
                 <input
                   value={askCardDraft.title}
                   onChange={(e) => setAskCardDraft((p) => (p ? { ...p, title: e.target.value } : p))}
-                  className="mt-1.5 w-full rounded-xl border border-ink/15 bg-[#f8fbff] px-3.5 py-2.5 text-sm font-semibold text-[#0b1e3a] admin-dark:text-white outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 admin-dark:bg-[#0f2547]"
+                  className="mt-1.5 w-full rounded-xl border border-ink/15 bg-[#fafafa] px-3.5 py-2.5 text-sm font-semibold text-[#111113] admin-dark:text-white outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 admin-dark:bg-[#17171a]"
                   placeholder="Ask a Question"
                 />
               </label>
@@ -470,7 +470,7 @@ export default function AdminQaControlPage() {
                   value={askCardDraft.subtitle}
                   onChange={(e) => setAskCardDraft((p) => (p ? { ...p, subtitle: e.target.value } : p))}
                   rows={2}
-                  className="mt-1.5 w-full resize-none rounded-xl border border-ink/15 bg-[#f8fbff] px-3.5 py-2.5 text-sm text-[#0b1e3a] admin-dark:text-white outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 admin-dark:bg-[#0f2547]"
+                  className="mt-1.5 w-full resize-none rounded-xl border border-ink/15 bg-[#fafafa] px-3.5 py-2.5 text-sm text-[#111113] admin-dark:text-white outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 admin-dark:bg-[#17171a]"
                   placeholder="Select your category, enrolled course and subject..."
                 />
               </label>
@@ -479,7 +479,7 @@ export default function AdminQaControlPage() {
                 <input
                   value={askCardDraft.placeholder}
                   onChange={(e) => setAskCardDraft((p) => (p ? { ...p, placeholder: e.target.value } : p))}
-                  className="mt-1.5 w-full rounded-xl border border-ink/15 bg-[#f8fbff] px-3.5 py-2.5 text-sm text-[#0b1e3a] admin-dark:text-white outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 admin-dark:bg-[#0f2547]"
+                  className="mt-1.5 w-full rounded-xl border border-ink/15 bg-[#fafafa] px-3.5 py-2.5 text-sm text-[#111113] admin-dark:text-white outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 admin-dark:bg-[#17171a]"
                   placeholder="Type your question here..."
                 />
               </label>
@@ -488,7 +488,7 @@ export default function AdminQaControlPage() {
                 <input
                   value={askCardDraft.guidelineText}
                   onChange={(e) => setAskCardDraft((p) => (p ? { ...p, guidelineText: e.target.value } : p))}
-                  className="mt-1.5 w-full rounded-xl border border-ink/15 bg-[#f8fbff] px-3.5 py-2.5 text-sm text-[#0b1e3a] admin-dark:text-white outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 admin-dark:bg-[#0f2547]"
+                  className="mt-1.5 w-full rounded-xl border border-ink/15 bg-[#fafafa] px-3.5 py-2.5 text-sm text-[#111113] admin-dark:text-white outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 admin-dark:bg-[#17171a]"
                   placeholder="Be specific — mention the chapter..."
                 />
               </label>
@@ -498,7 +498,7 @@ export default function AdminQaControlPage() {
                   <input
                     value={askCardDraft.submitLabel}
                     onChange={(e) => setAskCardDraft((p) => (p ? { ...p, submitLabel: e.target.value } : p))}
-                    className="mt-1.5 w-full rounded-xl border border-ink/15 bg-[#f8fbff] px-3.5 py-2.5 text-sm font-semibold text-[#0b1e3a] admin-dark:text-white outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 admin-dark:bg-[#0f2547]"
+                    className="mt-1.5 w-full rounded-xl border border-ink/15 bg-[#fafafa] px-3.5 py-2.5 text-sm font-semibold text-[#111113] admin-dark:text-white outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 admin-dark:bg-[#17171a]"
                   />
                 </label>
                 <label className="block">
@@ -506,11 +506,11 @@ export default function AdminQaControlPage() {
                   <input
                     value={askCardDraft.cancelLabel}
                     onChange={(e) => setAskCardDraft((p) => (p ? { ...p, cancelLabel: e.target.value } : p))}
-                    className="mt-1.5 w-full rounded-xl border border-ink/15 bg-[#f8fbff] px-3.5 py-2.5 text-sm font-semibold text-[#0b1e3a] admin-dark:text-white outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 admin-dark:bg-[#0f2547]"
+                    className="mt-1.5 w-full rounded-xl border border-ink/15 bg-[#fafafa] px-3.5 py-2.5 text-sm font-semibold text-[#111113] admin-dark:text-white outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 admin-dark:bg-[#17171a]"
                   />
                 </label>
               </div>
-              <label className="flex items-center gap-2 rounded-xl border border-ink/10 bg-[#f8fbff] px-3.5 py-2.5 admin-dark:bg-[#0f2547]">
+              <label className="flex items-center gap-2 rounded-xl border border-ink/10 bg-[#fafafa] px-3.5 py-2.5 admin-dark:bg-[#17171a]">
                 <input
                   type="checkbox"
                   checked={askCardDraft.showImageUpload}
@@ -531,7 +531,7 @@ export default function AdminQaControlPage() {
                 <button
                   type="button"
                   onClick={() => setAskCardDraft(askCard ? { ...askCard } : null)}
-                  className="rounded-xl border border-ink/15 px-5 py-2.5 text-sm font-bold text-neutral-500 hover:text-neutral-700 admin-dark:text-[#8da0c0] admin-dark:hover:text-white"
+                  className="rounded-xl border border-ink/15 px-5 py-2.5 text-sm font-bold text-neutral-500 hover:text-neutral-700 admin-dark:text-[#a1a1aa] admin-dark:hover:text-white"
                 >
                   Reset
                 </button>

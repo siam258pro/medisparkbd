@@ -305,9 +305,9 @@ export default function StudentEnrollmentsPage() {
   }
 
   const cardClass =
-    "rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 shadow-sm transition-colors duration-300 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]";
+    "rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 shadow-sm transition-colors duration-300 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]";
   const inputClass =
-    "w-full rounded-xl border border-neutral-200 bg-[#f8fbff] px-3 py-2.5 text-sm text-[#0b1e3a] outline-none transition placeholder:text-slate-400 focus:border-[#2f6bce]/60 focus:bg-white admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-zinc-100";
+    "w-full rounded-xl border border-neutral-200 bg-[#fafafa] px-3 py-2.5 text-sm text-[#111113] outline-none transition placeholder:text-slate-400 focus:border-[#c8102e]/60 focus:bg-white admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-zinc-100";
   const buttonClass =
     "rounded-lg px-3 py-1.5 text-xs font-bold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
 
@@ -315,7 +315,7 @@ export default function StudentEnrollmentsPage() {
     <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
       {/* Page header */}
       <header>
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">
+        <h2 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">
           Enrollments
         </h2>
         <p className="mt-1.5 text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">
@@ -413,7 +413,7 @@ export default function StudentEnrollmentsPage() {
                 {index + 1}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-bold text-[#0b1e3a] admin-dark:text-zinc-100">
+                <p className="truncate text-sm font-bold text-[#111113] admin-dark:text-zinc-100">
                   {enrollment.courseName}
                 </p>
                 <p className="truncate text-xs text-slate-500 admin-dark:text-slate-400">

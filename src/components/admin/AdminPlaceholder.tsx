@@ -20,7 +20,7 @@ export default function AdminPlaceholder({
     <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
       <AdminPageHeader title={title} description={description} />
 
-      <div className="mt-8 rounded-2xl border border-dashed border-[#bfdbfe] bg-white p-8 shadow-sm shadow-[#0b1e3a]/5 transition-colors duration-300 sm:p-12 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]">
+      <div className="mt-8 rounded-2xl border border-dashed border-[#dcdce1] bg-white p-8 shadow-sm shadow-[#111113]/5 transition-colors duration-300 sm:p-12 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]">
         <AdminEmptyState
           icon={Icon ? <Icon className="h-7 w-7" /> : undefined}
           title="Coming Soon"

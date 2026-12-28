@@ -488,7 +488,7 @@ export default function CourseManager({
     <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">
+          <h2 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">
             {title}
           </h2>
           <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">
@@ -534,7 +534,7 @@ export default function CourseManager({
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="truncate text-base font-bold text-[#0b1e3a] admin-dark:text-zinc-100">
+                    <h3 className="truncate text-base font-bold text-[#111113] admin-dark:text-zinc-100">
                       {course.name}
                     </h3>
                     <span
@@ -648,7 +648,7 @@ export default function CourseManager({
       {showForm && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-6" role="dialog" aria-modal="true">
           <div className={`${cardClass} max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-b-none p-5 sm:rounded-2xl sm:p-6`}>
-            <h3 className="text-lg font-extrabold text-[#0b1e3a] admin-dark:text-zinc-100">
+            <h3 className="text-lg font-extrabold text-[#111113] admin-dark:text-zinc-100">
               {editingSlug ? "Edit Course" : "New Course"}
             </h3>
 

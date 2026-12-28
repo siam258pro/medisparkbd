@@ -171,9 +171,9 @@ export default function ExamRuleTemplatesManager() {
   return (
     <section className="mx-auto max-w-4xl px-3 py-6 sm:px-6 sm:py-8">
       <header>
-        <p className="text-xs font-bold uppercase tracking-widest text-[#234e9f] admin-dark:text-[#93c5fd]">Admin · Exams</p>
-        <h1 className="mt-1 text-2xl font-extrabold text-[#0b1e3a] sm:text-3xl admin-dark:text-white">Exam Rules</h1>
-        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-500 admin-dark:text-[#8da0c0]">
+        <p className="text-xs font-bold uppercase tracking-widest text-[#d61532] admin-dark:text-[#f4a3ae]">Admin · Exams</p>
+        <h1 className="mt-1 text-2xl font-extrabold text-[#111113] sm:text-3xl admin-dark:text-white">Exam Rules</h1>
+        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-500 admin-dark:text-[#a1a1aa]">
           ৩ ধরনের পরীক্ষার নিয়ম এখান থেকে বদলান। Exam create-এর সময় শুধু type সিলেক্ট করা হয় — লেখা আসে এখান থেকে।
         </p>
       </header>
@@ -218,7 +218,7 @@ export default function ExamRuleTemplatesManager() {
 
       <div className="mt-4 rounded-2xl border border-neutral-200 p-4 admin-dark:border-zinc-700">
         <div className="flex items-center justify-between gap-3">
-          <h4 className="text-sm font-extrabold uppercase tracking-wide text-[#0b1e3a] admin-dark:text-zinc-100">
+          <h4 className="text-sm font-extrabold uppercase tracking-wide text-[#111113] admin-dark:text-zinc-100">
             {active.label} Rules ({lang === "bangla" ? "বাংলা" : "English"})
           </h4>
           {!showAdd && (
@@ -257,7 +257,7 @@ export default function ExamRuleTemplatesManager() {
             {rules.map((rule, index) => (
               <li key={rule.id ?? index} className="flex items-start justify-between gap-3 rounded-xl border border-neutral-200 p-3 admin-dark:border-zinc-700">
                 <div className="min-w-0 flex-1">
-                  {rule.title && <p className="text-xs font-bold text-[#0b1e3a] admin-dark:text-zinc-100">{index + 1}. {rule.title}</p>}
+                  {rule.title && <p className="text-xs font-bold text-[#111113] admin-dark:text-zinc-100">{index + 1}. {rule.title}</p>}
                   <p className="text-xs leading-relaxed text-slate-500 admin-dark:text-slate-400">
                     {rule.title ? "" : `${index + 1}. `}{rule.text}
                   </p>

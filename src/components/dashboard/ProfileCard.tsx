@@ -28,9 +28,9 @@ export default function ProfileCard({
   };
 
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-lg shadow-black/20">
+    <section className="relative overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-sm">
       <div className="pointer-events-none absolute inset-0 bg-medical-cross opacity-50" />
-      <div className="relative h-12 bg-gradient-to-r from-primary-700 via-primary-800 to-[#0a0a0a]" />
+      <div className="relative h-14 bg-gradient-to-r from-primary-700 via-primary-800 to-[#171717]" />
 
       <div className="relative flex flex-col gap-4 px-5 pb-4 pt-0 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex items-center gap-4">

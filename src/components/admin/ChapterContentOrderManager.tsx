@@ -207,10 +207,10 @@ export default function ChapterContentOrderManager({
               <li
                 key={itemKey(item)}
                 ref={dnd.rowRef(itemKey(item))}
-                className={`flex items-center gap-2.5 rounded-xl border bg-white px-3 py-2.5 shadow-sm transition-shadow admin-dark:bg-[#112544] sm:gap-3 ${
+                className={`flex items-center gap-2.5 rounded-xl border bg-white px-3 py-2.5 shadow-sm transition-shadow admin-dark:bg-[#141416] sm:gap-3 ${
                   isDragging
                     ? "z-10 border-primary-500/70 shadow-xl shadow-primary-900/20"
-                    : "border-[#dbeafe] shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65]"
+                    : "border-[#eaeaea] shadow-[#111113]/5 admin-dark:border-[#2a2a2f]"
                 }`}
                 style={isDragging ? { transition: "none" } : undefined}
               >
@@ -237,14 +237,14 @@ export default function ChapterContentOrderManager({
                       move(index, 1);
                     }
                   }}
-                  className={`flex h-9 w-8 shrink-0 cursor-grab touch-none items-center justify-center rounded-lg text-base font-black tracking-tighter text-slate-400 transition hover:bg-[#f1f5f9] hover:text-primary-600 active:cursor-grabbing admin-dark:text-slate-500 admin-dark:hover:bg-[#132a4f] admin-dark:hover:text-[#93c5fd] ${
+                  className={`flex h-9 w-8 shrink-0 cursor-grab touch-none items-center justify-center rounded-lg text-base font-black tracking-tighter text-slate-400 transition hover:bg-[#f6f6f8] hover:text-primary-600 active:cursor-grabbing admin-dark:text-slate-500 admin-dark:hover:bg-[#1f1f23] admin-dark:hover:text-[#f4a3ae] ${
                     saving ? "pointer-events-none opacity-40" : ""
                   }`}
                 >
                   ⠿
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-semibold text-[#0b1e3a] admin-dark:text-white">
+                  <span className="block truncate text-sm font-semibold text-[#111113] admin-dark:text-white">
                     {item.title}
                   </span>
                   <span className="mt-0.5 flex flex-wrap items-center gap-1.5">
@@ -272,7 +272,7 @@ export default function ChapterContentOrderManager({
                     onClick={() => move(index, -1)}
                     title="Move up"
                     aria-label={`Move ${item.title} up`}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#dbeafe] bg-white text-sm font-black text-slate-600 transition hover:border-primary-500/60 hover:text-primary-600 disabled:cursor-not-allowed disabled:opacity-30 admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-slate-300"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#eaeaea] bg-white text-sm font-black text-slate-600 transition hover:border-primary-500/60 hover:text-primary-600 disabled:cursor-not-allowed disabled:opacity-30 admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-slate-300"
                   >
                     ↑
                   </button>
@@ -284,7 +284,7 @@ export default function ChapterContentOrderManager({
                     onClick={() => move(index, 1)}
                     title="Move down"
                     aria-label={`Move ${item.title} down`}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#dbeafe] bg-white text-sm font-black text-slate-600 transition hover:border-primary-500/60 hover:text-primary-600 disabled:cursor-not-allowed disabled:opacity-30 admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-slate-300"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#eaeaea] bg-white text-sm font-black text-slate-600 transition hover:border-primary-500/60 hover:text-primary-600 disabled:cursor-not-allowed disabled:opacity-30 admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-slate-300"
                   >
                     ↓
                   </button>

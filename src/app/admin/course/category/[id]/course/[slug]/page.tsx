@@ -17,11 +17,11 @@ export const dynamic = "force-dynamic";
 // Server component — replicate the admin-ui style tokens locally (that
 // module is "use client" and can't be imported here).
 const cardClass =
-  "rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 shadow-sm transition-colors duration-300 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]";
+  "rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 shadow-sm transition-colors duration-300 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]";
 const buttonPrimaryClass =
   "rounded-xl bg-primary-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-primary-900/30 transition hover:bg-primary-700 active:scale-[0.98]";
 const buttonSecondaryClass =
-  "rounded-lg border border-neutral-200 px-3 py-1.5 text-xs font-bold text-zinc-600 transition hover:border-[#93c5fd] hover:text-[#1a3a78] admin-dark:border-zinc-700 admin-dark:text-zinc-300";
+  "rounded-lg border border-neutral-200 px-3 py-1.5 text-xs font-bold text-zinc-600 transition hover:border-[#f4a3ae] hover:text-[#c8102e] admin-dark:border-zinc-700 admin-dark:text-zinc-300";
 
 type SubjectChapterRow = {
   subject_id: string;
@@ -94,21 +94,21 @@ export default async function AdminCourseDetailsPage({
   return (
     <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
       <nav className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
-        <Link href="/admin/course" className="transition hover:text-[#1a3a78]">
+        <Link href="/admin/course" className="transition hover:text-[#c8102e]">
           Course Control
         </Link>
         <span aria-hidden="true">→</span>
-        <Link href={categoryBase} className="transition hover:text-[#1a3a78]">
+        <Link href={categoryBase} className="transition hover:text-[#c8102e]">
           {category.name}
         </Link>
         <span aria-hidden="true">→</span>
-        <span className="text-[#0b1e3a] admin-dark:text-zinc-100">{course.name}</span>
+        <span className="text-[#111113] admin-dark:text-zinc-100">{course.name}</span>
       </nav>
 
       <div className={`${cardClass} mt-4 p-5`}>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="text-xl font-extrabold text-[#0b1e3a] admin-dark:text-white">
+            <h1 className="text-xl font-extrabold text-[#111113] admin-dark:text-white">
               {course.name}
             </h1>
             <p className="mt-1 text-xs font-semibold text-slate-500">/{course.slug}</p>
@@ -152,7 +152,7 @@ export default async function AdminCourseDetailsPage({
           ].map(([label, value]) => (
             <div key={label}>
               <dt className="text-[10px] uppercase tracking-wide">{label}</dt>
-              <dd className="text-sm font-semibold text-[#0b1e3a] admin-dark:text-zinc-200">{value}</dd>
+              <dd className="text-sm font-semibold text-[#111113] admin-dark:text-zinc-200">{value}</dd>
             </div>
           ))}
         </dl>
@@ -177,7 +177,7 @@ export default async function AdminCourseDetailsPage({
       {/* Chapters / Topics — via the existing subject assignment structure. */}
       <div className={`${cardClass} mt-5 p-5`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-zinc-100">
+          <h2 className="text-lg font-bold text-[#111113] admin-dark:text-zinc-100">
             Chapters / Topics
           </h2>
           <Link
@@ -196,7 +196,7 @@ export default async function AdminCourseDetailsPage({
           <ul className="mt-3 space-y-3">
             {[...subjectsMap.entries()].map(([subjectId, entry]) => (
               <li key={subjectId} className="rounded-xl border border-neutral-200 p-3 admin-dark:border-zinc-700">
-                <p className="text-sm font-bold text-[#0b1e3a] admin-dark:text-zinc-100">
+                <p className="text-sm font-bold text-[#111113] admin-dark:text-zinc-100">
                   {entry.name}
                 </p>
                 {entry.chapters.length > 0 ? (

@@ -95,7 +95,7 @@ export default function CourseRoutineViewer({ routineUrls, courseName }: Props) 
 
   if (!hasRoutine) {
     return (
-      <section className="mt-8 rounded-2xl border border-ink/10 bg-dark-900 p-6 shadow-lg shadow-black/20">
+      <section className="mt-8 rounded-2xl border border-ink/10 bg-dark-900 p-6 shadow-sm">
         <div className="flex items-center justify-between gap-3">
           <h2 className="flex items-center gap-2 text-lg font-extrabold text-heading">
             <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary-600/15 text-primary-400">
@@ -130,7 +130,7 @@ export default function CourseRoutineViewer({ routineUrls, courseName }: Props) 
   }
 
   return (
-    <section className="mt-8 rounded-2xl border border-ink/10 bg-dark-900 p-6 shadow-lg shadow-black/20">
+    <section className="mt-8 rounded-2xl border border-ink/10 bg-dark-900 p-6 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="flex items-center gap-2.5 text-lg font-extrabold text-heading">
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary-600/15 text-primary-400">

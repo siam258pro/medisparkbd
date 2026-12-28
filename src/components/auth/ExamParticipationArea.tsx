@@ -110,7 +110,7 @@ function PreparingExamScreen() {
       role="status"
       aria-live="polite"
     >
-      <div className="w-full max-w-md rounded-2xl border border-ink/10 bg-dark-900 p-8 text-center shadow-lg shadow-black/20 sm:p-10">
+      <div className="w-full max-w-md rounded-2xl border border-ink/10 bg-dark-900 p-8 text-center shadow-sm sm:p-10">
         <MediSparkLoader size="medium" label="Preparing your exam question..." withBranding={false} />
         <p className="mt-3 text-sm leading-relaxed text-neutral-400">
           আপনার পরীক্ষার প্রশ্ন প্রস্তুত করা হচ্ছে। অনুগ্রহ করে কিছুক্ষণ অপেক্ষা করুন।
@@ -1121,7 +1121,7 @@ export default function ExamParticipationArea({
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 href="/dashboard/exam-result"
-                className="rounded-xl bg-primary-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98]"
+                className="rounded-xl bg-primary-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
               >
                 Go to Dashboard
               </Link>
@@ -1363,7 +1363,7 @@ export default function ExamParticipationArea({
           <button
             type="button"
             onClick={() => void openAnswerScript()}
-            className="w-full rounded-xl bg-primary-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-500 active:scale-[0.98] sm:w-auto"
+            className="w-full rounded-xl bg-primary-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-500 active:scale-[0.98] sm:w-auto"
           >
             View Question Paper Details
           </button>
@@ -1486,7 +1486,7 @@ export default function ExamParticipationArea({
           disabled={beginning || !(questionVersion ?? versionFromUrl)}
           onClick={() => void beginExam()}
           title={!(questionVersion ?? versionFromUrl) ? "Select a Question Version first" : undefined}
-          className="mt-6 w-full rounded-xl bg-primary-600 px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-6 w-full rounded-xl bg-primary-600 px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {beginning ? "Starting…" : "I Understand & Start Exam"}
         </button>

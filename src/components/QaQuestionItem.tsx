@@ -39,7 +39,7 @@ export default function QaQuestionItem({
   question: QaQuestion;
 }) {
   return (
-    <article className="rounded-2xl border border-ink/10 bg-dark-900 p-6 shadow-lg shadow-black/20 transition hover:border-primary-600/50 hover:shadow-primary-900/20">
+    <article className="rounded-2xl border border-ink/10 bg-dark-900 p-6 shadow-sm transition hover:border-primary-500/40">
       <div className="flex items-center gap-3">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-ink/10 bg-dark-800">
           <Image

@@ -89,7 +89,7 @@ export default function CourseSubjectsPage({ params }: { params: Promise<{ slug:
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <h1 className="mt-3 break-words text-2xl font-extrabold capitalize text-[#0b1e3a] admin-dark:text-white">
+      <h1 className="mt-3 break-words text-2xl font-extrabold capitalize text-[#111113] admin-dark:text-white">
         {courseName}
       </h1>
       <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
@@ -101,12 +101,12 @@ export default function CourseSubjectsPage({ params }: { params: Promise<{ slug:
           <Link
             key={format.key}
             href={format.key === "topic-wise" ? `${base}/topic-wise` : `${base}/${format.key}`}
-            className="group flex min-h-[130px] flex-col items-center justify-center gap-2 rounded-2xl border border-[#dbeafe] bg-white p-6 text-center shadow-sm shadow-[#0b1e3a]/5 transition hover:-translate-y-0.5 hover:border-primary-600/60 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]"
+            className="group flex min-h-[130px] flex-col items-center justify-center gap-2 rounded-2xl border border-[#eaeaea] bg-white p-6 text-center shadow-sm shadow-[#111113]/5 transition hover:-translate-y-0.5 hover:border-primary-600/60 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]"
           >
             <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-600/15 text-sm font-black text-primary-400 transition group-hover:bg-primary-600 group-hover:text-white">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span className="text-base font-extrabold text-[#0b1e3a] group-hover:text-[#1a3a78] admin-dark:text-white">
+            <span className="text-base font-extrabold text-[#111113] group-hover:text-[#c8102e] admin-dark:text-white">
               {format.title}
             </span>
             <span className="text-xs text-slate-500 admin-dark:text-slate-400">{format.subtitle}</span>
@@ -118,7 +118,7 @@ export default function CourseSubjectsPage({ params }: { params: Promise<{ slug:
           </Link>
         ))}
       </div>
-      <p className="mt-6 rounded-xl border border-dashed border-[#bfdbfe] bg-[#f8fbff]/70 px-4 py-3 text-center text-xs text-slate-500 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]/60">
+      <p className="mt-6 rounded-xl border border-dashed border-[#dcdce1] bg-[#fafafa]/70 px-4 py-3 text-center text-xs text-slate-500 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]/60">
         Topic-wise Exam → Subject → Exam/Content · Paper Final, Subject Final and Final Model Test → Exam/Content directly. Content added here appears on the Live Website in the matching location.
       </p>
     </section>

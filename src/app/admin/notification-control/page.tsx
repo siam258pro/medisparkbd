@@ -34,7 +34,7 @@ const CARDS = [
 export default function NotificationControlHub() {
   return (
     <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-      <h1 className="text-2xl font-extrabold text-[#0b1e3a] admin-dark:text-white">
+      <h1 className="text-2xl font-extrabold text-[#111113] admin-dark:text-white">
         Notification Control
       </h1>
       <p className="mt-1 text-sm text-slate-500 admin-dark:text-slate-400">
@@ -47,9 +47,9 @@ export default function NotificationControlHub() {
           <Link
             key={card.href}
             href={card.href}
-            className="group rounded-2xl border border-ink/10 bg-white p-5 transition admin-dark:bg-[#112544] hover:-translate-y-0.5 hover:border-primary-500/50 hover:shadow-lg"
+            className="group rounded-2xl border border-ink/10 bg-white p-5 transition admin-dark:bg-[#141416] hover:-translate-y-0.5 hover:border-primary-500/50 hover:shadow-lg"
           >
-            <p className="text-base font-extrabold text-[#0b1e3a] admin-dark:text-white group-hover:text-primary-700 admin-dark:group-hover:text-primary-300">
+            <p className="text-base font-extrabold text-[#111113] admin-dark:text-white group-hover:text-primary-700 admin-dark:group-hover:text-primary-300">
               {card.title}
             </p>
             <p className="mt-2 text-xs leading-relaxed text-slate-500 admin-dark:text-slate-400">

@@ -110,7 +110,7 @@ function Flow4ExamContent({ slug }: { slug: string }) {
               const link = getFlow4ExamLink(content);
               const linkClass = "rounded-xl bg-violet-600 px-4 py-2 text-xs font-bold text-white hover:bg-violet-700";
               return (
-                <li key={content.id} className="flex items-center gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-lg shadow-black/20">
+                <li key={content.id} className="flex items-center gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-sm">
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-bold text-heading">{content.title}</span>
                     <span className="text-xs text-neutral-500">{content.contentType}{content.durationMinutes > 0 ? ` · ${content.durationMinutes} min` : ""}</span>

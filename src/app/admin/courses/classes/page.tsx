@@ -144,12 +144,12 @@ export default function ClassesPage() {
   const chapterLabel = (id: string) => chapters.find((chapter) => chapter.id === id)?.name ?? id;
 
   const iconButton =
-    "flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 text-slate-500 transition hover:border-[#93c5fd] hover:text-[#1a3a78] admin-dark:border-zinc-700 admin-dark:text-slate-400 disabled:cursor-not-allowed disabled:opacity-30";
+    "flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 text-slate-500 transition hover:border-[#f4a3ae] hover:text-[#c8102e] admin-dark:border-zinc-700 admin-dark:text-slate-400 disabled:cursor-not-allowed disabled:opacity-30";
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
       <header>
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">Classes</h2>
+        <h2 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">Classes</h2>
         <p className="mt-1.5 text-sm text-slate-500 admin-dark:text-slate-400">
           Video classes under each chapter. Add, edit, reorder and delete.
         </p>
@@ -214,7 +214,7 @@ export default function ClassesPage() {
                       setEditingId(null);
                       setForm({ chapterId: "", title: "", videoUrl: "", noteUrl: "", durationMinutes: "0", isFree: false });
                     }}
-                    className="rounded-xl border border-neutral-200 px-4 py-2.5 text-sm font-semibold text-zinc-600 transition hover:border-[#93c5fd] admin-dark:border-zinc-700 admin-dark:text-zinc-300">
+                    className="rounded-xl border border-neutral-200 px-4 py-2.5 text-sm font-semibold text-zinc-600 transition hover:border-[#f4a3ae] admin-dark:border-zinc-700 admin-dark:text-zinc-300">
                     Cancel
                   </button>
                 )}
@@ -228,9 +228,9 @@ export default function ClassesPage() {
 
         <ul className="mt-5 space-y-2">
           {(classes ?? []).map((item, index) => (
-            <li key={item.id} className="flex items-center gap-3 rounded-xl bg-[#f8fbff] px-4 py-2.5 admin-dark:bg-[#132a4f]/60">
+            <li key={item.id} className="flex items-center gap-3 rounded-xl bg-[#fafafa] px-4 py-2.5 admin-dark:bg-[#1f1f23]/60">
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold text-[#0b1e3a] admin-dark:text-zinc-100">
+                <span className="block truncate text-sm font-semibold text-[#111113] admin-dark:text-zinc-100">
                   {index + 1}. {item.title}{item.isFree ? " · Free" : ""}
                 </span>
                 <span className="block truncate text-xs text-slate-500">

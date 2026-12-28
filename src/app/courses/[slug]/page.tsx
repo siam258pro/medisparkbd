@@ -66,11 +66,11 @@ export default async function CourseDetailsPage({
 
   return (
     <main className="flex-1 bg-dark-950">
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         {/* ── Course Card (student-facing card view) ── */}
-        <div className="mt-6 overflow-hidden rounded-2xl border border-ink/10 bg-dark-900 shadow-lg shadow-black/20">
+        <div className="mt-2 overflow-hidden rounded-3xl border border-ink/10 bg-dark-900 shadow-sm">
           {/* Banner with category (top-left) + batch (top-right) overlays */}
-          <div className="relative aspect-[16/10] overflow-hidden">
+          <div className="relative aspect-[16/10] max-h-[460px] w-full overflow-hidden">
             {course.image ? (
               <Image
                 src={course.image}
@@ -83,12 +83,12 @@ export default async function CourseDetailsPage({
             ) : null}
             <div className="absolute inset-0 bg-gradient-to-t from-dark-950/70 via-dark-950/10 to-dark-950/30" />
             {course.category && (
-              <span className="absolute left-4 top-4 max-w-[55%] truncate rounded-lg border border-primary-500/40 bg-dark-950/80 px-3 py-1.5 text-xs font-bold text-primary-400 backdrop-blur">
+              <span className="absolute left-4 top-4 max-w-[55%] truncate rounded-full border border-primary-500/30 bg-dark-950/75 px-3 py-1.5 text-xs font-semibold text-primary-400 backdrop-blur">
                 {course.category}
               </span>
             )}
             {batchLabel && (
-              <span className="absolute right-4 top-4 rounded-lg border border-ink/15 bg-dark-950/80 px-3 py-1.5 text-xs font-bold text-neutral-300 backdrop-blur">
+              <span className="absolute right-4 top-4 rounded-full border border-ink/10 bg-dark-950/75 px-3 py-1.5 text-xs font-semibold text-neutral-300 backdrop-blur">
                 {batchLabel}
               </span>
             )}
@@ -96,7 +96,7 @@ export default async function CourseDetailsPage({
 
           <div className="p-6 sm:p-8">
             {/* Course Name */}
-            <h1 className="text-2xl font-extrabold text-heading">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-heading sm:text-3xl">
               {course.name}
             </h1>
 
@@ -104,7 +104,7 @@ export default async function CourseDetailsPage({
             {(course.totalClasses !== undefined || course.totalExams !== undefined) && (
               <div className="mt-4 grid grid-cols-2 gap-3 sm:w-1/2">
                 <div className="rounded-xl border border-ink/10 bg-ink/5 px-4 py-3 text-center">
-                  <p className="text-lg font-extrabold text-heading">
+                  <p className="font-display text-lg font-bold text-heading">
                     {course.totalClasses ?? "—"}
                   </p>
                   <p className="text-xs font-bold uppercase tracking-wide text-neutral-500">
@@ -112,7 +112,7 @@ export default async function CourseDetailsPage({
                   </p>
                 </div>
                 <div className="rounded-xl border border-ink/10 bg-ink/5 px-4 py-3 text-center">
-                  <p className="text-lg font-extrabold text-heading">
+                  <p className="font-display text-lg font-bold text-heading">
                     {course.totalExams ?? "—"}
                   </p>
                   <p className="text-xs font-bold uppercase tracking-wide text-neutral-500">
@@ -134,7 +134,7 @@ export default async function CourseDetailsPage({
 
             {/* Fee */}
             <div className="mt-4 flex items-center gap-3">
-              <p className="text-3xl font-extrabold text-primary-500">
+              <p className="font-display text-3xl font-bold text-primary-500">
                 {formatFee(payableFee)}
               </p>
               {discounted && (
@@ -142,7 +142,7 @@ export default async function CourseDetailsPage({
                   <span className="text-sm font-semibold text-neutral-500 line-through">
                     {formatFee(course.fee)}
                   </span>
-                  <span className="rounded-lg bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-400">
+                  <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-400">
                     Save {formatFee(course.fee - payableFee)}
                   </span>
                 </>
@@ -171,14 +171,14 @@ export default async function CourseDetailsPage({
             <p className="text-xs font-bold uppercase tracking-widest text-primary-500">
               Course Features
             </p>
-            <h2 className="mt-2 text-2xl font-extrabold text-heading">
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-heading">
               What&apos;s Included
             </h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {course.features.map((feature) => (
                 <div
                   key={feature}
-                  className="flex items-start gap-3 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-lg shadow-black/20"
+                  className="flex items-start gap-3 rounded-2xl border border-ink/10 bg-dark-900 p-4 shadow-sm"
                 >
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-600/15 text-primary-500">
                     <svg
@@ -208,7 +208,7 @@ export default async function CourseDetailsPage({
             <p className="text-xs font-bold uppercase tracking-widest text-primary-500">
               Course Description
             </p>
-            <h2 className="mt-2 text-2xl font-extrabold text-heading">
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-heading">
               About This Course
             </h2>
             <p className="mt-4 max-w-3xl text-sm leading-relaxed text-neutral-400">
@@ -223,14 +223,14 @@ export default async function CourseDetailsPage({
             <p className="text-xs font-bold uppercase tracking-widest text-primary-500">
               Course Mentors
             </p>
-            <h2 className="mt-2 text-2xl font-extrabold text-heading">
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-heading">
               Meet Your Mentors
             </h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {assignedMentors.map((mentor) => (
                 <div
                   key={mentor.id}
-                  className="flex items-start gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-5 shadow-lg shadow-black/20"
+                  className="flex items-start gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-5 shadow-sm"
                 >
                   <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-ink/10 bg-dark-800">
                     {mentor.photoUrl ? (
@@ -267,7 +267,7 @@ export default async function CourseDetailsPage({
               {legacyTeachers.map((teacher, idx) => (
                 <div
                   key={`${teacher.name}-${idx}`}
-                  className="flex items-start gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-5 shadow-lg shadow-black/20"
+                  className="flex items-start gap-4 rounded-2xl border border-ink/10 bg-dark-900 p-5 shadow-sm"
                 >
                   <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-ink/10 bg-dark-800">
                     {teacher.photoUrl ? (

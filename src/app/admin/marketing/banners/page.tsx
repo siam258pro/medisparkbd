@@ -263,18 +263,18 @@ export default function PromotionalBannersPage() {
   }
 
   const inputClass =
-    "mt-1 w-full rounded-xl border border-neutral-200 bg-[#f8fbff] px-3 py-2 text-sm text-[#0b1e3a] outline-none transition placeholder:text-slate-400 focus:border-[#2f6bce]/60 focus:bg-white admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-zinc-100";
+    "mt-1 w-full rounded-xl border border-neutral-200 bg-[#fafafa] px-3 py-2 text-sm text-[#111113] outline-none transition placeholder:text-slate-400 focus:border-[#c8102e]/60 focus:bg-white admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-zinc-100";
   const labelClass =
     "block text-xs font-semibold uppercase tracking-wider text-slate-500 admin-dark:text-slate-400";
   const iconButtonClass =
-    "flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 text-slate-500 transition hover:border-[#93c5fd] hover:text-[#1a3a78] disabled:cursor-not-allowed disabled:opacity-30 admin-dark:border-zinc-700 admin-dark:text-slate-400";
+    "flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 text-slate-500 transition hover:border-[#f4a3ae] hover:text-[#c8102e] disabled:cursor-not-allowed disabled:opacity-30 admin-dark:border-zinc-700 admin-dark:text-slate-400";
   const cardClass =
-    "rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 shadow-sm transition-colors duration-300 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]";
+    "rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 shadow-sm transition-colors duration-300 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]";
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
       <header>
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">
+        <h2 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">
           Promotional Banners
         </h2>
         <p className="mt-1.5 text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">
@@ -375,7 +375,7 @@ export default function PromotionalBannersPage() {
         {banners?.map((banner, index) => (
           <li key={banner.id} className={`${cardClass} p-4`}>
             <div className="flex flex-wrap items-center gap-3">
-              <span className="relative h-12 w-24 shrink-0 overflow-hidden rounded-lg border border-neutral-200 bg-[#f1f5f9] admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547]">
+              <span className="relative h-12 w-24 shrink-0 overflow-hidden rounded-lg border border-neutral-200 bg-[#f6f6f8] admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a]">
                 <Image
                   src={banner.url}
                   alt={banner.title || "Banner"}
@@ -492,7 +492,7 @@ export default function PromotionalBannersPage() {
                 <button
                   type="button"
                   onClick={() => handleSaveBanner(banner)}
-                  className="ml-auto self-start rounded-xl border border-neutral-200 px-4 py-2 text-xs font-bold text-zinc-600 transition hover:border-[#93c5fd] hover:text-[#1a3a78] admin-dark:border-zinc-700 admin-dark:text-zinc-300"
+                  className="ml-auto self-start rounded-xl border border-neutral-200 px-4 py-2 text-xs font-bold text-zinc-600 transition hover:border-[#f4a3ae] hover:text-[#c8102e] admin-dark:border-zinc-700 admin-dark:text-zinc-300"
                 >
                   Save Changes
                 </button>

@@ -16,7 +16,7 @@ export default function GlobalError({
 
   return (
     <main className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center">
-      <h1 className="text-2xl font-extrabold text-heading">
+      <h1 className="font-display text-2xl font-bold tracking-tight text-heading sm:text-3xl">
         Something went wrong
       </h1>
       <p className="mt-2 max-w-md text-sm text-neutral-400">
@@ -26,7 +26,7 @@ export default function GlobalError({
       <button
         type="button"
         onClick={reset}
-        className="mt-6 rounded-xl bg-primary-600 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-primary-900/40 transition hover:bg-primary-700"
+        className="ms-btn-primary mt-6"
       >
         Try again
       </button>

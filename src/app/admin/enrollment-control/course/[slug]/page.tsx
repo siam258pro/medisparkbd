@@ -130,7 +130,7 @@ export default function CourseApplicationsPage({
 
   return (
     <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-      <h1 className="mt-3 break-words text-2xl font-extrabold capitalize text-[#0b1e3a] admin-dark:text-white">
+      <h1 className="mt-3 break-words text-2xl font-extrabold capitalize text-[#111113] admin-dark:text-white">
         Applications
       </h1>
       <p className="mt-1 text-sm text-slate-500 admin-dark:text-slate-400">
@@ -149,7 +149,7 @@ export default function CourseApplicationsPage({
             className={`rounded-xl border px-4 py-2 text-sm font-semibold transition ${
               filter === value
                 ? "border-primary-500/60 bg-primary-600/15 text-primary-700 admin-dark:text-primary-300"
-                : "border-ink/15 bg-ink/5 text-slate-600 hover:border-primary-500/50 hover:text-[#1a3a78] admin-dark:text-slate-300 admin-dark:hover:text-white"
+                : "border-ink/15 bg-ink/5 text-slate-600 hover:border-primary-500/50 hover:text-[#c8102e] admin-dark:text-slate-300 admin-dark:hover:text-white"
             }`}
           >
             {value === "pending" ? "Pending Applications" : "All Applications"}
@@ -168,7 +168,7 @@ export default function CourseApplicationsPage({
         <AccessLoading label="Loading applicants…" />
       ) : applications.length === 0 ? (
         <div className="mt-6 rounded-xl border border-dashed border-ink/15 px-4 py-10 text-center">
-          <p className="text-sm font-semibold text-[#0b1e3a] admin-dark:text-white">
+          <p className="text-sm font-semibold text-[#111113] admin-dark:text-white">
             No {filter === "pending" ? "pending " : ""}applications
           </p>
           <p className="mx-auto mt-1 max-w-sm text-xs text-slate-500 admin-dark:text-slate-400">
@@ -182,7 +182,7 @@ export default function CourseApplicationsPage({
           {applications.map((application) => (
             <li
               key={application.id}
-              className="rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-5 shadow-lg shadow-black/20"
+              className="rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-5 shadow-lg shadow-black/20"
             >
               <div className="flex flex-wrap items-start gap-3">
                 <span
@@ -192,7 +192,7 @@ export default function CourseApplicationsPage({
                   👨‍🎓
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold text-[#0b1e3a] admin-dark:text-white">
+                  <p className="truncate text-sm font-bold text-[#111113] admin-dark:text-white">
                     {application.studentName || application.studentUid}
                   </p>
                   <p className="truncate text-[11px] text-slate-500 admin-dark:text-slate-400">
@@ -223,12 +223,12 @@ export default function CourseApplicationsPage({
                 (application.paymentAmount !== null &&
                   application.paymentAmount !== undefined) ||
                 application.paymentSender) && (
-                <dl className="mt-4 grid grid-cols-1 gap-2 rounded-xl border border-ink/10 bg-[#f1f5f9] admin-dark:bg-[#0a162e]/60 p-3 text-xs sm:grid-cols-4">
+                <dl className="mt-4 grid grid-cols-1 gap-2 rounded-xl border border-ink/10 bg-[#f6f6f8] admin-dark:bg-[#09090b]/60 p-3 text-xs sm:grid-cols-4">
                   <div className="min-w-0">
                     <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-500 admin-dark:text-slate-400">
                       Payment Method
                     </dt>
-                    <dd className="mt-0.5 truncate font-semibold text-[#0b1e3a] admin-dark:text-white">
+                    <dd className="mt-0.5 truncate font-semibold text-[#111113] admin-dark:text-white">
                       {application.paymentMethod === "bkash"
                         ? "bKash"
                         : application.paymentMethod === "nagad"
@@ -240,7 +240,7 @@ export default function CourseApplicationsPage({
                     <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-500 admin-dark:text-slate-400">
                       Transaction ID
                     </dt>
-                    <dd className="mt-0.5 truncate font-mono font-semibold text-[#0b1e3a] admin-dark:text-white">
+                    <dd className="mt-0.5 truncate font-mono font-semibold text-[#111113] admin-dark:text-white">
                       {application.paymentTransactionId || "—"}
                     </dd>
                   </div>
@@ -248,7 +248,7 @@ export default function CourseApplicationsPage({
                     <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-500 admin-dark:text-slate-400">
                       Paid Amount
                     </dt>
-                    <dd className="mt-0.5 truncate font-mono font-semibold text-[#0b1e3a] admin-dark:text-white">
+                    <dd className="mt-0.5 truncate font-mono font-semibold text-[#111113] admin-dark:text-white">
                       {application.paymentAmount != null
                         ? `৳ ${application.paymentAmount}`
                         : "—"}
@@ -258,7 +258,7 @@ export default function CourseApplicationsPage({
                     <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-500 admin-dark:text-slate-400">
                       Sender Mobile
                     </dt>
-                    <dd className="mt-0.5 truncate font-mono font-semibold text-[#0b1e3a] admin-dark:text-white">
+                    <dd className="mt-0.5 truncate font-mono font-semibold text-[#111113] admin-dark:text-white">
                       {application.paymentSender || "—"}
                     </dd>
                   </div>
@@ -314,10 +314,10 @@ export default function CourseApplicationsPage({
           aria-label="Confirm rejection"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
         >
-          <div className="w-full max-w-sm rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544] p-6 shadow-2xl">
-            <h2 className="text-lg font-bold text-[#0b1e3a] admin-dark:text-white">Reject this application?</h2>
+          <div className="w-full max-w-sm rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6 shadow-2xl">
+            <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Reject this application?</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">
-              <span className="font-bold text-[#0b1e3a] admin-dark:text-white">
+              <span className="font-bold text-[#111113] admin-dark:text-white">
                 {rejectTarget.studentName || rejectTarget.studentUid}
               </span>{" "}
               will be rejected for{" "}
@@ -332,7 +332,7 @@ export default function CourseApplicationsPage({
                 type="button"
                 onClick={() => setRejectTarget(null)}
                 disabled={busyId === rejectTarget.id}
-                className="rounded-xl border border-ink/20 px-5 py-2.5 text-sm font-bold text-slate-600 transition hover:border-ink/40 hover:text-[#0b1e3a] disabled:opacity-50 admin-dark:text-slate-300 admin-dark:hover:text-white"
+                className="rounded-xl border border-ink/20 px-5 py-2.5 text-sm font-bold text-slate-600 transition hover:border-ink/40 hover:text-[#111113] disabled:opacity-50 admin-dark:text-slate-300 admin-dark:hover:text-white"
               >
                 Cancel
               </button>

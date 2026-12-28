@@ -82,7 +82,7 @@ export default function JerseyGallery({
       className="relative scroll-mt-24 overflow-hidden border-t border-ink/5 bg-dark-950"
     >
       <div className="pointer-events-none absolute left-1/2 top-24 h-80 w-80 -translate-x-1/2 rounded-full bg-primary-600/10 blur-3xl" />
-      <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+      <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <SectionHeading icon={ShirtIcon}>Premium Jersey of MediSpark</SectionHeading>
 
         {/* Premium showcase — single outer frame → full jersey image. */}
@@ -92,7 +92,7 @@ export default function JerseyGallery({
               role="region"
               aria-roledescription="carousel"
               aria-label="Jersey of MediSpark gallery"
-              className="relative select-none overflow-hidden rounded-3xl border border-ink/10 bg-dark-900 shadow-lg shadow-black/20"
+              className="relative select-none overflow-hidden rounded-3xl border border-ink/10 bg-dark-900 shadow-sm"
             onMouseEnter={() => hasMultiple && setPaused(true)}
             onMouseLeave={() => hasMultiple && setPaused(false)}
             onFocus={() => hasMultiple && setPaused(true)}
@@ -185,7 +185,7 @@ export default function JerseyGallery({
                   pauseTemporarily();
                 }}
                 aria-label="Previous jersey"
-                className="absolute left-0 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-ink/10 bg-dark-950/90 text-heading shadow-md shadow-black/30 backdrop-blur transition hover:border-primary-600/60 hover:text-primary-400 sm:h-9 sm:w-9"
+                className="absolute left-0 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-ink/10 bg-dark-950/90 text-heading shadow-md shadow-black/30 backdrop-blur transition hover:border-primary-500/40 hover:text-primary-400 sm:h-9 sm:w-9"
               >
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
                   <path d="M15 18l-6-6 6-6" />
@@ -198,7 +198,7 @@ export default function JerseyGallery({
                   pauseTemporarily();
                 }}
                 aria-label="Next jersey"
-                className="absolute right-0 top-1/2 flex h-8 w-8 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-ink/10 bg-dark-950/90 text-heading shadow-md shadow-black/30 backdrop-blur transition hover:border-primary-600/60 hover:text-primary-400 sm:h-9 sm:w-9"
+                className="absolute right-0 top-1/2 flex h-8 w-8 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-ink/10 bg-dark-950/90 text-heading shadow-md shadow-black/30 backdrop-blur transition hover:border-primary-500/40 hover:text-primary-400 sm:h-9 sm:w-9"
               >
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
                   <path d="M9 6l6 6-6 6" />
@@ -269,7 +269,7 @@ export default function JerseyGallery({
             type="button"
             onClick={() => setLightboxOpen(false)}
             aria-label="Close jersey view"
-            className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 bg-dark-900/80 text-heading transition hover:border-primary-600/60 hover:text-primary-400"
+            className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 bg-dark-900/80 text-heading transition hover:border-primary-500/40 hover:text-primary-400"
           >
             <svg
               className="h-5 w-5"

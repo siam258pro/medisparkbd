@@ -51,11 +51,11 @@ const PLATFORM_LABEL: Record<SocialPlatformKey, string> = {
 };
 
 const cardClass =
-  "rounded-2xl border border-[#dbeafe] bg-white shadow-sm shadow-[#0b1e3a]/5 p-5 sm:p-6 admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]";
+  "rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 p-5 sm:p-6 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]";
 const cardTitleClass =
-  "text-lg font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white";
+  "text-lg font-extrabold tracking-tight text-[#111113] admin-dark:text-white";
 const inputClass =
-  "w-full rounded-xl border border-neutral-200 bg-[#f8fbff] px-3.5 py-2.5 text-sm text-[#0b1e3a] outline-none transition placeholder:text-slate-400 focus:border-[#2f6bce]/60 focus:bg-white admin-dark:border-[#1e3a65] admin-dark:bg-[#0f2547] admin-dark:text-zinc-100 admin-dark:focus:bg-[#112544]";
+  "w-full rounded-xl border border-neutral-200 bg-[#fafafa] px-3.5 py-2.5 text-sm text-[#111113] outline-none transition placeholder:text-slate-400 focus:border-[#c8102e]/60 focus:bg-white admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a] admin-dark:text-zinc-100 admin-dark:focus:bg-[#141416]";
 const labelClass =
   "block text-[11px] font-bold uppercase tracking-wider text-slate-500 admin-dark:text-slate-400";
 
@@ -462,7 +462,7 @@ export default function WebsiteInformationPage() {
   return (
     <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
       <header>
-        <h1 className="text-2xl font-extrabold tracking-tight text-[#0b1e3a] admin-dark:text-white">
+        <h1 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">
           Website Information
         </h1>
         <p className="mt-1.5 text-sm leading-relaxed text-slate-500 admin-dark:text-slate-400">
@@ -513,7 +513,7 @@ export default function WebsiteInformationPage() {
           ).map(({ mode, label, ref, value }) => (
             <div
               key={mode}
-              className="rounded-xl border border-[#dbeafe] p-3.5 admin-dark:border-[#1e3a65]"
+              className="rounded-xl border border-[#eaeaea] p-3.5 admin-dark:border-[#2a2a2f]"
             >
               <label className={labelClass}>{label}</label>
               <div
@@ -521,7 +521,7 @@ export default function WebsiteInformationPage() {
                 style={{
                   backgroundColor: "#ffffff",
                   backgroundImage:
-                    "linear-gradient(45deg, #e2e8f0 25%, transparent 25%), linear-gradient(-45deg, #e2e8f0 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e2e8f0 75%), linear-gradient(-45deg, transparent 75%, #e2e8f0 75%)",
+                    "linear-gradient(45deg, #e4e4e7 25%, transparent 25%), linear-gradient(-45deg, #e4e4e7 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e4e4e7 75%), linear-gradient(-45deg, transparent 75%, #e4e4e7 75%)",
                   backgroundSize: "16px 16px",
                   backgroundPosition: "0 0, 0 8px, 8px -8px, -8px 0px",
                 }}
@@ -548,13 +548,13 @@ export default function WebsiteInformationPage() {
                   if (file) void uploadLogo(file, mode);
                 }}
                 disabled={uploading !== null}
-                className="mt-2 w-full cursor-pointer rounded-lg border border-ink/15 bg-[#f8fbff] px-2 py-1.5 text-[11px] text-slate-600 outline-none file:mr-2 file:rounded-md file:border-0 file:bg-primary-600 file:px-2.5 file:py-1 file:text-[10px] file:font-bold file:text-white disabled:opacity-60 admin-dark:bg-[#0f2547] admin-dark:text-slate-300"
+                className="mt-2 w-full cursor-pointer rounded-lg border border-ink/15 bg-[#fafafa] px-2 py-1.5 text-[11px] text-slate-600 outline-none file:mr-2 file:rounded-md file:border-0 file:bg-primary-600 file:px-2.5 file:py-1 file:text-[10px] file:font-bold file:text-white disabled:opacity-60 admin-dark:bg-[#17171a] admin-dark:text-slate-300"
               />
             </div>
           ))}
 
           {/* Favicon */}
-          <div className="rounded-xl border border-[#dbeafe] p-3.5 admin-dark:border-[#1e3a65]">
+          <div className="rounded-xl border border-[#eaeaea] p-3.5 admin-dark:border-[#2a2a2f]">
             <label className={labelClass}>Favicon</label>
             <div className="mt-2 flex h-16 items-center justify-center overflow-hidden rounded-lg border border-ink/10 bg-white">
               {faviconUrl ? (
@@ -579,7 +579,7 @@ export default function WebsiteInformationPage() {
                 if (file) void uploadFavicon(file);
               }}
               disabled={uploading !== null}
-              className="mt-2 w-full cursor-pointer rounded-lg border border-ink/15 bg-[#f8fbff] px-2 py-1.5 text-[11px] text-neutral-300 outline-none file:mr-2 file:rounded-md file:border-0 file:bg-primary-600 file:px-2.5 file:py-1 file:text-[10px] file:font-bold file:text-white disabled:opacity-60 admin-dark:bg-[#0f2547]"
+              className="mt-2 w-full cursor-pointer rounded-lg border border-ink/15 bg-[#fafafa] px-2 py-1.5 text-[11px] text-neutral-300 outline-none file:mr-2 file:rounded-md file:border-0 file:bg-primary-600 file:px-2.5 file:py-1 file:text-[10px] file:font-bold file:text-white disabled:opacity-60 admin-dark:bg-[#17171a]"
             />
             {faviconName && (
               <div className="mt-1.5 flex items-center justify-between gap-2">
@@ -650,7 +650,7 @@ export default function WebsiteInformationPage() {
             return (
               <li
                 key={link.key}
-                className={`rounded-xl border border-[#dbeafe] p-4 admin-dark:border-[#1e3a65] ${
+                className={`rounded-xl border border-[#eaeaea] p-4 admin-dark:border-[#2a2a2f] ${
                   link.isActive ? "" : "opacity-60"
                 }`}
               >
@@ -664,7 +664,7 @@ export default function WebsiteInformationPage() {
                       link.label.charAt(0)
                     )}
                   </span>
-                  <h3 className="min-w-0 flex-1 truncate text-sm font-extrabold text-[#0b1e3a] admin-dark:text-zinc-100">
+                  <h3 className="min-w-0 flex-1 truncate text-sm font-extrabold text-[#111113] admin-dark:text-zinc-100">
                     {link.label}
                   </h3>
                   <button
@@ -740,7 +740,7 @@ export default function WebsiteInformationPage() {
           <div>
             <label className={labelClass}>Social Share Image</label>
             <div className="mt-2 flex flex-wrap items-start gap-3">
-              <div className="flex h-28 w-40 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-ink/10 bg-ink/5 admin-dark:bg-[#0a162e]">
+              <div className="flex h-28 w-40 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-ink/10 bg-ink/5 admin-dark:bg-[#09090b]">
                 {ogImageUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -764,7 +764,7 @@ export default function WebsiteInformationPage() {
                     if (file) void uploadOgImage(file);
                   }}
                   disabled={uploading !== null}
-                  className="w-full cursor-pointer rounded-xl border border-ink/15 bg-[#f8fbff] px-3 py-2.5 text-xs text-slate-600 outline-none file:mr-3 file:rounded-lg file:border-0 file:bg-primary-600 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white disabled:opacity-60 admin-dark:bg-[#0f2547] admin-dark:text-slate-300"
+                  className="w-full cursor-pointer rounded-xl border border-ink/15 bg-[#fafafa] px-3 py-2.5 text-xs text-slate-600 outline-none file:mr-3 file:rounded-lg file:border-0 file:bg-primary-600 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white disabled:opacity-60 admin-dark:bg-[#17171a] admin-dark:text-slate-300"
                 />
                 <p className="mt-1.5 text-[11px] text-slate-500 admin-dark:text-slate-400">
                   Preview shown when the website is shared on social media.
@@ -808,7 +808,7 @@ export default function WebsiteInformationPage() {
       </section>
 
       {/* ── Save Changes ────────────────────────────────────────────────── */}
-      <div className="sticky bottom-4 z-10 mt-8 flex items-center justify-end gap-3 rounded-2xl border border-[#dbeafe] bg-white/90 p-4 shadow-lg shadow-[#0b1e3a]/10 backdrop-blur admin-dark:border-[#1e3a65] admin-dark:bg-[#112544]/90">
+      <div className="sticky bottom-4 z-10 mt-8 flex items-center justify-end gap-3 rounded-2xl border border-[#eaeaea] bg-white/90 p-4 shadow-lg shadow-[#111113]/10 backdrop-blur admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]/90">
         {uploading && (
           <p className="mr-auto text-xs font-semibold text-primary-500 admin-dark:text-primary-400">
             Uploading… {uploading}
