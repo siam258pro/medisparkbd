@@ -8,6 +8,12 @@ import {
   MAX_FAVICON_FILE_SIZE,
 } from "@/lib/website-settings-constants";
 import { AccessLoading, AccessMessage } from "@/components/auth/AccessGuard";
+import {
+  DEFAULT_FAVICON_PATHS,
+  faviconAssetUrl,
+  faviconVariantUrl,
+  type FaviconVariant,
+} from "@/lib/favicon-versions";
 
 type Notice = { kind: "success" | "error"; text: string };
 
@@ -20,22 +26,54 @@ function cacheBustedFavicon(url: string, version: number | null): string {
   return url.includes("?") ? `${url}&v=${v}` : `${url}?v=${v}`;
 }
 
-/** Keeps the browser tab icon in sync with the latest favicon. */
-export function applyFaviconToHead(url: string | null) {
+/** Keeps the browser tab icon + apple touch icon in sync with the latest favicon. */
+export function applyFaviconToHead(
+  url: string | null,
+  version?: number | null,
+) {
   if (typeof document === "undefined") return;
   const head = document.head;
-  let link = head.querySelector<HTMLLinkElement>('link[rel="icon"]');
+  head
+    .querySelectorAll(
+      'link[rel="icon"], link[rel="apple-touch-icon"], link[rel="shortcut icon"]',
+    )
+    .forEach((node) => node.remove());
+
+  const add = (
+    rel: string,
+    href: string,
+    attrs: Record<string, string> = {},
+  ) => {
+    const link = document.createElement("link");
+    link.rel = rel;
+    link.href = href;
+    for (const [key, value] of Object.entries(attrs)) {
+      link.setAttribute(key, value);
+    }
+    head.appendChild(link);
+  };
+
   if (!url) {
-    // Custom favicon removed — drop the override so the default applies.
-    link?.remove();
+    add("icon", DEFAULT_FAVICON_PATHS["favicon-ico"], { type: "image/x-icon" });
+    add("icon", "/icons/icon-192-v2.png", { type: "image/png", sizes: "192x192" });
+    add("icon", "/icons/icon-512-v2.png", { type: "image/png", sizes: "512x512" });
+    add("apple-touch-icon", "/icons/apple-touch-icon-v2.png", {
+      type: "image/png",
+      sizes: "180x180",
+    });
     return;
   }
-  if (!link) {
-    link = document.createElement("link");
-    link.rel = "icon";
-    head.appendChild(link);
-  }
-  link.href = url;
+
+  const v = version ?? Date.now();
+  const src = (variant: FaviconVariant) => faviconVariantUrl(variant, v);
+  add("icon", src("favicon-ico"), { type: "image/x-icon", sizes: "any" });
+  add("icon", src("favicon-32"), { type: "image/png", sizes: "32x32" });
+  add("icon", src("icon-192"), { type: "image/png", sizes: "192x192" });
+  add("icon", src("icon-512"), { type: "image/png", sizes: "512x512" });
+  add("apple-touch-icon", src("apple-touch"), {
+    type: "image/png",
+    sizes: "180x180",
+  });
 }
 
 export default function FaviconManager() {
@@ -148,7 +186,10 @@ export default function FaviconManager() {
       });
       const data = (await response.json()) as {
         error?: string;
-        settings?: { faviconUrl?: string | null };
+        settings?: {
+          faviconUrl?: string | null;
+          faviconUpdatedAt?: number | null;
+        };
       };
       if (!response.ok) {
         setNotice({
@@ -158,16 +199,22 @@ export default function FaviconManager() {
         return;
       }
       await refresh();
-      // Live update: swap the tab icon immediately with a fresh cache-bust.
-      applyFaviconToHead(
-        cacheBustedFavicon(data.settings?.faviconUrl ?? "", Date.now()),
-      );
+      // Live update: swap the tab icon + generated PWA icon URLs immediately.
+      const savedUrl = data.settings?.faviconUrl ?? null;
+      const savedVersion = data.settings?.faviconUpdatedAt ?? Date.now();
+      applyFaviconToHead(savedUrl, savedVersion);
+      // Ask the service worker to re-check so the manifest/icon update reaches
+      // the registration without waiting for the next scheduled poll.
+      void navigator.serviceWorker
+        ?.getRegistration?.()
+        .then((reg) => reg?.update?.())
+        .catch(() => undefined);
       setSelected(null);
       setPreviewUrl(null);
       if (fileInputRef.current) fileInputRef.current.value = "";
       setNotice({
         kind: "success",
-        text: "Favicon saved. It may take a moment to appear in the browser tab.",
+        text: "Favicon and PWA app icons saved. Reopen the installed app to refresh its Home Screen icon; if Chrome keeps the old icon cached, uninstall and install the app again.",
       });
     } catch {
       setNotice({ kind: "error", text: "Failed to save the favicon." });
@@ -203,7 +250,7 @@ export default function FaviconManager() {
       applyFaviconToHead(null);
       setNotice({
         kind: "success",
-        text: "Custom favicon removed. The default MediSpark favicon is active again.",
+        text: "Custom favicon and PWA app icons removed. The default MediSpark icons are active again.",
       });
     } catch {
       setNotice({ kind: "error", text: "Failed to restore the default favicon." });
@@ -212,13 +259,41 @@ export default function FaviconManager() {
     }
   }
 
-  const displayUrl = previewUrl ?? (activeFaviconUrl ? cacheBustedFavicon(activeFaviconUrl, settings.faviconUpdatedAt) : null);
+  const displayUrl =
+    previewUrl ??
+    (activeFaviconUrl
+      ? cacheBustedFavicon(activeFaviconUrl, settings.faviconUpdatedAt)
+      : null);
+  const pwaPreviewVariants: Array<{ variant: FaviconVariant; label: string }> = [
+    { variant: "icon-192", label: "App Icon 192×192" },
+    { variant: "icon-512", label: "App Icon 512×512" },
+    { variant: "maskable-192", label: "Maskable 192×192" },
+    { variant: "apple-touch", label: "Apple Touch 180×180" },
+  ];
+  const pwaIconSrc = (variant: FaviconVariant) =>
+    faviconAssetUrl(
+      {
+        faviconUrl: activeFaviconUrl,
+        faviconUpdatedAt: settings.faviconUpdatedAt,
+      },
+      variant,
+    );
 
   return (
     <section className="rounded-2xl border border-[#eaeaea] bg-white shadow-sm shadow-[#111113]/5 admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416] p-6">
-      <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">Favicon</h2>
+      <div className="flex flex-wrap items-center gap-2">
+        <h2 className="text-lg font-bold text-[#111113] admin-dark:text-white">
+          Favicon &amp; PWA App Icon
+        </h2>
+        <span className="rounded-full bg-dark-800 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-neutral-400">
+          {activeFaviconUrl ? "Custom" : "Not set"}
+        </span>
+      </div>
       <p className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
-        The small icon shown in the browser tab and bookmarks.
+        Shown in the browser tab, bookmarks, web manifest and Chrome&apos;s
+        installed / Add-to-Home-Screen app icon. Uploading one image generates
+        the 192×192, 512×512, maskable, Apple Touch and favicon.ico assets
+        automatically.
       </p>
 
       <div className="mt-5 flex min-h-44 items-center justify-center rounded-xl bg-[#fafafa] admin-dark:bg-[#17171a] p-6">
@@ -240,6 +315,30 @@ export default function FaviconManager() {
           </div>
         )}
       </div>
+
+      {activeFaviconUrl && (
+        <div className="mt-5 rounded-xl border border-[#eaeaea] bg-[#fafafa] p-4 admin-dark:border-[#2a2a2f] admin-dark:bg-[#17171a]">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 admin-dark:text-slate-400">
+            Generated PWA &amp; App Icon assets
+          </p>
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {pwaPreviewVariants.map(({ variant, label }) => (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                key={variant}
+                src={pwaIconSrc(variant)}
+                alt={label}
+                title={label}
+                className="mx-auto h-20 w-20 rounded-xl border border-ink/10 bg-white object-contain p-1.5"
+              />
+            ))}
+          </div>
+          <p className="mt-3 text-[11px] leading-relaxed text-slate-500 admin-dark:text-slate-400">
+            These URLs are versioned, so refreshing the page (or reopening the
+            installed PWA) loads the new icon instead of a cached old one.
+          </p>
+        </div>
+      )}
 
       <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
         <div>
@@ -274,6 +373,14 @@ export default function FaviconManager() {
             {activeFaviconUrl && settings.updatedBy ? settings.updatedBy : "—"}
           </dd>
         </div>
+        <div className="sm:col-span-2">
+          <dt className="text-xs text-slate-500 admin-dark:text-slate-400">PWA assets</dt>
+          <dd className="mt-0.5 text-slate-600 admin-dark:text-slate-400">
+            {activeFaviconUrl
+              ? "192×192, 512×512, maskable 192/512, Apple Touch 180 and favicon.ico are generated from this image and linked in /manifest.webmanifest."
+              : "Bundled default icons are used until a custom favicon is uploaded."}
+          </dd>
+        </div>
       </dl>
 
       <label className="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-ink/20 bg-[#fafafa] admin-dark:bg-[#17171a] px-6 py-10 text-center transition hover:border-primary-500/50 hover:bg-primary-500/5">
@@ -291,7 +398,13 @@ export default function FaviconManager() {
           <path d="M12 3v12" />
         </svg>
         <span className="mt-3 text-sm font-semibold text-[#111113] admin-dark:text-white">
-          {busy === "save" ? "Saving…" : selected ? selected.name : "Click to choose a favicon image"}
+          {busy === "save"
+            ? "Uploading & saving…"
+            : selected
+              ? selected.name
+              : activeFaviconUrl
+                ? "Click to replace the favicon / app icon"
+                : "Click to choose a favicon / app icon"}
         </span>
         <span className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
           {selected
@@ -303,7 +416,10 @@ export default function FaviconManager() {
           type="file"
           accept={FAVICON_ACCEPT}
           className="sr-only"
-          onChange={(event) => handleFileChange(event.target.files?.[0])}
+          onChange={(event) => {
+            handleFileChange(event.target.files?.[0]);
+            event.target.value = "";
+          }}
         />
       </label>
 
@@ -327,7 +443,11 @@ export default function FaviconManager() {
           disabled={!selected || busy !== null}
           className="rounded-xl bg-primary-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {busy === "save" ? "Saving…" : "Save Favicon"}
+          {busy === "save"
+            ? "Saving…"
+            : activeFaviconUrl
+              ? "Replace Favicon & App Icon"
+              : "Save Favicon & App Icon"}
         </button>
         {activeFaviconUrl && (
           <button
@@ -336,7 +456,7 @@ export default function FaviconManager() {
             disabled={busy !== null}
             className="rounded-xl border border-red-500/40 bg-red-500/10 px-6 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-50 admin-dark:text-red-400"
           >
-            {busy === "remove" ? "Restoring…" : "Restore Default Favicon"}
+            {busy === "remove" ? "Removing…" : "Remove Icon & Restore Default"}
           </button>
         )}
       </div>

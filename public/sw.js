@@ -6,7 +6,7 @@
    then update the config below (these apiKey/appId values are public web SDK
    identifiers, not secrets). */
 
-const PWA_CACHE = "medispark-pwa-v4";
+const PWA_CACHE = "medispark-pwa-v5";
 
 /* ---------- Firebase (compat builds for classic workers) ---------- */
 try {
@@ -33,8 +33,8 @@ try {
       (payload.data && payload.data.url) || "/dashboard/notifications";
     self.registration.showNotification(title, {
       body,
-      icon: "/icons/icon-192-v2.png",
-      badge: "/icons/icon-192-v2.png",
+      icon: "/api/pwa/icon/icon-192",
+      badge: "/api/pwa/icon/icon-192",
       data: { url },
     });
   });

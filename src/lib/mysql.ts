@@ -158,6 +158,13 @@ export async function query<T>(
       const [rows] = await client.query(sql, params as never);
       if (cacheable) {
         cacheSet(key, rows, Date.now() + ttl);
+      } else if (!upper.startsWith("SELECT")) {
+        // Writes executed through query() must invalidate cached SELECT rows
+        // immediately (logos, favicon, website settings are saved this way).
+        const writeMatch = sql.match(
+          /\b(INSERT|UPDATE|DELETE|REPLACE)\s+(?:INTO|FROM)?\s*`?(\w+)`?/i,
+        );
+        if (writeMatch) invalidateQueryCache(writeMatch[2]);
       }
       return rows as T;
     } catch (err: unknown) {

@@ -16,6 +16,7 @@ import { fetchSeoSettings, DEFAULT_SEO_SETTINGS } from "@/lib/seo-settings";
 import { fetchNavbarConfig } from "@/lib/navbar";
 import { DEFAULT_NAVBAR_CONFIG } from "@/lib/navbar-constants";
 import { DEFAULT_WEBSITE_SETTINGS } from "@/lib/website-settings-constants";
+import { faviconMetadataIcons } from "@/lib/favicon-versions";
 import {
   fetchThemeSettings,
   buildThemeOverrideCss,
@@ -95,6 +96,12 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch {
     seo = DEFAULT_SEO_SETTINGS;
   }
+  let siteSettings = DEFAULT_WEBSITE_SETTINGS;
+  try {
+    siteSettings = await getCachedWebsiteSettings();
+  } catch {
+    siteSettings = DEFAULT_WEBSITE_SETTINGS;
+  }
   const siteTitle = seo.siteTitle || DEFAULT_SITE_TITLE;
   const description = seo.metaDescription || DEFAULT_META_DESCRIPTION;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://medisparkbd.com";
@@ -115,13 +122,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: "MediSpark",
       statusBarStyle: "black-translucent",
     },
-    icons: {
-      icon: [
-        { url: "/icons/icon-192-v2.png", sizes: "192x192", type: "image/png" },
-        { url: "/icons/icon-512-v2.png", sizes: "512x512", type: "image/png" },
-      ],
-      apple: [{ url: "/icons/apple-touch-icon-v2.png", sizes: "180x180", type: "image/png" }],
-    },
+    icons: faviconMetadataIcons(siteSettings),
     keywords: seo.keywords
       ? seo.keywords
           .split(",")
@@ -182,9 +183,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
         {themeOverrideCss && (
           <style dangerouslySetInnerHTML={{ __html: themeOverrideCss }} />
-        )}
-        {initialSettings.faviconUrl && (
-          <link rel="icon" href={initialSettings.faviconUrl} />
         )}
         {/* First-load performance: resource hints */}
         <link rel="preconnect" href="https://app.medisparkbd.com" crossOrigin="anonymous" />

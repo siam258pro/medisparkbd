@@ -7,7 +7,10 @@
 
 import http from "node:http";
 import { randomUUID, timingSafeEqual } from "node:crypto";
-import { mkdir, unlink, writeFile } from "node:fs/promises";
+import { mkdir, unlink } from "node:fs/promises";
+import { createWriteStream } from "node:fs";
+import { Transform } from "node:stream";
+import { pipeline } from "node:stream/promises";
 import path from "node:path";
 
 const PORT = Number(process.env.PORT || 4021);
@@ -50,14 +53,16 @@ function safeExtension(fileName) {
   return ext;
 }
 
+const STORAGE_ROOT_RESOLVED = path.resolve(STORAGE_ROOT);
+
 function safeDirectory(dir) {
-  const cleaned = String(dir || "")
+  const parts = String(dir || "")
     .split("/")
-    .filter((part) => /^[A-Za-z0-9_-]+$/.test(part))
-    .join("/");
-  if (!cleaned) return null;
-  const resolved = path.resolve(STORAGE_ROOT, cleaned);
-  if (!resolved.startsWith(STORAGE_ROOT + path.sep)) return null;
+    .filter((part) => /^[A-Za-z0-9_-]+$/.test(part));
+  if (parts.length === 0) return null;
+  const cleaned = parts.join("/");
+  const resolved = path.resolve(STORAGE_ROOT_RESOLVED, cleaned);
+  if (!resolved.startsWith(STORAGE_ROOT_RESOLVED + path.sep)) return null;
   return resolved;
 }
 
@@ -97,9 +102,6 @@ function readBody(req, limit) {
   });
 }
 
-import { pipeline } from "node:stream/promises";
-import { createWriteStream } from "node:fs";
-
 async function handleUpload(req, res) {
   if (!authorized(req)) return sendJson(res, 401, { error: "unauthorized" });
 
@@ -116,15 +118,15 @@ async function handleUpload(req, res) {
   const filePath = path.join(directory, storedName);
 
   let received = 0;
-  const limitChecker = new (require("node:stream").Transform)({
-    transform(chunk, encoding, callback) {
+  const limitChecker = new Transform({
+    transform(chunk, _encoding, callback) {
       received += chunk.length;
       if (received > MAX_BODY_BYTES) {
         callback(new Error("file too large"));
       } else {
         callback(null, chunk);
       }
-    }
+    },
   });
 
   try {
@@ -141,7 +143,7 @@ async function handleUpload(req, res) {
     throw err;
   }
 
-  const relativeDir = path.relative(STORAGE_ROOT, directory).split(path.sep).join("/");
+  const relativeDir = path.relative(STORAGE_ROOT_RESOLVED, directory).split(path.sep).join("/");
   return sendJson(res, 200, {
     url: `/medifiles/${relativeDir}/${storedName}`,
     size: received,
@@ -174,8 +176,8 @@ async function handleDelete(req, res) {
     return sendJson(res, 400, { error: "invalid path" });
   }
 
-  const filePath = path.resolve(STORAGE_ROOT, relative);
-  if (!filePath.startsWith(STORAGE_ROOT + path.sep)) {
+  const filePath = path.resolve(STORAGE_ROOT_RESOLVED, relative);
+  if (!filePath.startsWith(STORAGE_ROOT_RESOLVED + path.sep)) {
     return sendJson(res, 400, { error: "invalid path" });
   }
   try {

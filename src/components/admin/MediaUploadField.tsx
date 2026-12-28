@@ -29,7 +29,28 @@ function isImageUrl(url: string): boolean {
   return /\.(png|jpe?g|webp|gif|svg|avif|ico)(\?|$)/i.test(url);
 }
 
-const ALLOWED_IMAGE_EXTS = [".png", ".jpg", ".jpeg", ".webp"];
+const ALLOWED_IMAGE_EXTS = new Set([
+  ".png",
+  ".jpg",
+  ".jpeg",
+  ".webp",
+  ".gif",
+  ".svg",
+  ".avif",
+  ".ico",
+]);
+const ALLOWED_MEDIA_EXTS = new Set([
+  ...ALLOWED_IMAGE_EXTS,
+  ".pdf",
+  ".mp3",
+  ".m4a",
+  ".aac",
+  ".ogg",
+  ".opus",
+  ".wav",
+]);
+const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+const MAX_MEDIA_BYTES = 512 * 1024 * 1024;
 
 /**
  * Text field + direct file upload for media URLs. Picking a file uploads it
@@ -65,19 +86,27 @@ export function MediaUploadField({
     return null;
   }
 
-  function isAllowedImage(fileName: string): boolean {
-    const dot = fileName.lastIndexOf(".");
-    const ext = dot === -1 ? "" : fileName.slice(dot).toLowerCase();
-    // Accept all image types but explicitly support JPG/JPEG/PNG/WEBP as required
-    if (ALLOWED_IMAGE_EXTS.includes(ext)) return true;
-    // Also allow other configured types via upload API
-    return true;
-  }
-
   async function uploadFile(file: File) {
     setError(null);
-    if (!isAllowedImage(file.name)) {
-      setError("Unsupported file type. Use JPG, JPEG, PNG or WEBP.");
+    const dot = file.name.lastIndexOf(".");
+    const ext = dot === -1 ? "" : file.name.slice(dot).toLowerCase();
+    if (!ALLOWED_MEDIA_EXTS.has(ext)) {
+      setError(
+        `Unsupported file type "${ext || "unknown"}". Use JPG, JPEG, PNG, WEBP, GIF, SVG, AVIF, PDF or audio.`,
+      );
+      return;
+    }
+    if (file.size === 0) {
+      setError("The selected file is empty.");
+      return;
+    }
+    const isImage = ALLOWED_IMAGE_EXTS.has(ext);
+    if (isImage && file.size > MAX_IMAGE_BYTES) {
+      setError("Image is too large. The maximum image size is 10 MB.");
+      return;
+    }
+    if (!isImage && file.size > MAX_MEDIA_BYTES) {
+      setError("File is too large. The maximum file size is 512 MB.");
       return;
     }
     const token = await getAuthToken();
@@ -85,25 +114,22 @@ export function MediaUploadField({
       setError("Not authorized — please sign in as an admin.");
       return;
     }
-    // Immediate local preview so user sees selection instantly
-    if (file.type.startsWith("image/")) {
+    // Immediate local preview so user sees the selection while it uploads.
+    if (isImage || file.type.startsWith("image/")) {
       try {
         const objectUrl = URL.createObjectURL(file);
-        setLocalPreview(objectUrl);
-      } catch {}
+        setLocalPreview((previous) => {
+          if (previous) URL.revokeObjectURL(previous);
+          return objectUrl;
+        });
+      } catch {
+        setLocalPreview(null);
+      }
     } else {
       setLocalPreview(null);
     }
     setUploading(true);
     try {
-      // Client-side validation for image types: JPG/JPEG/PNG/WEBP
-      const dot = file.name.lastIndexOf(".");
-      const ext = dot === -1 ? "" : file.name.slice(dot).toLowerCase();
-      const allowedByApi = [".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".avif", ".ico", ".mp3", ".m4a", ".aac", ".ogg", ".opus", ".wav", ".pdf"];
-      if (ext && !allowedByApi.includes(ext)) {
-        throw new Error(`Unsupported file type "${ext}". Use JPG, JPEG, PNG, WEBP, PDF, etc.`);
-      }
-      if (file.size > 512 * 1024 * 1024) throw new Error("File exceeds 512 MB limit.");
       const query = new URLSearchParams({ dir: directory, name: file.name });
       if (value) query.append("previousUrl", value);
 
@@ -122,8 +148,11 @@ export function MediaUploadField({
       if (!response.ok || !data.url) {
         throw new Error(data.error || "Upload failed.");
       }
-      // Success: clear local preview, use permanent URL and save to DB via onChange
-      setLocalPreview(null);
+      // Success: keep the permanent URL as preview source.
+      setLocalPreview((previous) => {
+        if (previous) URL.revokeObjectURL(previous);
+        return null;
+      });
       onChange(data.url);
     } catch (uploadError) {
       setError(

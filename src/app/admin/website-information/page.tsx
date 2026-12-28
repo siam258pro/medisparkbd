@@ -9,6 +9,7 @@ import {
 import { useAuth } from "@/lib/auth-context";
 import { AccessLoading } from "@/components/auth/AccessGuard";
 import { useAdminToast } from "@/components/admin/AdminToastProvider";
+import { applyFaviconToHead } from "@/components/admin/FaviconManager";
 import { getSocialPlatformIcon } from "@/components/social-icons";
 import type { SocialLink, SocialPlatformKey } from "@/lib/social-links-constants";
 import {
@@ -250,7 +251,11 @@ export default function WebsiteInformationPage() {
       if (data.settings) {
         setFaviconUrl(data.settings.faviconUrl ?? null);
         setFaviconName(data.settings.faviconFileName ?? null);
-        toast.showToast("success", "Favicon saved — shown in the browser tab.");
+        applyFaviconToHead(data.settings.faviconUrl ?? null, Date.now());
+        toast.showToast(
+          "success",
+          "Favicon saved — browser tab and PWA app icons updated.",
+        );
       }
     } catch {
       toast.showToast("error", "Favicon upload failed.");
@@ -273,7 +278,8 @@ export default function WebsiteInformationPage() {
       }
       setFaviconUrl(null);
       setFaviconName(null);
-      toast.showToast("success", "Favicon removed.");
+      applyFaviconToHead(null);
+      toast.showToast("success", "Favicon and PWA app icons removed.");
     } catch {
       toast.showToast("error", "Failed to remove favicon.");
     }
@@ -555,7 +561,7 @@ export default function WebsiteInformationPage() {
 
           {/* Favicon */}
           <div className="rounded-xl border border-[#eaeaea] p-3.5 admin-dark:border-[#2a2a2f]">
-            <label className={labelClass}>Favicon</label>
+            <label className={labelClass}>Favicon &amp; App Icon</label>
             <div className="mt-2 flex h-16 items-center justify-center overflow-hidden rounded-lg border border-ink/10 bg-white">
               {faviconUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element

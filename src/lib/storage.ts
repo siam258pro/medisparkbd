@@ -10,7 +10,7 @@ import sharp from "sharp";
 
 export const UPLOADS_BASE_URL = "/api/files";
 
-const MEDIA_FILES_BASE_URL =
+export const MEDIA_FILES_BASE_URL =
   process.env.MEDIA_FILES_BASE_URL ?? "https://app.medisparkbd.com/medifiles";
 const MEDIA_UPLOAD_URL =
   process.env.MEDIA_UPLOAD_URL ?? "https://app.medisparkbd.com/medifiles-upload";

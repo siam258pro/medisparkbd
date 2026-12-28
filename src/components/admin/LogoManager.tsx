@@ -216,6 +216,7 @@ function VariantManager({
             alt={`${title} preview`}
             width={512}
             height={512}
+            unoptimized
             className="max-h-32 w-auto object-contain"
           />
         ) : current ? (
@@ -291,7 +292,11 @@ function VariantManager({
           <path d="M12 3v12" />
         </svg>
         <span className="mt-3 text-sm font-semibold text-[#111113] admin-dark:text-white">
-          {selected ? selected.name : "Click to choose a logo image"}
+          {selected
+            ? selected.name
+            : current
+              ? "Click to replace the logo image"
+              : "Click to choose a logo image"}
         </span>
         <span className="mt-1 text-xs text-slate-500 admin-dark:text-slate-400">
           {selected
@@ -332,7 +337,11 @@ function VariantManager({
           disabled={!selected || busy !== null}
           className="rounded-xl bg-primary-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primary-900/40 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {busy === "save" ? "Saving…" : `Save ${title}`}
+          {busy === "save"
+            ? "Uploading & saving…"
+            : current
+              ? `Replace ${title}`
+              : `Save ${title}`}
         </button>
         {current && (
           <button
@@ -341,7 +350,7 @@ function VariantManager({
             disabled={busy !== null}
             className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-50 admin-dark:text-red-400"
           >
-            {busy === "remove" ? "Removing…" : "Remove"}
+            {busy === "remove" ? "Removing…" : "Remove Logo"}
           </button>
         )}
       </div>
@@ -364,8 +373,9 @@ export default function LogoManager() {
           <strong>Light Mode Logo</strong> while using light mode and the{" "}
           <strong>Dark Mode Logo</strong> while using dark mode — switching
           themes swaps the logo instantly, no reload. Both logos stay stored at
-          the same time; neither upload order nor preference affects which one
-          displays. A logo not set here falls back to the shared logo below.
+          the same time; when both are uploaded each theme uses only its own
+          logo (one never substitutes for the other). A logo not set here falls
+          back to the shared logo below.
         </p>
       </div>
 

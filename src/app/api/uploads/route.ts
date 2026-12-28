@@ -26,6 +26,32 @@ const MAX_FILE_BYTES = 512 * 1024 * 1024;
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 const IMAGE_EXTS = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".avif", ".ico"]);
 
+/** Buffer a chunked (no Content-Length) request body up to `limit` bytes. */
+async function readLimitedStream(
+  stream: ReadableStream<Uint8Array>,
+  limit: number,
+): Promise<Buffer | null> {
+  const reader = stream.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+      total += value.byteLength;
+      if (total > limit) {
+        await reader.cancel().catch(() => undefined);
+        return null;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock?.();
+  }
+  return Buffer.concat(chunks.map((c) => Buffer.from(c)), total);
+}
+
 function safeUploadName(name: string): string {
   let base = (name || "").replace(/\\/g, "/");
   base = base.slice(base.lastIndexOf("/") + 1).replace(/\0/g, "").trim().replace(/[. ]+$/g, "");
@@ -101,7 +127,7 @@ export async function POST(request: NextRequest) {
   let dir = "misc";
   let safeName = "file";
   let previousUrl: string | null = null;
-  let fileData: File | Blob | ArrayBuffer | ReadableStream<Uint8Array> | null = null;
+  let fileData: File | Blob | ArrayBuffer | Buffer | ReadableStream<Uint8Array> | null = null;
   let size = 0;
   
   if (isMultipart) {
@@ -127,7 +153,7 @@ export async function POST(request: NextRequest) {
     previousUrl = request.nextUrl.searchParams.get("previousUrl") || null;
     size = Number(request.headers.get("content-length") || 0);
     fileData = request.body;
-    if (!fileData || size === 0) {
+    if (!fileData) {
       return NextResponse.json({ error: "No file provided." }, { status: 400 });
     }
   }
@@ -154,12 +180,37 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  // Raw uploads without a Content-Length header (chunked / some mobile
+  // browsers/proxies) still work: buffer the body with the same cap instead
+  // of rejecting it as "No file provided".
+  if (!isMultipart && size === 0 && fileData instanceof ReadableStream) {
+    let buffered: Buffer | null = null;
+    try {
+      buffered = await readLimitedStream(fileData, cap);
+    } catch {
+      return NextResponse.json({ error: "Upload failed." }, { status: 500 });
+    }
+    if (!buffered) {
+      return NextResponse.json(
+        { error: `File exceeds the ${cap === MAX_IMAGE_BYTES ? "10 MB" : "512 MB"} limit.` },
+        { status: 413 },
+      );
+    }
+    if (buffered.length === 0) {
+      return NextResponse.json({ error: "No file provided." }, { status: 400 });
+    }
+    fileData = buffered;
+    size = buffered.length;
+  } else if (!isMultipart && size === 0) {
+    return NextResponse.json({ error: "No file provided." }, { status: 400 });
+  }
+
   if (!ALLOWED_UPLOAD_DIRS.has(dir)) {
     return NextResponse.json({ error: "Invalid upload directory." }, { status: 400 });
   }
 
   try {
-    const url = await saveFile(dir, safeName, fileData as File | Blob | ArrayBuffer | ReadableStream<Uint8Array>, size, extension);
+    const url = await saveFile(dir, safeName, fileData as File | Blob | ArrayBuffer | Buffer | ReadableStream<Uint8Array>, size, extension);
 
     const safePrevious = canonicalPreviousUrl(previousUrl);
     if (safePrevious && safePrevious !== url) {

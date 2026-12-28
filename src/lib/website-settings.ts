@@ -1,5 +1,6 @@
 import { query, parseDate } from "@/lib/mysql";
 import { saveFile, removeFile, isLocalUpload } from "@/lib/storage";
+import { normalizeFaviconUpload } from "@/lib/favicon-assets";
 import { fetchAdminAccount } from "@/lib/admin";
 import {
   BD_PHONE_MESSAGE,
@@ -343,12 +344,8 @@ export async function saveWebsiteSettings(
     if (faviconFile.size > MAX_FAVICON_FILE_SIZE) {
       throw new Error("Favicon file must be 5 MB or smaller.");
     }
-    const fileName = `favicon-${Date.now()}${extension}`;
-    const url = await saveFile(
-      FAVICON_STORAGE_DIR,
-      fileName,
-      await faviconFile.arrayBuffer(),
-    );
+    const processed = await normalizeFaviconUpload(faviconFile);
+    const url = await saveFile(FAVICON_STORAGE_DIR, processed.fileName, processed.buffer);
     const newStoragePath = url;
     // Keep previous for cleanup after successful DB write.
     if (typeof faviconStoragePath === "string" && isLocalUpload(faviconStoragePath)) {

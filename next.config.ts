@@ -60,15 +60,36 @@ const nextConfig: NextConfig = {
       source: "/firebase-messaging-sw.js",
       headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }],
     },
+    // Static default favicon — route to it is cache-friendly but short.
     {
-      source: "/manifest.webmanifest",
+      source: "/favicon-default.ico",
       headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }],
     },
+    // Static branded media directories (not /favicon.ico or /api/pwa/icon/*,
+    // which must stay fresh so admin uploads replace old cached icons).
     {
-      source: "/:path*.(jpg|jpeg|png|webp|avif|svg|ico|woff|woff2)",
-      headers: [
-        { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-      ],
+      source: "/icons/:path*",
+      headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+    },
+    {
+      source: "/assets/:path*",
+      headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+    },
+    {
+      source: "/banners/:path*",
+      headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+    },
+    {
+      source: "/jerseys/:path*",
+      headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+    },
+    {
+      source: "/avatars/:path*",
+      headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+    },
+    {
+      source: "/downloads/:path*",
+      headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
     },
   ],
 };
