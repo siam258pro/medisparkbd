@@ -45,11 +45,10 @@ export const HOMEPAGE_SECTIONS_CONFIG: HomepageSectionConfig[] = [
   },
   {
     key: "our-success",
-    label: "Our Success",
-    defaultTitle: "Milestones that drive us forward",
-    defaultDescription:
-      "A snapshot of what we have achieved together on the road to medical admission.",
-    editableText: true,
+    label: "Success of MediSpark",
+    defaultTitle: "",
+    defaultDescription: "",
+    editableText: false,
   },
   {
     key: "featured-courses",

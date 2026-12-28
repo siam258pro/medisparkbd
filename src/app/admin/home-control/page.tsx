@@ -81,7 +81,7 @@ export default async function HomeControlPage() {
       case "glance":
         return <GlanceSection />;
       case "our-success":
-        return <OurSuccess {...textProps} />;
+        return <OurSuccess />;
       case "mentors":
         return <Mentors {...textProps} />;
       case "reviews":
@@ -151,7 +151,10 @@ export default async function HomeControlPage() {
       case "glance":
         return controlled("glance", renderSectionNode(section), "/admin/home-control", section);
       case "our-success":
-        return controlled("our-success", renderSectionNode(section), "/admin/website/homepage/cards", section);
+        return controlled("our-success", renderSectionNode(section), "/admin/content/success-gallery", section, {
+          href: "/admin/content/success-gallery",
+          label: "Banner",
+        });
       case "mentors":
         return controlled("mentors", renderSectionNode(section), "/admin/mentors/all", section, {
           href: "/admin/mentors/all",

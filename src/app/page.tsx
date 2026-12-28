@@ -43,7 +43,7 @@ function renderSection(section: HomepageSection) {
     case "glance":
       return <GlanceSection key={section.key} />;
     case "our-success":
-      return <OurSuccess key={section.key} {...textProps} />;
+      return <OurSuccess key={section.key} />;
     case "mentors":
       return <Mentors key={section.key} {...textProps} />;
     case "reviews":

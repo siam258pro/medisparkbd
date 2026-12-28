@@ -6,14 +6,13 @@ import {
   useAdminGate,
   noticeClass,
   cardClass,
-  inputClass,
   buttonPrimaryClass,
   buttonDangerClass,
   type Notice,
 } from "@/components/admin/admin-ui";
 import { MediaUploadField } from "@/components/admin/MediaUploadField";
 
-type SuccessImage = {
+type SuccessBanner = {
   id: string;
   title: string;
   caption: string | null;
@@ -22,14 +21,22 @@ type SuccessImage = {
   order: number;
 };
 
+type HomepageSection = {
+  key: string;
+  title?: string | null;
+  description?: string | null;
+  isActive: boolean;
+};
+
 const EMPTY = { id: "", title: "", caption: "", image: "" };
 
 export default function SuccessGalleryPage() {
   const gate = useAdminGate();
-  const [images, setImages] = useState<SuccessImage[] | null>(null);
+  const [images, setImages] = useState<SuccessBanner[] | null>(null);
   const [form, setForm] = useState(EMPTY);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
+  const [sectionActive, setSectionActive] = useState<boolean | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -37,12 +44,21 @@ export default function SuccessGalleryPage() {
         cache: "no-store",
         headers: gate.headers,
       });
-      const data = (await response.json()) as { images?: SuccessImage[] };
+      const data = (await response.json()) as { images?: SuccessBanner[] };
       setImages(data.images ?? []);
     } catch {
       setImages([]);
     }
-  }, []);
+    try {
+      const response = await fetch("/api/homepage-sections", { cache: "no-store" });
+      const data = (await response.json()) as { sections?: HomepageSection[] };
+      const section = data.sections?.find((item) => item.key === "our-success");
+      setSectionActive(section ? section.isActive : true);
+    } catch {
+      // Leave section visibility unknown.
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- gate.headers is stable once the gate is ready
+  }, [gate.ready]);
 
   useEffect(() => {
     if (gate.ready) void Promise.resolve().then(load);
@@ -57,13 +73,13 @@ export default function SuccessGalleryPage() {
         actionHref="/admin"
       />
     ) : (
-      <AccessLoading label="Loading success gallery…" />
+      <AccessLoading label="Loading success banners…" />
     );
   }
 
   async function save() {
     if (!form.image.trim()) {
-      setNotice({ kind: "error", text: "Upload or paste a success image." });
+      setNotice({ kind: "error", text: "Upload a banner image first." });
       return;
     }
     setBusy(true);
@@ -82,10 +98,10 @@ export default function SuccessGalleryPage() {
       });
       const data = (await response.json().catch(() => null)) as {
         error?: string;
-        images?: SuccessImage[];
+        images?: SuccessBanner[];
       } | null;
       if (!response.ok) {
-        setNotice({ kind: "error", text: data?.error ?? "Failed to save." });
+        setNotice({ kind: "error", text: data?.error ?? "Failed to save the banner." });
         return;
       }
       setImages(data?.images ?? []);
@@ -94,17 +110,17 @@ export default function SuccessGalleryPage() {
       setNotice({
         kind: "success",
         text: wasEdit
-          ? "Image updated. The home page now shows the latest version."
-          : "Image added to the Success of MediSpark slider.",
+          ? "Banner updated. The home page now shows the latest version."
+          : "Banner added to the Success of MediSpark slider.",
       });
     } catch {
-      setNotice({ kind: "error", text: "Network error — could not save the image." });
+      setNotice({ kind: "error", text: "Network error — could not save the banner." });
     } finally {
       setBusy(false);
     }
   }
 
-  function startEdit(item: SuccessImage) {
+  function startEdit(item: SuccessBanner) {
     setForm({
       id: item.id,
       title: item.title ?? "",
@@ -115,7 +131,7 @@ export default function SuccessGalleryPage() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  async function toggleActive(item: SuccessImage) {
+  async function toggleActive(item: SuccessBanner) {
     setBusy(true);
     setNotice(null);
     try {
@@ -132,17 +148,19 @@ export default function SuccessGalleryPage() {
       });
       const data = (await response.json().catch(() => null)) as {
         error?: string;
-        images?: SuccessImage[];
+        images?: SuccessBanner[];
       } | null;
       if (!response.ok) {
-        setNotice({ kind: "error", text: data?.error ?? "Failed to update." });
+        setNotice({ kind: "error", text: data?.error ?? "Failed to update the banner." });
         return;
       }
       setImages(data?.images ?? []);
       setNotice({
         kind: "success",
-        text: `Image ${item.isActive ? "hidden from" : "visible on"} the home page.`,
+        text: `Banner ${item.isActive ? "hidden from" : "visible on"} the home page.`,
       });
+    } catch {
+      setNotice({ kind: "error", text: "Network error — could not update the banner." });
     } finally {
       setBusy(false);
     }
@@ -165,24 +183,61 @@ export default function SuccessGalleryPage() {
       });
       const data = (await response.json().catch(() => null)) as {
         error?: string;
-        images?: SuccessImage[];
+        images?: SuccessBanner[];
       } | null;
       if (!response.ok) {
-        setNotice({ kind: "error", text: data?.error ?? "Failed to reorder." });
+        setNotice({ kind: "error", text: data?.error ?? "Failed to reorder banners." });
         return;
       }
       setImages(data?.images ?? []);
       setNotice({ kind: "success", text: "Slider order updated on the home page." });
     } catch {
-      setNotice({ kind: "error", text: "Network error — could not reorder." });
+      setNotice({ kind: "error", text: "Network error — could not reorder banners." });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function toggleSection() {
+    setBusy(true);
+    setNotice(null);
+    try {
+      const current = await fetch("/api/homepage-sections", { cache: "no-store" });
+      const data = (await current.json()) as { sections?: HomepageSection[] };
+      const sections = data.sections ?? [];
+      const nextActive = !(sectionActive ?? true);
+      const updated = sections.map((section) =>
+        section.key === "our-success" ? { ...section, isActive: nextActive } : section,
+      );
+      if (!updated.some((section) => section.key === "our-success")) {
+        updated.push({ key: "our-success", isActive: nextActive });
+      }
+      const response = await fetch("/api/homepage-sections", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", ...gate.headers },
+        body: JSON.stringify({ sections: updated }),
+      });
+      if (!response.ok) {
+        const errData = (await response.json().catch(() => null)) as { error?: string } | null;
+        setNotice({ kind: "error", text: errData?.error ?? "Failed to update the section." });
+        return;
+      }
+      setSectionActive(nextActive);
+      setNotice({
+        kind: "success",
+        text: `Success of MediSpark section ${nextActive ? "visible on" : "hidden from"} the home page.`,
+      });
+    } catch {
+      setNotice({ kind: "error", text: "Network error — could not update the section." });
     } finally {
       setBusy(false);
     }
   }
 
   async function remove(id: string) {
-    if (!window.confirm("Delete this image?")) return;
+    if (!window.confirm("Delete this banner?")) return;
     setBusy(true);
+    setNotice(null);
     try {
       const response = await fetch("/api/admin/success-gallery", {
         method: "DELETE",
@@ -190,9 +245,17 @@ export default function SuccessGalleryPage() {
         body: JSON.stringify({ id }),
       });
       const data = (await response.json().catch(() => null)) as {
-        images?: SuccessImage[];
+        images?: SuccessBanner[];
+        error?: string;
       } | null;
-      if (data?.images) setImages(data.images);
+      if (!response.ok) {
+        setNotice({ kind: "error", text: data?.error ?? "Failed to delete the banner." });
+        return;
+      }
+      setImages(data?.images ?? []);
+      setNotice({ kind: "success", text: "Banner deleted." });
+    } catch {
+      setNotice({ kind: "error", text: "Network error — could not delete the banner." });
     } finally {
       setBusy(false);
     }
@@ -203,62 +266,54 @@ export default function SuccessGalleryPage() {
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-2xl font-extrabold tracking-tight text-[#111113] admin-dark:text-white">
-            Success Gallery
+            Success of MediSpark
           </h2>
           <p className="mt-1.5 text-sm text-slate-500 admin-dark:text-slate-400">
-            Images under the &ldquo;Success of MediSpark&rdquo; heading on the home page — list order is the slide order. Active images appear automatically.
+            Banner images for the &ldquo;Success of MediSpark&rdquo; slider on the home page — list order is the slide order. Active banners appear automatically.
           </p>
         </div>
+        {sectionActive !== null && (
+          <button
+            type="button"
+            onClick={() => void toggleSection()}
+            disabled={busy}
+            aria-pressed={sectionActive}
+            className={`rounded-xl border px-4 py-2.5 text-xs font-extrabold uppercase tracking-wide transition ${
+              sectionActive
+                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20"
+                : "border-zinc-400/40 bg-zinc-500/10 text-slate-500 hover:bg-zinc-500/20"
+            }`}
+          >
+            {sectionActive ? "Section: Visible" : "Section: Hidden"}
+          </button>
+        )}
       </header>
 
       <div className={`${cardClass} mt-5 p-4 sm:p-5`}>
         <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-400">
-          {form.id ? "Update image" : "Add image"}
+          {form.id ? "Update banner" : "Add banner"}
         </h3>
         <form
-          className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2"
+          className="mt-3 grid grid-cols-1 gap-3"
           onSubmit={(event) => {
             event.preventDefault();
             void save();
           }}
         >
-          <div className="sm:col-span-2">
+          <div>
             <MediaUploadField
               id="sg-image"
-              label="Success image"
+              label="Banner image"
               value={form.image}
               onChange={(url) => setForm({ ...form, image: url })}
               directory="success-gallery"
               preview
+              placeholder="Upload a banner image (JPG, PNG or WEBP) or paste a URL"
             />
           </div>
-          <div className="sm:col-span-2">
-            <label className="sr-only" htmlFor="sg-title">
-              Title
-            </label>
-            <input
-              id="sg-title"
-              className={inputClass}
-              placeholder="Title (optional)"
-              value={form.title}
-              onChange={(event) => setForm({ ...form, title: event.target.value })}
-            />
-          </div>
-          <div className="sm:col-span-2">
-            <label className="sr-only" htmlFor="sg-caption">
-              Caption
-            </label>
-            <input
-              id="sg-caption"
-              className={inputClass}
-              placeholder="Caption / short note (optional)"
-              value={form.caption}
-              onChange={(event) => setForm({ ...form, caption: event.target.value })}
-            />
-          </div>
-          <div className="flex gap-2 sm:col-span-2">
+          <div className="flex flex-wrap gap-2">
             <button type="submit" disabled={busy} className={buttonPrimaryClass}>
-              {busy ? "Saving…" : form.id ? "Update Image" : "+ Add Image"}
+              {busy ? "Saving…" : form.id ? "Update Banner" : "+ Add Banner"}
             </button>
             {form.id && (
               <button
@@ -284,7 +339,7 @@ export default function SuccessGalleryPage() {
               <button
                 type="button"
                 disabled={busy || index === 0}
-                aria-label={`Move ${item.title || "image"} up`}
+                aria-label={`Move banner ${index + 1} up`}
                 title="Move up (earlier in slider)"
                 className="rounded-md border border-zinc-400/40 px-2 py-0.5 text-xs font-bold text-slate-500 transition hover:bg-zinc-500/10 disabled:opacity-30"
                 onClick={() => void move(item.id, -1)}
@@ -294,7 +349,7 @@ export default function SuccessGalleryPage() {
               <button
                 type="button"
                 disabled={busy || index === (images ?? []).length - 1}
-                aria-label={`Move ${item.title || "image"} down`}
+                aria-label={`Move banner ${index + 1} down`}
                 title="Move down (later in slider)"
                 className="rounded-md border border-zinc-400/40 px-2 py-0.5 text-xs font-bold text-slate-500 transition hover:bg-zinc-500/10 disabled:opacity-30"
                 onClick={() => void move(item.id, 1)}
@@ -303,19 +358,27 @@ export default function SuccessGalleryPage() {
               </button>
             </span>
             {item.image ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={item.image}
-                alt={item.title || "Success image"}
-                className="h-12 w-16 shrink-0 rounded-md border border-zinc-400/30 object-cover"
-              />
+              <a
+                href={item.image}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Open full preview"
+                className="shrink-0 overflow-hidden rounded-lg border border-zinc-400/30"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={item.image}
+                  alt={`Banner ${index + 1} preview`}
+                  className="h-12 w-20 object-cover transition hover:opacity-90"
+                />
+              </a>
             ) : null}
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-bold text-[#111113] admin-dark:text-zinc-100">
-                {item.title || "Untitled image"}
+                Banner {index + 1}
               </span>
               <span className="block truncate text-xs text-slate-500">
-                Slide {index + 1}{item.caption ? ` · ${item.caption}` : ""}{!item.isActive ? " · hidden" : ""}
+                {item.isActive ? "Visible in slider" : "Hidden from slider"}
               </span>
             </span>
             <span
@@ -325,12 +388,12 @@ export default function SuccessGalleryPage() {
                   : "bg-zinc-500/10 text-slate-500"
               }`}
             >
-              {item.isActive ? "Active" : "Hidden"}
+              {item.isActive ? "Active" : "Disabled"}
             </span>
             <button
               type="button"
               disabled={busy}
-              aria-label={item.isActive ? `Hide ${item.title || "image"}` : `Show ${item.title || "image"}`}
+              aria-label={item.isActive ? `Disable banner ${index + 1}` : `Enable banner ${index + 1}`}
               className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition ${
                 item.isActive
                   ? "border-yellow-500/40 text-yellow-600 hover:bg-yellow-500/10"
@@ -338,12 +401,12 @@ export default function SuccessGalleryPage() {
               }`}
               onClick={() => void toggleActive(item)}
             >
-              {item.isActive ? "Hide" : "Show"}
+              {item.isActive ? "Disable" : "Enable"}
             </button>
             <button
               type="button"
               disabled={busy}
-              aria-label={`Edit ${item.title || "image"}`}
+              aria-label={`Edit banner ${index + 1}`}
               className={buttonPrimaryClass}
               onClick={() => startEdit(item)}
             >
@@ -352,7 +415,7 @@ export default function SuccessGalleryPage() {
             <button
               type="button"
               disabled={busy}
-              aria-label={`Delete ${item.title || "image"}`}
+              aria-label={`Delete banner ${index + 1}`}
               className={buttonDangerClass}
               onClick={() => void remove(item.id)}
             >
@@ -362,7 +425,7 @@ export default function SuccessGalleryPage() {
         ))}
         {(images ?? []).length === 0 && images !== null && (
           <li className="rounded-xl border border-dashed border-neutral-300 p-6 text-center text-xs font-semibold text-slate-500 admin-dark:border-zinc-700">
-            No success images yet.
+            No banners yet. Upload your first banner image above.
           </li>
         )}
       </ul>
