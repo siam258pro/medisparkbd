@@ -8,9 +8,7 @@ import {
   fetchQaQuestions,
   hasDuplicateQaQuestion,
   insertQaQuestion,
-  matchCategoryId,
 } from "@/lib/qa-store";
-import { fetchActiveCourseCategories } from "@/lib/course-categories-store";
 import { cachedJson } from "@/lib/api-cache";
 
 export const dynamic = "force-dynamic";
@@ -34,7 +32,6 @@ export async function GET(request: NextRequest) {
 }
 
 type AskBody = {
-  categoryId?: unknown;
   courseId?: unknown;
   subjectId?: unknown;
   text?: unknown;
@@ -47,13 +44,12 @@ function asTrimmedId(value: unknown): string {
 
 /**
  * Ask a question — requires a signed-in student with an ACTIVE enrollment.
- * Every submission must carry a valid Category + Enrolled Course + Subject
- * triple, fully re-validated server-side:
+ * Every submission must carry a valid Enrolled Course + Subject pair,
+ * fully re-validated server-side:
  *   1. student is authenticated
  *   2. student has an active enrollment in the submitted course
- *   3. the course belongs to the submitted category
- *   4. the subject belongs to the submitted course
- *   5. the question content follows the existing text/picture rules
+ *   3. the subject belongs to the submitted course
+ *   4. the question content follows the existing text/picture rules
  * Audio submissions are rejected outright — audio questions are removed.
  */
 export async function POST(request: NextRequest) {
@@ -87,16 +83,15 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const categoryId = asTrimmedId(body.categoryId);
   const courseId = asTrimmedId(body.courseId);
   const subjectId = asTrimmedId(body.subjectId);
   const text = typeof body.text === "string" ? body.text.trim() : "";
   const imageUrl =
     typeof body.imageUrl === "string" ? body.imageUrl.trim() : "";
 
-  if (!categoryId || !courseId || !subjectId) {
+  if (!courseId || !subjectId) {
     return NextResponse.json(
-      { error: "Select a category, your enrolled course and a subject." },
+      { error: "Select your enrolled course and a subject." },
       { status: 400 },
     );
   }
@@ -174,35 +169,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // (3) Course belongs to the submitted category.
-    const catalogRows = await query<{ category: string | null }[]>(
-      "SELECT category FROM catalog_courses WHERE slug = ? LIMIT 1",
-      [courseId],
-    );
-    if (catalogRows.length === 0) {
-      return NextResponse.json(
-        { error: "Unknown course." },
-        { status: 400 },
-      );
-    }
-    const categories = await fetchActiveCourseCategories();
-    const resolvedCategoryId = matchCategoryId(
-      categories,
-      catalogRows[0].category,
-    );
-    const submittedCategory = categories.find((cat) => cat.id === categoryId);
-    if (
-      !submittedCategory ||
-      !resolvedCategoryId ||
-      resolvedCategoryId !== categoryId
-    ) {
-      return NextResponse.json(
-        { error: "The selected course does not belong to that category." },
-        { status: 400 },
-      );
-    }
-
-    // (4) Subject belongs to the submitted course.
+    // (3) Subject belongs to the submitted course.
     const subjectRows = await query<{ found: number }[]>(
       `SELECT 1 AS found
          FROM course_subject_assignments a
@@ -237,7 +204,6 @@ export async function POST(request: NextRequest) {
 
   const created = await insertQaQuestion({
     subjectId,
-    categoryId,
     courseId,
     studentUid: user.uid,
     studentName,

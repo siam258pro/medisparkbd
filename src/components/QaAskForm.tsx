@@ -7,7 +7,6 @@ import type { QaAskCardSettings } from "@/lib/qa-ask-card-settings";
 type AskResult = { ok: boolean; error?: string };
 
 export type QaAskPayload = {
-  categoryId: string;
   courseId: string;
   subjectId: string;
   text: string;
@@ -29,7 +28,6 @@ export default function QaAskForm({
   onClose: () => void;
   cardSettings?: Partial<QaAskCardSettings> | null;
 }) {
-  const [categoryId, setCategoryId] = useState("");
   const [courseId, setCourseId] = useState("");
   const [subjectId, setSubjectId] = useState(initialSubjectId ?? "");
   const [text, setText] = useState("");
@@ -39,13 +37,6 @@ export default function QaAskForm({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const categoryCourses = useMemo(
-    () =>
-      (options?.courses ?? []).filter(
-        (course) => !categoryId || course.categoryId === categoryId,
-      ),
-    [options, categoryId],
-  );
   const courseSubjects = useMemo(
     () =>
       (options?.subjects ?? []).filter(
@@ -56,7 +47,6 @@ export default function QaAskForm({
 
   const canSubmit =
     options !== null &&
-    categoryId !== "" &&
     courseId !== "" &&
     subjectId !== "" &&
     text.trim().length >= 5 &&
@@ -80,7 +70,6 @@ export default function QaAskForm({
     }
 
     const result = await onSubmit({
-      categoryId,
       courseId,
       subjectId,
       text: text.trim(),
@@ -153,31 +142,9 @@ export default function QaAskForm({
         </div>
       ) : (
         <>
-          <label className="mt-6 block">
-            <span className="text-xs font-bold uppercase tracking-widest text-neutral-500">
-              Category
-            </span>
-            <select
-              value={categoryId}
-              onChange={(event) => {
-                setCategoryId(event.target.value);
-                setCourseId("");
-                setSubjectId("");
-              }}
-              className="mt-2 w-full rounded-xl border border-ink/10 bg-dark-850 px-4 py-2.5 text-sm font-semibold text-heading outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/30"
-            >
-              <option value="">Select a category</option>
-              {(options?.categories ?? []).map((category) => (
-                <option key={category.id} value={category.id}>
-                  {category.name}
-                </option>
-              ))}
-            </select>
-          </label>
-
           <label className="mt-5 block">
             <span className="text-xs font-bold uppercase tracking-widest text-neutral-500">
-              Enrolled Course
+              Course Selection
             </span>
             <select
               value={courseId}
@@ -185,15 +152,10 @@ export default function QaAskForm({
                 setCourseId(event.target.value);
                 setSubjectId("");
               }}
-              disabled={!categoryId}
-              className="mt-2 w-full rounded-xl border border-ink/10 bg-dark-850 px-4 py-2.5 text-sm font-semibold text-heading outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/30 disabled:cursor-not-allowed disabled:text-neutral-500"
+              className="mt-2 w-full rounded-xl border border-ink/10 bg-dark-850 px-4 py-2.5 text-sm font-semibold text-heading outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/30"
             >
-              <option value="">
-                {categoryId
-                  ? "Select your enrolled course"
-                  : "Select a category first"}
-              </option>
-              {categoryCourses.map((course) => (
+              <option value="">Select your enrolled course</option>
+              {(options?.courses ?? []).map((course) => (
                 <option key={course.id} value={course.id}>
                   {course.name}
                 </option>

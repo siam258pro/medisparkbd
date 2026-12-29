@@ -379,7 +379,7 @@ export async function fetchQaQuestions(options: {
 
 export async function insertQaQuestion(input: {
   subjectId: string;
-  categoryId: string;
+  categoryId?: string | null;
   courseId: string;
   studentUid: string;
   studentName: string;
@@ -397,7 +397,7 @@ export async function insertQaQuestion(input: {
       [
         id,
         input.subjectId,
-        input.categoryId,
+        input.categoryId ?? null,
         input.courseId,
         input.imageUrl ?? null,
         input.studentUid,
