@@ -26,6 +26,7 @@ import {
   type CourseContentLayout,
   type CourseDetails,
 } from "@/lib/courses-admin";
+import { COURSE_PHASES, type CoursePhase } from "@/lib/courses";
 
 export type CatalogCourse = {
   slug: string;
@@ -46,6 +47,7 @@ export type CatalogCourse = {
   status: "published" | "unpublished";
   availability: "available" | "hidden";
   couponEnabled: boolean;
+  phase?: CoursePhase | null;
   featured: boolean;
   /** Q&A Access control: ON (true) / OFF (false) per course. */
   qaAccess: boolean;
@@ -73,6 +75,7 @@ const EMPTY_FORM = {
   featured: false,
   qaAccess: true,
   contentLayout: "dynamic" as CourseContentLayout,
+  phase: null as CoursePhase | null,
   courseDuration: "",
   courseDescription: "",
   courseFeatures: "",
@@ -129,6 +132,10 @@ function toForm(course: CatalogCourse): FormState {
     couponEnabled: course.couponEnabled,
     featured: course.featured,
     qaAccess: course.qaAccess !== false,
+    phase:
+      course.category === "MBBS Academic"
+        ? (course.phase ?? "First Phase")
+        : (course.phase ?? null),
     contentLayout: normalizeLayout(course.contentLayout),
     courseDuration: details?.duration ?? "",
     courseDescription: details?.description ?? "",
@@ -218,7 +225,12 @@ export default function CourseManager({
           (requestedCategory as CatalogCourseCategory) ??
           categoryFilter ??
           EMPTY_FORM.category;
-        setForm({ ...EMPTY_FORM, category, batchId: defaultBatchFor(category) });
+        setForm({
+          ...EMPTY_FORM,
+          category,
+          batchId: defaultBatchFor(category),
+          phase: category === "MBBS Academic" ? "First Phase" : null,
+        });
         setEditingSlug(null);
         setShowForm(true);
         setNotice(null);
@@ -267,7 +279,12 @@ export default function CourseManager({
 
   function startCreate() {
     const category = categoryFilter ?? EMPTY_FORM.category;
-    setForm({ ...EMPTY_FORM, category, batchId: defaultBatchFor(category) });
+    setForm({
+      ...EMPTY_FORM,
+      category,
+      batchId: defaultBatchFor(category),
+      phase: category === "MBBS Academic" ? "First Phase" : null,
+    });
     setStructure(makeDefaultStructure(1));
     setStructureLoading(false);
     setStructureError(null);
@@ -740,6 +757,18 @@ export default function CourseManager({
                 </select>
                 <p className="mt-1 text-[11px] text-slate-500">Locked — category cannot be changed from this form.</p>
               </div>
+              {form.category === "MBBS Academic" ? (
+              <div>
+                <label className={labelClass} htmlFor="cm-phase">Phase</label>
+                <select id="cm-phase" className={inputClass} value={form.phase ?? ""}
+                  onChange={(e) => setForm({ ...form, phase: e.target.value as CoursePhase })}>
+                  {COURSE_PHASES.map((phase) => (
+                    <option key={phase} value={phase}>{phase}</option>
+                  ))}
+                </select>
+                <p className="mt-1 text-[11px] text-slate-500">Required for MBBS Academic courses.</p>
+              </div>
+              ) : null}
               <div>
                 <label className={labelClass} htmlFor="cm-batch">Course Batch</label>
                 <select id="cm-batch" className={inputClass} value={form.batchId}

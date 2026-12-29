@@ -2,6 +2,7 @@ import { exec, query, ensureColumn, withTransaction } from "@/lib/mysql";
 import { removeFile, isLocalUpload } from "@/lib/storage";
 import { nextUnifiedPosition } from "@/lib/chapter-content-order";
 import { revalidatePath, revalidateTag } from "next/cache";
+import { normalizeCoursePhase, type CoursePhase } from "@/lib/courses";
 
 /**
  * Bust every live-website cache that renders courses/banners so admin
@@ -50,10 +51,24 @@ const CATALOG_COURSE_CATEGORIES: CatalogCourseCategory[] = [
   "Varsity Admission",
 ];
 
+const CATEGORY_ALIASES: Record<string, CatalogCourseCategory> = {
+  "MBBS Academic Courses": "MBBS Academic",
+  "Medical Admission Courses": "Medical Admission",
+  "HSC Academic Courses": "HSC Academic",
+  "SSC Academic Courses": "SSC Academic",
+  "University Admission": "Varsity Admission",
+  "Admission": "Medical Admission",
+  "Academic": "HSC Academic",
+};
+
 export function normalizeCatalogCategory(value: unknown): CatalogCourseCategory {
-  return (CATALOG_COURSE_CATEGORIES as string[]).includes(value as string)
-    ? (value as CatalogCourseCategory)
-    : "HSC Academic";
+  if (typeof value === "string" && (CATALOG_COURSE_CATEGORIES as string[]).includes(value)) {
+    return value as CatalogCourseCategory;
+  }
+  if (typeof value === "string" && CATEGORY_ALIASES[value]) {
+    return CATEGORY_ALIASES[value];
+  }
+  return "HSC Academic";
 }
 
 /**
@@ -168,6 +183,7 @@ export type CatalogCourse = {
   status: "published" | "unpublished";
   availability: "available" | "hidden";
   couponEnabled: boolean;
+  phase?: CoursePhase | null;
   featured: boolean;
   /** Q&A Access control: ON (true) / OFF (false) per course. */
   qaAccess: boolean;
@@ -206,6 +222,7 @@ type CatalogCourseRow = {
   status: string;
   availability: string;
   coupon_enabled: number | boolean;
+  course_phase?: string | null;
   is_featured?: number | boolean | null;
   qa_access?: number | boolean | null;
   content_layout?: string | null;
@@ -269,6 +286,7 @@ export function rowToCourse(row: CatalogCourseRow): CatalogCourse {
     status: row.status === "published" ? "published" : "unpublished",
     availability: row.availability === "hidden" ? "hidden" : "available",
     couponEnabled: Boolean(row.coupon_enabled),
+    phase: normalizeCoursePhase(row.course_phase),
     contentLayout: normalizeContentLayout(row.content_layout),
     featured: Boolean(row.is_featured),
     qaAccess:
@@ -309,6 +327,7 @@ async function ensureTables(): Promise<void> {
     coupon_enabled TINYINT(1) NOT NULL DEFAULT 0,
     is_featured TINYINT(1) NOT NULL DEFAULT 0,
     qa_access TINYINT(1) NOT NULL DEFAULT 1,
+    course_phase VARCHAR(32) NULL,
     sort_order INT NOT NULL DEFAULT 0,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -329,6 +348,12 @@ async function ensureTables(): Promise<void> {
   // Links every course to its Course Control category (course_categories.id).
   try {
     await ensureColumn("catalog_courses", "category_id", "`category_id` VARCHAR(191) NULL");
+  } catch {
+    // Best effort — column may already exist.
+  }
+  // MBBS Academic course phase (First / Second / Third / Fourth Phase).
+  try {
+    await ensureColumn("catalog_courses", "course_phase", "`course_phase` VARCHAR(32) NULL");
   } catch {
     // Best effort — column may already exist.
   }
@@ -711,6 +736,7 @@ export async function saveCatalogCourse(
   routineUrls = Array.from(new Set(routineUrls)).slice(0, 20);
 
   const qaAccess = input.qaAccess !== undefined ? (input.qaAccess ? 1 : 0) : 1;
+  const phase = normalizeCoursePhase(input.phase) ?? (category === "MBBS Academic" ? "First Phase" : null);
 
   // Previous publish state for the automatic "New Course Published"
   // notification (Notification Control → All Students). Fires only on the
@@ -741,9 +767,9 @@ export async function saveCatalogCourse(
        (slug, name, category, category_id, batch_id, image_url, short_description, description,
         teacher_name, teacher_photo_url, teacher_designation, duration,
         fee, discount_fee, features, exam_features, overview_title, overview,
-        status, availability, coupon_enabled, is_featured, qa_access, content_layout,
+        status, availability, coupon_enabled, is_featured, qa_access, course_phase, content_layout,
         total_classes, total_exams, course_details, routine_urls, updated_by)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON DUPLICATE KEY UPDATE
        name = VALUES(name), category = VALUES(category), category_id = VALUES(category_id),
        batch_id = VALUES(batch_id),
@@ -757,6 +783,7 @@ export async function saveCatalogCourse(
        status = VALUES(status), availability = VALUES(availability),
        coupon_enabled = VALUES(coupon_enabled), is_featured = VALUES(is_featured),
        qa_access = VALUES(qa_access),
+       course_phase = VALUES(course_phase),
        content_layout = VALUES(content_layout),
        total_classes = VALUES(total_classes), total_exams = VALUES(total_exams),
        course_details = VALUES(course_details), routine_urls = VALUES(routine_urls), updated_by = VALUES(updated_by)`,
@@ -784,6 +811,7 @@ export async function saveCatalogCourse(
       input.couponEnabled ? 1 : 0,
       input.featured ? 1 : 0,
       qaAccess,
+      phase,
       contentLayout,
       input.totalClasses != null && input.totalClasses !== "" ? Math.max(0, Number(input.totalClasses) || 0) : null,
       input.totalExams != null && input.totalExams !== "" ? Math.max(0, Number(input.totalExams) || 0) : null,

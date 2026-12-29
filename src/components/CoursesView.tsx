@@ -8,6 +8,7 @@ import BatchCourseList from "@/components/BatchCourseList";
 import {
   batchFilterOptions,
   getPayableFee,
+  COURSE_PHASE_FILTER_OPTIONS,
   type BatchFilterOption,
   type Course,
 } from "@/lib/courses";
@@ -152,6 +153,7 @@ function CoursesViewInner({
           <BatchCourseList
             options={category === "ssc" ? optionsFor("ssc") : optionsFor("hsc")}
             courses={typeCourses}
+            phaseOptions={courseType === "MBBS Academic" ? COURSE_PHASE_FILTER_OPTIONS : undefined}
           />
         </section>
       </main>

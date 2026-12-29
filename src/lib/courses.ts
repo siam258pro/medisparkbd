@@ -14,6 +14,29 @@ export type CourseType =
 
 export type CourseCategory = CourseType;
 
+export type CoursePhase =
+  | "First Phase"
+  | "Second Phase"
+  | "Third Phase"
+  | "Fourth Phase";
+
+export const COURSE_PHASES: CoursePhase[] = [
+  "First Phase",
+  "Second Phase",
+  "Third Phase",
+  "Fourth Phase",
+];
+
+export const COURSE_PHASE_FILTER_OPTIONS: BatchFilterOption[] = [
+  { id: "all", label: "All" },
+  ...COURSE_PHASES.map((phase) => ({ id: phase, label: phase })),
+];
+
+export function normalizeCoursePhase(value: unknown): CoursePhase | null {
+  if (typeof value !== "string") return null;
+  return (COURSE_PHASES as string[]).includes(value) ? (value as CoursePhase) : null;
+}
+
 export type CourseStatus = "published" | "unpublished";
 
 export type CourseAvailability = "available" | "hidden";
@@ -53,6 +76,7 @@ export type Course = {
   status: CourseStatus;
   availability: CourseAvailability;
   couponEnabled: boolean;
+  phase?: CoursePhase | null;
   /** Course-level Q&A access: ON (true) / OFF (false). */
   qaAccess?: boolean;
   /** Admin-entered totals (card display). */

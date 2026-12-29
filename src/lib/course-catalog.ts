@@ -126,6 +126,7 @@ function toCourse(
     status: (row.status === "published" ? "published" : "unpublished") as CourseStatus,
     availability: (row.availability === "hidden" ? "hidden" : "available") as CourseAvailability,
     couponEnabled: row.couponEnabled,
+    phase: row.phase ?? null,
     qaAccess: row.qaAccess !== false,
     totalClasses: row.totalClasses ?? counts?.classes.get(row.slug),
     totalExams: row.totalExams ?? counts?.exams.get(row.slug),
