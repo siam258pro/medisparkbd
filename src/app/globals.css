@@ -821,3 +821,112 @@ html[data-theme="light"]:not(:has([data-admin-theme])) .ring-red-500\/40 { --tw-
     scroll-behavior: auto !important;
   }
 }
+
+/* ============ Global medical academic background ============ */
+/* One centralized fixed artwork layer shared by every public and admin route.
+   Base: pure white with extremely subtle blush/pale-red corners.
+   Artwork: one responsive SVG asset (public/images/medispark-medical-background.svg). */
+.ms-medical-bg {
+  --ms-bg-base: #ffffff;
+  --ms-bg-blush-1: rgb(246 198 204 / 0.26);
+  --ms-bg-blush-2: rgb(251 228 231 / 0.4);
+  --ms-bg-blush-3: rgb(244 163 174 / 0.13);
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--ms-bg-base);
+  background-image:
+    radial-gradient(42% 34% at 2% 4%, var(--ms-bg-blush-1) 0%, transparent 70%),
+    radial-gradient(40% 34% at 98% 4%, var(--ms-bg-blush-2) 0%, transparent 72%),
+    radial-gradient(44% 38% at 2% 92%, var(--ms-bg-blush-2) 0%, transparent 72%),
+    radial-gradient(42% 38% at 98% 92%, var(--ms-bg-blush-1) 0%, transparent 70%),
+    radial-gradient(48% 24% at 50% 102%, var(--ms-bg-blush-3) 0%, transparent 74%);
+  transition: background-color 0.3s ease;
+}
+
+.ms-medical-bg::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background-image: url("/images/medispark-medical-background.svg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+/* Route shells stay transparent so the single global layer shows through on
+   every public page, dashboard, exam, home section and admin page.
+   Cards, inputs, modals and the standalone light Finance tool are untouched. */
+main.bg-dark-950,
+section.bg-dark-950,
+main.bg-\[\#f6f6f8\],
+main.bg-\[var\(--admin-bg\)\],
+.min-h-screen.bg-\[\#f6f6f8\],
+.min-h-screen.bg-\[var\(--admin-bg\)\],
+[data-admin-theme].bg-\[var\(--admin-bg\)\],
+[data-admin-theme].bg-\[\#f6f6f8\] {
+  background-color: transparent !important;
+}
+
+/* Dark mode: preserve the same SVG artwork over the existing dark surfaces. */
+html[data-theme="dark"] .ms-medical-bg,
+body:has([data-admin-theme="dark"]) .ms-medical-bg {
+  --ms-bg-base: #09090b;
+  --ms-bg-blush-1: rgb(200 16 46 / 0.13);
+  --ms-bg-blush-2: rgb(214 21 50 / 0.07);
+  --ms-bg-blush-3: rgb(200 16 46 / 0.09);
+}
+
+html[data-theme="dark"] .ms-medical-bg::after,
+body:has([data-admin-theme="dark"]) .ms-medical-bg::after {
+  filter: brightness(0) invert(1) sepia(1) saturate(2.2) hue-rotate(312deg);
+  opacity: 0.68;
+}
+
+/* Admin light theme wins over a dark public-site theme. */
+body:has([data-admin-theme="light"]) .ms-medical-bg {
+  --ms-bg-base: #ffffff;
+  --ms-bg-blush-1: rgb(246 198 204 / 0.26);
+  --ms-bg-blush-2: rgb(251 228 231 / 0.4);
+  --ms-bg-blush-3: rgb(244 163 174 / 0.13);
+}
+
+body:has([data-admin-theme="light"]) .ms-medical-bg::after {
+  filter: none;
+  opacity: 1;
+}
+
+/* Desktop: full edge/corner composition. */
+@media (min-width: 1025px) {
+  .ms-medical-bg::after {
+    background-size: cover;
+    background-position: center center;
+  }
+}
+
+/* Tablet: proportional scaling, composition stays anchored to the edges. */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .ms-medical-bg::after {
+    background-size: cover;
+    background-position: center center;
+  }
+}
+
+/* Mobile portrait: same SVG, anchored to the outer edges, clean white center. */
+@media (max-width: 640px) and (orientation: portrait) {
+  .ms-medical-bg::after {
+    background-size: cover;
+    background-position: center top;
+  }
+}
+
+/* Mobile landscape: keep edge art centered. */
+@media (max-width: 640px) and (orientation: landscape) {
+  .ms-medical-bg::after {
+    background-size: cover;
+    background-position: center center;
+  }
+}

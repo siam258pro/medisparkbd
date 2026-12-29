@@ -6,7 +6,7 @@ import { DEFAULT_HERO_SETTINGS } from "@/lib/hero-constants";
 import InstallAppButton from "@/components/pwa/InstallAppButton";
 
 const BANGLA_SUBHEADING =
-  "মেডিকেল ভর্তির প্রস্তুতি থেকে MBBS-এর একাডেমিক শিক্ষা—প্রতিটি ধাপে আপনার শেখার বিশ্বস্ত সঙ্গী।";
+  "MBBS Academic Learning-এর প্রতিটি ধাপে আপনার শেখার বিশ্বস্ত সঙ্গী।";
 
 function SparkIcon(props: SVGProps<SVGSVGElement>) {
   return (

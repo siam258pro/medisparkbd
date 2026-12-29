@@ -27,6 +27,7 @@ import { Inter, Plus_Jakarta_Sans, Hind_Siliguri } from "next/font/google";
 import { unstable_cache } from "next/cache";
 import { GlobalLoadingProvider } from "@/components/GlobalLoading";
 import PwaRegister from "@/components/pwa/PwaRegister";
+import MedicalBackground from "@/components/MedicalBackground";
 import { SWRConfig } from "swr";
 import "./globals.css";
 
@@ -190,6 +191,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link rel="dns-prefetch" href="https://firestore.googleapis.com" />
       </head>
       <body className="flex min-h-full flex-col bg-dark-950 text-neutral-300">
+        <MedicalBackground />
         <PwaRegister />
         <Suspense fallback={null}>
           <GlobalLoadingProvider>
