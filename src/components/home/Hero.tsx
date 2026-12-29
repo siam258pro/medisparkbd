@@ -148,21 +148,23 @@ export default function Hero({
               </p>
             )}
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-              {primaryLabel && primaryHref && (
-                <Link
-                  href={primaryHref}
-                  className="ms-btn-primary px-6 py-3.5 text-[15px]"
-                >
-                  {primaryLabel}
-                  <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-                  </svg>
+            <div className="mt-8 inline-flex flex-col items-center gap-3">
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                {primaryLabel && primaryHref && (
+                  <Link
+                    href={primaryHref}
+                    className="ms-btn-primary px-6 py-3.5 text-[15px]"
+                  >
+                    {primaryLabel}
+                    <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </Link>
+                )}
+                <Link href="/dashboard" className="ms-btn-secondary px-6 py-3.5 text-[15px]">
+                  Dashboard
                 </Link>
-              )}
-              <Link href="/register" className="ms-btn-secondary px-6 py-3.5 text-[15px]">
-                Get Started
-              </Link>
+              </div>
               <InstallAppButton />
             </div>
           </div>

@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
 
 type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -119,13 +118,14 @@ const BTN_CLASS =
 
 /**
  * Hero install button with 3-state auto-detect:
- * - "app": running INSIDE the installed app → original Dashboard button.
+ * - "app": running INSIDE the installed app → hidden.
  * - "installed": browser, but the app is installed on this device
- *   (getInstalledRelatedApps) → "Open in App".
+ *   (getInstalledRelatedApps) → hidden.
  * - "install": not installed → "Install as App" (native popup or guide).
+ * Starts in "checking" so installed users never see a flash of the button.
  */
 export default function InstallAppButton() {
-  const [mode, setMode] = useState<"app" | "installed" | "install">("install");
+  const [mode, setMode] = useState<"checking" | "app" | "installed" | "install">("checking");
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
   const [promptUsed, setPromptUsed] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
@@ -235,30 +235,10 @@ export default function InstallAppButton() {
     setGuideOpen(true);
   }, [tryNativeInstall]);
 
-  if (mode === "app") {
-    // Already running inside the installed app → the original Dashboard
-    // button (opening the app again would be pointless).
-    return (
-      <Link href="/dashboard" aria-label="Go to Dashboard" className={BTN_CLASS}>
-        Dashboard
-      </Link>
-    );
-  }
-
-  if (mode === "installed") {
-    // Browser tab, but the app lives on this device → deep-link the app.
-    // launch_handler (manifest) routes this into the installed window
-    // where the platform supports link capturing.
-    return (
-      <Link href="/?source=pwa" aria-label="Open the MediSpark app" className={BTN_CLASS}>
-        <span className="inline-flex items-center gap-2">
-          <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M5 3l14 9-14 9V3z" />
-          </svg>
-          Open in App
-        </span>
-      </Link>
-    );
+  if (mode !== "install") {
+    // Running inside the installed app, installed on this device (browser
+    // tab), or still detecting → hide the install button completely.
+    return null;
   }
 
   const guide = GUIDES[guideTab];
