@@ -1,35 +1,35 @@
 import { randomBytes } from "node:crypto";
-import { query, exec, isMysqlConfigured } from "@/lib/mysql";
+import { query, exec, ensureColumn, isMysqlConfigured, withTransaction } from "@/lib/mysql";
 import type {
   QaAskOptions,
   QaQuestion,
   QaSubject,
 } from "@/lib/qa";
 import { fetchActiveCourseCategories, type CourseCategory } from "@/lib/course-categories-store";
+import { autoQaSubjectIcon, isQaIconKey } from "@/lib/qa-icons";
+import { CANONICAL_QA_SUBJECTS } from "@/lib/qa-subjects";
+
+const SUBJECT_SEED_MIGRATION = "canonical-subjects-v1";
 
 let ensureQaSeedReady = false;
 let ensureQaColumnsReady = false;
+let ensureQaIconColumnReady = false;
 /**
  * MySQL-backed Q&A store. Questions live in qa_questions and every question
  * carries its full course context (category_id + course_id + subject_id).
- * Subjects shown in Q&A come from the Course Control course_subjects assigned
- * to courses; the legacy qa_subjects table only survives as a fallback for
- * old seeded rows that already have questions.
+ * Subjects shown in Q&A are managed in qa_subjects via the canonical seed
+ * migration. Legacy/unwanted rows are deactivated, and Course Control
+ * subject rows are intentionally not used as Q&A cards.
  */
 
-const SEED_SUBJECTS: QaSubject[] = [
-  { id: "biology", name: "Biology", order: 1 },
-  { id: "chemistry", name: "Chemistry", order: 2 },
-  { id: "physics", name: "Physics", order: 3 },
-  { id: "english", name: "English", order: 4 },
-  { id: "gk", name: "GK", order: 5 },
-];
+const LEGACY_QA_SUBJECT_IDS = ["biology", "chemistry", "physics", "english", "gk"];
 
 type SubjectRow = {
   subject_id: string;
   name: string;
   sort_order: number;
   is_active: number;
+  icon: string | null;
 };
 
 type QuestionRow = {
@@ -68,6 +68,7 @@ async function ensureTables(): Promise<void> {
       name VARCHAR(191) NOT NULL,
       sort_order INT NOT NULL DEFAULT 0,
       is_active TINYINT(1) NOT NULL DEFAULT 1,
+      icon VARCHAR(32) NOT NULL DEFAULT '',
       created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
       UNIQUE KEY uq_qa_subjects_pk (subject_id)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
@@ -94,9 +95,16 @@ async function ensureTables(): Promise<void> {
   await ensureQaColumns();
 }
 
+async function ensureSubjectIconColumn(): Promise<void> {
+  if (ensureQaIconColumnReady) return;
+  await ensureColumn("qa_subjects", "icon", "`icon` VARCHAR(32) NOT NULL DEFAULT ''");
+  ensureQaIconColumnReady = true;
+}
+
 /** Add the context columns to pre-existing qa_questions tables. */
 async function ensureQaColumns(): Promise<void> {
   if (ensureQaColumnsReady) return;
+  await ensureSubjectIconColumn();
   const columns = [
     { name: "category_id", ddl: "ADD COLUMN category_id VARCHAR(191) NULL AFTER subject_id" },
     { name: "course_id", ddl: "ADD COLUMN course_id VARCHAR(191) NULL AFTER category_id" },
@@ -133,21 +141,59 @@ async function ensureQaColumns(): Promise<void> {
   ensureQaColumnsReady = true;
 }
 
-/** Seed the default subjects once when the table is empty. */
+/**
+ * One-time migration: seed the four canonical Q&A subject cards and retire
+ * legacy/unwanted cards (inactive rows stay in the DB so old questions are
+ * not destroyed). A marker row guarantees deleted subjects never reappear.
+ */
 export async function ensureQaSeed(): Promise<void> {
   if (ensureQaSeedReady) return;
   await ensureTables();
-  const rows = await query<{ total: number }[]>(
-    "SELECT COUNT(*) AS total FROM qa_subjects",
+  await exec(
+    `CREATE TABLE IF NOT EXISTS qa_subject_migrations (
+      id VARCHAR(64) NOT NULL PRIMARY KEY,
+      applied_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
   );
-  if ((rows[0]?.total ?? 0) > 0) return;
-  for (const subject of SEED_SUBJECTS) {
+  const applied = await query<{ id: string }[]>(
+    "SELECT id FROM qa_subject_migrations WHERE id = ? LIMIT 1",
+    [SUBJECT_SEED_MIGRATION],
+  );
+  if (applied.length === 0) {
+    for (const subject of CANONICAL_QA_SUBJECTS) {
+      await exec(
+        `INSERT INTO qa_subjects (subject_id, name, sort_order, is_active, icon)
+         VALUES (?, ?, ?, 1, ?)
+         ON DUPLICATE KEY UPDATE
+           name = IF(name = '' OR name IS NULL, VALUES(name), name),
+           sort_order = sort_order,
+           is_active = 1,
+           icon = IF(icon = '' OR icon IS NULL, VALUES(icon), icon)`,
+        [subject.id, subject.name, subject.order, subject.icon],
+      );
+    }
+    const legacyPlaceholders = LEGACY_QA_SUBJECT_IDS.map(() => "?").join(", ");
     await exec(
-      "INSERT IGNORE INTO qa_subjects (subject_id, name, sort_order) VALUES (?, ?, ?)",
-      [subject.id, subject.name, subject.order],
+      `UPDATE qa_subjects SET is_active = 0
+        WHERE subject_id IN (${legacyPlaceholders})`,
+      LEGACY_QA_SUBJECT_IDS,
+    );
+    await exec(
+      "INSERT IGNORE INTO qa_subject_migrations (id) VALUES (?)",
+      [SUBJECT_SEED_MIGRATION],
     );
   }
   ensureQaSeedReady = true;
+}
+
+function mapSubject(row: SubjectRow): QaSubject {
+  const icon = isQaIconKey(row.icon) ? row.icon : autoQaSubjectIcon(row.name);
+  return {
+    id: row.subject_id,
+    name: row.name,
+    order: Number(row.sort_order) || 0,
+    icon,
+  };
 }
 
 export async function fetchQaSubjects(
@@ -157,15 +203,11 @@ export async function fetchQaSubjects(
   try {
     await ensureQaSeed();
     const rows = await query<SubjectRow[]>(
-      `SELECT subject_id, name, sort_order, is_active FROM qa_subjects
+      `SELECT subject_id, name, sort_order, is_active, icon FROM qa_subjects
        ${activeOnly ? "WHERE is_active = 1" : ""}
        ORDER BY sort_order ASC, name ASC`,
     );
-    return rows.map((row) => ({
-      id: row.subject_id,
-      name: row.name,
-      order: Number(row.sort_order) || 0,
-    }));
+    return rows.map(mapSubject);
   } catch {
     return [];
   }
@@ -175,13 +217,19 @@ export async function saveQaSubject(
   id: string,
   name: string,
   sortOrder: number,
+  icon?: string,
 ): Promise<void> {
   await ensureTables();
+  const iconKey = isQaIconKey(icon) ? icon : autoQaSubjectIcon(name);
   await exec(
-    `INSERT INTO qa_subjects (subject_id, name, sort_order, is_active)
-     VALUES (?, ?, ?, 1)
-     ON DUPLICATE KEY UPDATE name = VALUES(name), sort_order = VALUES(sort_order)`,
-    [id, name, sortOrder],
+    `INSERT INTO qa_subjects (subject_id, name, sort_order, is_active, icon)
+     VALUES (?, ?, ?, 1, ?)
+     ON DUPLICATE KEY UPDATE
+       name = VALUES(name),
+       sort_order = VALUES(sort_order),
+       is_active = 1,
+       icon = VALUES(icon)`,
+    [id, name, sortOrder, iconKey],
   );
 }
 
@@ -197,16 +245,44 @@ export async function setQaSubjectActive(
 }
 
 export async function deleteQaSubject(id: string): Promise<boolean> {
+  if (!isMysqlConfigured) return false;
   await ensureTables();
-  const result = await exec(
-    "DELETE FROM qa_questions WHERE subject_id = ?",
-    [id],
-  );
-  const removed = await exec(
-    "DELETE FROM qa_subjects WHERE subject_id = ?",
-    [id],
-  );
-  return (removed.affectedRows ?? 0) > 0 || (result.affectedRows ?? 0) > 0;
+  const subjectId = id.trim();
+  if (!subjectId) return false;
+  return withTransaction(async (conn) => {
+    const [questionRows] = await conn.query(
+      "SELECT question_id FROM qa_questions WHERE subject_id = ?",
+      [subjectId],
+    );
+    const questionIds = (questionRows as Array<{ question_id?: string }>)
+      .map((row) => row.question_id)
+      .filter((value): value is string => Boolean(value));
+    if (questionIds.length > 0) {
+      try {
+        const placeholders = questionIds.map(() => "?").join(", ");
+        await conn.query(
+          `DELETE FROM student_favourites
+            WHERE item_type = 'qa' AND item_id IN (${placeholders})`,
+          questionIds,
+        );
+      } catch {
+        // Favourites table may not exist on older installs — continue safely.
+      }
+    }
+    const [questionResult] = await conn.query(
+      "DELETE FROM qa_questions WHERE subject_id = ?",
+      [subjectId],
+    );
+    const [subjectResult] = await conn.query(
+      "DELETE FROM qa_subjects WHERE subject_id = ?",
+      [subjectId],
+    );
+    const removedQuestions =
+      (questionResult as unknown as { affectedRows?: number }).affectedRows ?? 0;
+    const removedSubject =
+      (subjectResult as unknown as { affectedRows?: number }).affectedRows ?? 0;
+    return removedSubject > 0 || removedQuestions > 0;
+  });
 }
 
 function formatQaDate(ms: number | null): string {
@@ -286,7 +362,7 @@ export async function fetchQaQuestions(options: {
               q.image_url, q.student_uid, q.student_name, q.text,
               q.answer_text, q.answered_by, q.answered_at, q.status, q.created_at,
               cat.name AS category_name, c.name AS course_name,
-              COALESCE(cs.name, qs.name) AS subject_name
+              COALESCE(qs.name, cs.name) AS subject_name
          FROM qa_questions q
          LEFT JOIN course_categories cat ON cat.id = q.category_id
          LEFT JOIN catalog_courses c ON c.slug = q.course_id
@@ -427,55 +503,23 @@ export function matchCategoryId(
 }
 
 /**
- * Subjects for the Q&A browse tabs. Primary source is the Course Control
- * subjects actually assigned to courses; legacy qa_subjects rows that still
- * have questions are merged in so old data stays visible.
+ * Subjects for Q&A browse/admin cards. `qa_subjects` is the single managed
+ * source, so deleting a card removes it everywhere (Course Control subjects
+ * are never touched or mixed into Q&A cards).
  */
 export async function fetchQaBrowseSubjects(): Promise<QaSubject[]> {
   if (!isMysqlConfigured) return [];
   try {
-    await ensureTables();
     await ensureQaSeed();
-    const rows = await query<{ id: string; name: string; ord: number }[]>(
-      `SELECT ids.id, MIN(ids.name) AS name, MIN(ids.ord) AS ord
-         FROM (
-           SELECT cs.id AS id, cs.name AS name, cs.sort_order AS ord
-             FROM course_subjects cs
-             JOIN course_subject_assignments a ON a.subject_id = cs.id
-            WHERE cs.is_active = 1
-            UNION
-           SELECT qs.subject_id AS id, qs.name AS name, qs.sort_order AS ord
-             FROM qa_subjects qs
-            WHERE qs.is_active = 1
-         ) AS ids
-        GROUP BY ids.id
-        ORDER BY ord ASC, name ASC`,
+    const rows = await query<SubjectRow[]>(
+      `SELECT subject_id, name, sort_order, is_active, icon
+         FROM qa_subjects
+        WHERE is_active = 1
+        ORDER BY sort_order ASC, name ASC`,
     );
-    // Fallback to seed when DB has no rows yet (e.g., fresh install with no course assignments).
-    // Guarantees the 5 core Q&A subjects are always present; Guideline is appended caller-side.
-    if (rows.length === 0) {
-      return SEED_SUBJECTS.map((s) => ({ id: s.id, name: s.name, order: s.order }));
-    }
-    // Ensure the canonical 5 are present even if course_subjects filtering hid them.
-    // Deduplicate by id OR name (covers course_subjects that use UUIDs but same display name).
-    const presentIds = new Set(rows.map((r) => r.id));
-    const presentNames = new Set(rows.map((r) => r.name.toLowerCase().trim()));
-    const missing = SEED_SUBJECTS.filter(
-      (s) => !presentIds.has(s.id) && !presentNames.has(s.name.toLowerCase()),
-    );
-    const merged = [
-      ...rows.map((row) => ({ id: row.id, name: row.name, ord: Number(row.ord) || 999 })),
-      ...missing.map((s) => ({ id: s.id, name: s.name, ord: s.order })),
-    ];
-    merged.sort((a, b) => a.ord - b.ord || a.name.localeCompare(b.name));
-    return merged.map((row, index) => ({
-      id: row.id,
-      name: row.name,
-      order: index + 1,
-    }));
+    return rows.map(mapSubject);
   } catch {
-    // On query failure, still return the seeded subjects so the UI never shows only Guideline.
-    return SEED_SUBJECTS.map((s) => ({ id: s.id, name: s.name, order: s.order }));
+    return CANONICAL_QA_SUBJECTS.map((subject) => ({ ...subject }));
   }
 }
 

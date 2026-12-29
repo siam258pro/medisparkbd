@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "MediSpark Q&A — select a subject, view community questions and teacher answers, and ask your own questions.",
 };
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export default async function QaPage({
   searchParams,
@@ -21,11 +21,7 @@ export default async function QaPage({
     fetchQaQuestions({}),
     fetchQaAskCardSettings(),
   ]);
-  // Guideline is a built-in static card, not DB-managed.
-  const subjects = [
-    ...dbSubjects,
-    { id: "guideline", name: "Guideline", order: 9999 },
-  ];
+  const subjects = dbSubjects;
   // Deep-link support (`/qa?subject=<id>`): validate server-side so the
   // first paint already shows the subject — Back then falls back to `/qa`.
   const resolvedParams = searchParams ? await searchParams : undefined;

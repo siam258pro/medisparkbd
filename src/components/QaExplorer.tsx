@@ -293,10 +293,9 @@ export default function QaExplorer({
     [subjects, questions]
   );
 
-  const selectedSubject =
-    selectedSubjectId === "guideline"
-      ? { id: "guideline", name: "Guideline", order: 999 }
-      : subjects.find((subject) => subject.id === selectedSubjectId);
+  const selectedSubject = subjects.find(
+    (subject) => subject.id === selectedSubjectId
+  );
 
   const isGuideline = selectedSubjectId === "guideline";
 
@@ -304,6 +303,7 @@ export default function QaExplorer({
 
   useEffect(() => {
     if (!user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setQaFavIds(new Set());
       return;
     }

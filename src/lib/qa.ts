@@ -2,6 +2,8 @@ export type QaSubject = {
   id: string;
   name: string;
   order: number;
+  /** Persisted Lucide icon key (falls back to auto-selection by name). */
+  icon?: string;
 };
 
 export type QaQuestionStatus = "answered" | "unanswered";

@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requirePermission, requireAnyPermission } from "@/lib/admin";
+import { requireAnyPermission } from "@/lib/admin";
 import { isMysqlConfigured } from "@/lib/mysql";
+import { autoQaSubjectIcon, isQaIconKey } from "@/lib/qa-icons";
 import {
-  fetchQaBrowseSubjects,
   fetchQaSubjects,
   fetchQaQuestions,
   saveQaSubject,
@@ -37,16 +37,7 @@ export async function GET(request: NextRequest) {
       : undefined;
 
   if (subjectId) {
-    const [legacySubjects, courseSubjects] = await Promise.all([
-      fetchQaSubjects(false),
-      fetchQaBrowseSubjects(),
-    ]);
-    const seen = new Set<string>();
-    const subjects = [...legacySubjects, ...courseSubjects].filter((subject) => {
-      if (seen.has(subject.id)) return false;
-      seen.add(subject.id);
-      return true;
-    });
+    const subjects = await fetchQaSubjects(true);
     const subject = subjects.find((s) => s.id === subjectId);
     if (!subject) {
       return NextResponse.json({ error: "Unknown subject." }, { status: 404 });
@@ -59,19 +50,10 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const [legacySubjects, courseSubjects, questions] = await Promise.all([
-    fetchQaSubjects(false),
-    fetchQaBrowseSubjects(),
+  const [subjects, questions] = await Promise.all([
+    fetchQaSubjects(true),
     fetchQaQuestions({}),
   ]);
-  // Merge legacy Q&A subjects with the Course Control subjects so every
-  // question (old and new course-context ones) is reachable from the UI.
-  const seen = new Set<string>();
-  const subjects = [...legacySubjects, ...courseSubjects].filter((subject) => {
-    if (seen.has(subject.id)) return false;
-    seen.add(subject.id);
-    return true;
-  });
   return NextResponse.json(
     { subjects, questions },
     { headers: { "Cache-Control": "no-store" } },
@@ -95,7 +77,13 @@ export async function POST(request: NextRequest) {
     );
   }
   const body = (await request.json().catch(() => null)) as
-    | { action?: unknown; name?: unknown; questionId?: unknown; content?: unknown }
+    | {
+        action?: unknown;
+        name?: unknown;
+        icon?: unknown;
+        questionId?: unknown;
+        content?: unknown;
+      }
     | null;
 
   if (body?.action === "addSubject") {
@@ -106,24 +94,30 @@ export async function POST(request: NextRequest) {
         { status: 400 },
       );
     }
-    const existing = await fetchQaSubjects(false);
-    if (existing.some((s) => s.name.toLowerCase() === name.toLowerCase())) {
+    const rawIcon = typeof body.icon === "string" ? body.icon.trim() : "";
+    if (rawIcon && !isQaIconKey(rawIcon)) {
+      return NextResponse.json({ error: "Choose a valid icon." }, { status: 400 });
+    }
+    const activeSubjects = await fetchQaSubjects(true);
+    if (activeSubjects.some((s) => s.name.toLowerCase() === name.toLowerCase())) {
       return NextResponse.json(
         { error: "A subject with this name already exists." },
         { status: 400 },
       );
     }
     const id = slugify(name) || `subject-${Date.now().toString(36)}`;
-    const maxOrder = existing.reduce((max, s) => Math.max(max, s.order), 0);
+    const allSubjects = await fetchQaSubjects(false);
+    const maxOrder = allSubjects.reduce((max, s) => Math.max(max, s.order), 0);
+    const icon = rawIcon && isQaIconKey(rawIcon) ? rawIcon : autoQaSubjectIcon(name);
     try {
-      await saveQaSubject(id, name, maxOrder + 1);
+      await saveQaSubject(id, name, maxOrder + 1, icon);
     } catch {
       return NextResponse.json(
         { error: "Failed to add the subject." },
         { status: 500 },
       );
     }
-    return NextResponse.json({ subjects: await fetchQaSubjects(false) }, { status: 201 });
+    return NextResponse.json({ subjects: await fetchQaSubjects(true) }, { status: 201 });
   }
 
   if (body?.action === "answer") {
@@ -152,7 +146,7 @@ export async function POST(request: NextRequest) {
 }
 
 /**
- * PUT — rename a subject: { subjectId, name }.
+ * PUT — update a subject: { subjectId, name, icon? }.
  * DELETE — ?subject=<id> removes the subject and its questions;
  *          ?question=<id> removes one question.
  */
@@ -162,31 +156,41 @@ export async function PUT(request: NextRequest) {
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
   const body = (await request.json().catch(() => null)) as
-    | { subjectId?: unknown; name?: unknown }
+    | { subjectId?: unknown; name?: unknown; icon?: unknown }
     | null;
   const subjectId =
     typeof body?.subjectId === "string" ? body.subjectId.trim() : "";
   const name = typeof body?.name === "string" ? body.name.trim() : "";
+  const rawIcon = typeof body?.icon === "string" ? body.icon.trim() : "";
   if (!subjectId || name.length < 2 || name.length > 80) {
     return NextResponse.json(
       { error: "Subject and a valid new name are required." },
       { status: 400 },
     );
   }
-  const subjects = await fetchQaSubjects(false);
+  if (rawIcon && !isQaIconKey(rawIcon)) {
+    return NextResponse.json({ error: "Choose a valid icon." }, { status: 400 });
+  }
+  const subjects = await fetchQaSubjects(true);
   const current = subjects.find((s) => s.id === subjectId);
   if (!current) {
     return NextResponse.json({ error: "Unknown subject." }, { status: 404 });
   }
+  const icon =
+    rawIcon && isQaIconKey(rawIcon)
+      ? rawIcon
+      : isQaIconKey(current.icon)
+        ? current.icon
+        : autoQaSubjectIcon(name);
   try {
-    await saveQaSubject(subjectId, name, current.order);
+    await saveQaSubject(subjectId, name, current.order, icon);
   } catch {
     return NextResponse.json(
       { error: "Failed to update the subject." },
       { status: 500 },
     );
   }
-  return NextResponse.json({ subjects: await fetchQaSubjects(false) });
+  return NextResponse.json({ subjects: await fetchQaSubjects(true) });
 }
 
 export async function DELETE(request: NextRequest) {
@@ -201,12 +205,12 @@ export async function DELETE(request: NextRequest) {
     const ok = await deleteQaSubject(subjectId);
     if (!ok) {
       return NextResponse.json(
-        { error: "Failed to delete the subject." },
-        { status: 500 },
+        { error: "Subject not found or already deleted." },
+        { status: 404 },
       );
     }
     const [subjects, questions] = await Promise.all([
-      fetchQaSubjects(false),
+      fetchQaSubjects(true),
       fetchQaQuestions({}),
     ]);
     return NextResponse.json({ subjects, questions });
