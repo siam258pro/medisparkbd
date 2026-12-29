@@ -1,7 +1,13 @@
 // Course-wise content structure — shared by admin, student APIs and UI.
 // Pure logic only (no server imports) so client components can use it.
 
-export type CourseContentLayout = "flow-1" | "flow-2" | "flow-3" | "flow-4" | "flow-5";
+export type CourseContentLayout =
+  | "dynamic"
+  | "flow-1"
+  | "flow-2"
+  | "flow-3"
+  | "flow-4"
+  | "flow-5";
 
 /** Legacy name matchers for courses saved before the per-course setting. */
 const DIRECT_CONTENT_MATCHERS = ["sscbiology", "botany", "zoology"];
@@ -24,6 +30,8 @@ export function isDirectContent(
   name?: string | null,
   slug?: string | null,
 ): boolean {
+  // Dynamic layer-based courses never use the old direct flow.
+  if (layout === "dynamic") return false;
   // New flow values: flow-1 = direct
   if (layout === "flow-1") return true;
   // Fallback: name-based heuristic for courses without explicit layout

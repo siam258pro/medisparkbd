@@ -17,7 +17,12 @@ import {
   type Notice,
 } from "@/components/admin/admin-ui";
 import { MediaUploadField } from "@/components/admin/MediaUploadField";
-import type { CatalogCourse, CourseDetails } from "@/lib/courses-admin";
+import LayerStructureBuilder, { makeDefaultStructure } from "@/components/admin/LayerStructureBuilder";
+import {
+  normalizeCourseStructurePayload,
+  type CourseStructureDraft,
+} from "@/lib/course-structure-shared";
+import type { CatalogCourse, CourseContentLayout, CourseDetails } from "@/lib/courses-admin";
 
 export type CategoryCourse = CatalogCourse & {
   totalClasses?: number;
@@ -45,7 +50,7 @@ const EMPTY_FORM = {
   couponEnabled: false,
   featured: false,
   qaAccess: true,
-  contentLayout: "flow-1" as "flow-1" | "flow-2" | "flow-3" | "flow-4" | "flow-5",
+  contentLayout: "dynamic" as CourseContentLayout,
   courseDuration: "",
   courseDescription: "",
   courseFeatures: "",
@@ -91,6 +96,9 @@ export default function CategoryCourseManager({
   const [routineUploading, setRoutineUploading] = useState(false);
   const [routineError, setRoutineError] = useState<string | null>(null);
   const [routinePreview, setRoutinePreview] = useState<string | null>(null);
+  const [structure, setStructure] = useState<CourseStructureDraft>(() => makeDefaultStructure(1));
+  const [structureLoading, setStructureLoading] = useState(false);
+  const [structureError, setStructureError] = useState<string | null>(null);
 
   // Deep links: ?edit=<slug> opens that course's edit form, ?add=1 opens add.
   const searchParams = useSearchParams();
@@ -191,12 +199,24 @@ export default function CategoryCourseManager({
       ...EMPTY_FORM,
       batchId: defaultBatchFor(category.slug),
     });
+    setStructure(makeDefaultStructure(1));
+    setStructureLoading(false);
+    setStructureError(null);
     setMentorIds([]);
     setEditingSlug(null);
     setShowForm(true);
     setNotice(null);
     setRoutineError(null);
     setRoutinePreview(null);
+  }
+
+  function normalizeLayout(value: unknown): CourseContentLayout {
+    const v = String(value ?? "").trim();
+    if (v === "dynamic") return "dynamic";
+    if (v === "flow-1" || v === "flow-2" || v === "flow-3" || v === "flow-4" || v === "flow-5") return v;
+    if (v === "paper") return "flow-2";
+    if (v === "subject") return "flow-3";
+    return "flow-1";
   }
 
   function openEdit(course: CategoryCourse) {
@@ -215,9 +235,7 @@ export default function CategoryCourseManager({
       couponEnabled: course.couponEnabled,
       featured: course.featured,
       qaAccess: course.qaAccess !== false,
-      contentLayout: (course.contentLayout === "flow-1" || course.contentLayout === "flow-2" || course.contentLayout === "flow-3" || course.contentLayout === "flow-4" || course.contentLayout === "flow-5"
-        ? course.contentLayout
-        : String(course.contentLayout) === "paper" ? "flow-2" : String(course.contentLayout) === "subject" ? "flow-3" : "flow-1"),
+      contentLayout: normalizeLayout(course.contentLayout),
       courseDuration: details?.duration ?? "",
       courseDescription: details?.description ?? "",
       courseFeatures: (course.features ?? []).join("\n"),
@@ -244,9 +262,42 @@ export default function CategoryCourseManager({
     setNotice(null);
     setRoutineError(null);
     setRoutinePreview(null);
+    const layout = normalizeLayout(course.contentLayout);
+    setStructureError(null);
+    if (layout === "dynamic") {
+      setStructureLoading(true);
+      fetch(`/api/admin/course-structure?slug=${encodeURIComponent(course.slug)}`, {
+        cache: "no-store",
+        headers: gate.headers,
+      })
+        .then(async (response) => {
+          const data = (await response.json().catch(() => null)) as
+            | { structure?: unknown; error?: string }
+            | null;
+          if (!response.ok) throw new Error(data?.error || "Failed to load course structure.");
+          return data;
+        })
+        .then((data) => {
+          setStructure(normalizeCourseStructurePayload(data?.structure, 1));
+        })
+        .catch((error: unknown) => {
+          setStructure(makeDefaultStructure(1));
+          setStructureError(
+            error instanceof Error ? error.message : "Failed to load course structure.",
+          );
+        })
+        .finally(() => setStructureLoading(false));
+    } else {
+      setStructureLoading(false);
+      setStructure(makeDefaultStructure(1));
+    }
   }
 
   async function handleSave() {
+    if (!(editingSlug && form.contentLayout !== "dynamic") && structureError) {
+      setNotice({ kind: "error", text: structureError });
+      return;
+    }
     setBusy(true);
     setNotice(null);
     try {
@@ -267,6 +318,13 @@ export default function CategoryCourseManager({
           ...form,
           // Mandatory relationship — the open category owns this course.
           categoryId: category.id,
+          ...(editingSlug && form.contentLayout !== "dynamic"
+            ? { contentLayout: form.contentLayout }
+            : {
+                contentLayout: "dynamic",
+                layers: structure.layers,
+                options: structure.options,
+              }),
           features: form.courseFeatures.split("\n").map((s) => s.trim()).filter(Boolean),
           examFeatures: form.examFeatures.split("\n").map((s) => s.trim()).filter(Boolean),
           mentorIds,
@@ -821,192 +879,32 @@ export default function CategoryCourseManager({
                   onChange={(e) => setForm({ ...form, courseDuration: e.target.value })} />
               </div>
               <div className="sm:col-span-2">
-                <label className={labelClass}>Select Course Content Flow *</label>
-                <p className="mb-3 text-xs text-slate-500 admin-dark:text-slate-400">
-                  Choose how content is organized for students. This cannot be changed later without affecting existing content.
-                </p>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                  {/* Flow 1 — Direct */}
-                  <button
-                    type="button"
-                    onClick={() => setForm({ ...form, contentLayout: "flow-1" })}
-                    className={`group relative flex flex-col items-start rounded-xl border p-4 text-left transition ${
-                      form.contentLayout === "flow-1"
-                        ? "border-primary-500/60 bg-primary-600/10 shadow-md shadow-primary-900/20"
-                        : "border-ink/15 bg-dark-900 hover:border-primary-500/30"
-                    }`}
-                  >
-                    <div className="flex w-full items-center justify-between">
-                      <span className={`text-sm font-bold ${form.contentLayout === "flow-1" ? "text-primary-700 admin-dark:text-primary-300" : "text-heading"}`}>
-                        Flow 1
-                      </span>
-                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                        form.contentLayout === "flow-1"
-                          ? "bg-primary-500/20 text-primary-700 admin-dark:text-primary-300"
-                          : "bg-ink/10 text-neutral-500"
-                      }`}>
-                        Direct
-                      </span>
+                {form.contentLayout === "dynamic" ? (
+                  structureError ? (
+                    <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-xs font-semibold text-red-400">
+                      {structureError} — reload the course to try again before saving.
                     </div>
-                    <p className="mt-1 text-[11px] text-neutral-400">Basic/simple subject-based course</p>
-                    {/* Hierarchy preview */}
-                    <div className="mt-3 w-full rounded-lg border border-ink/10 bg-dark-950 p-2.5">
-                      <div className="flex flex-col gap-1 text-[10px]">
-                        <div className="rounded bg-primary-500/15 px-2 py-1 text-center font-bold text-primary-300">Course</div>
-                        <div className="ml-2 text-center text-neutral-600">↓</div>
-                        <div className="rounded bg-ink/10 px-2 py-1 text-center font-semibold text-neutral-300">Class / Exam / Materials / Archive</div>
-                        <div className="ml-2 text-center text-neutral-600">↓</div>
-                        <div className="rounded bg-ink/10 px-2 py-1 text-center font-semibold text-neutral-300">Chapter</div>
-                        <div className="ml-2 text-center text-neutral-600">↓</div>
-                        <div className="rounded bg-ink/10 px-2 py-1 text-center font-semibold text-neutral-300">Content</div>
-                      </div>
-                    </div>
-                    {form.contentLayout === "flow-1" && (
-                      <div className="absolute right-2 top-2">
-                        <svg className="h-5 w-5 text-primary-400" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                        </svg>
-                      </div>
-                    )}
-                  </button>
-
-                  {/* Flow 2 — Paper */}
-                  <button
-                    type="button"
-                    onClick={() => setForm({ ...form, contentLayout: "flow-2" })}
-                    className={`group relative flex flex-col items-start rounded-xl border p-4 text-left transition ${
-                      form.contentLayout === "flow-2"
-                        ? "border-primary-500/60 bg-primary-600/10 shadow-md shadow-primary-900/20"
-                        : "border-ink/15 bg-dark-900 hover:border-primary-500/30"
-                    }`}
-                  >
-                    <div className="flex w-full items-center justify-between">
-                      <span className={`text-sm font-bold ${form.contentLayout === "flow-2" ? "text-primary-700 admin-dark:text-primary-300" : "text-heading"}`}>
-                        Flow 2
-                      </span>
-                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                        form.contentLayout === "flow-2"
-                          ? "bg-primary-500/20 text-primary-700 admin-dark:text-primary-300"
-                          : "bg-ink/10 text-neutral-500"
-                      }`}>
-                        Paper
-                      </span>
-                    </div>
-                    <p className="mt-1 text-[11px] text-neutral-400">Paper-based course (1st/2nd Paper)</p>
-                    {/* Hierarchy preview */}
-                    <div className="mt-3 w-full rounded-lg border border-ink/10 bg-dark-950 p-2.5">
-                      <div className="flex flex-col gap-1 text-[10px]">
-                        <div className="rounded bg-primary-500/15 px-2 py-1 text-center font-bold text-primary-300">Course</div>
-                        <div className="ml-2 text-center text-neutral-600">↓</div>
-                        <div className="rounded bg-ink/10 px-2 py-1 text-center font-semibold text-neutral-300">1st Paper / 2nd Paper</div>
-                        <div className="ml-2 text-center text-neutral-600">↓</div>
-                        <div className="rounded bg-ink/10 px-2 py-1 text-center font-semibold text-neutral-300">Class / Exam / Materials / Archive</div>
-                        <div className="ml-2 text-center text-neutral-600">↓</div>
-                        <div className="rounded bg-ink/10 px-2 py-1 text-center font-semibold text-neutral-300">Chapter</div>
-                        <div className="ml-2 text-center text-neutral-600">↓</div>
-                        <div className="rounded bg-ink/10 px-2 py-1 text-center font-semibold text-neutral-300">Content</div>
-                      </div>
-                    </div>
-                    {form.contentLayout === "flow-2" && (
-                      <div className="absolute right-2 top-2">
-                        <svg className="h-5 w-5 text-primary-400" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                        </svg>
-                      </div>
-                    )}
-                  </button>
-
-                  {/* Flow 3 — Subject */}
-                  <button
-                    type="button"
-                    onClick={() => setForm({ ...form, contentLayout: "flow-3" })}
-                    className={`group relative flex flex-col items-start rounded-xl border p-4 text-left transition ${
-                      form.contentLayout === "flow-3"
-                        ? "border-primary-500/60 bg-primary-600/10 shadow-md shadow-primary-900/20"
-                        : "border-ink/15 bg-dark-900 hover:border-primary-500/30"
-                    }`}
-                  >
-                    <div className="flex w-full items-center justify-between">
-                      <span className={`text-sm font-bold ${form.contentLayout === "flow-3" ? "text-primary-700 admin-dark:text-primary-300" : "text-heading"}`}>
-                        Flow 3
-                      </span>
-                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                        form.contentLayout === "flow-3"
-                          ? "bg-primary-500/20 text-primary-700 admin-dark:text-primary-300"
-                          : "bg-ink/10 text-neutral-500"
-                      }`}>
-                        Subject
-                      </span>
-                    </div>
-                    <p className="mt-1 text-[11px] text-neutral-400">Multi-subject course (Medical Admission)</p>
-                    {/* Hierarchy preview */}
-                    <div className="mt-3 w-full rounded-lg border border-ink/10 bg-dark-950 p-2.5">
-                      <div className="flex flex-col gap-1 text-[10px]">
-                        <div className="rounded bg-primary-500/15 px-2 py-1 text-center font-bold text-primary-300">Course</div>
-                        <div className="ml-2 text-center text-neutral-600">↓</div>
-                        <div className="rounded bg-ink/10 px-2 py-1 text-center font-semibold text-neutral-300">Subject</div>
-                        <div className="ml-2 text-center text-neutral-600">↓</div>
-                        <div className="rounded bg-ink/10 px-2 py-1 text-center font-semibold text-neutral-300">Class / Exam / Materials / Archive</div>
-                        <div className="ml-2 text-center text-neutral-600">↓</div>
-                        <div className="rounded bg-ink/10 px-2 py-1 text-center font-semibold text-neutral-300">Chapter</div>
-                        <div className="ml-2 text-center text-neutral-600">↓</div>
-                        <div className="rounded bg-ink/10 px-2 py-1 text-center font-semibold text-neutral-300">Content</div>
-                      </div>
-                    </div>
-                    {form.contentLayout === "flow-3" && (
-                      <div className="absolute right-2 top-2">
-                        <svg className="h-5 w-5 text-primary-400" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                        </svg>
-                      </div>
-                    )}
-                  </button>
-
-                  {/* Course Flow 4 — Exam Flow (Course → 4 Exam Cards) */}
-                  <button
-                    type="button"
-                    onClick={() => setForm({ ...form, contentLayout: "flow-5" })}
-                    className={`group relative flex flex-col items-start rounded-xl border p-4 text-left transition ${
-                      form.contentLayout === "flow-5"
-                        ? "border-primary-500/60 bg-primary-600/10 shadow-md shadow-primary-900/20"
-                        : "border-ink/15 bg-dark-900 hover:border-primary-500/30"
-                    }`}
-                  >
-                    <div className="flex w-full items-center justify-between">
-                      <span className={`text-sm font-bold ${form.contentLayout === "flow-5" ? "text-primary-700 admin-dark:text-primary-300" : "text-heading"}`}>
-                        Course Flow 4
-                      </span>
-                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                        form.contentLayout === "flow-5"
-                          ? "bg-primary-500/20 text-primary-700 admin-dark:text-primary-300"
-                          : "bg-ink/10 text-neutral-500"
-                      }`}>
-                        Exam Flow
-                      </span>
-                    </div>
-                    <p className="mt-1 text-[11px] text-neutral-400">Course → 4 exam cards (topic-wise + finals)</p>
-                    {/* Hierarchy preview */}
-                    <div className="mt-3 w-full rounded-lg border border-ink/10 bg-dark-950 p-2.5">
-                      <div className="flex flex-col gap-1 text-[10px]">
-                        <div className="rounded bg-primary-500/15 px-2 py-1 text-center font-bold text-primary-300">Course</div>
-                        <div className="ml-2 text-center text-neutral-600">↓</div>
-                        <div className="rounded bg-ink/10 px-2 py-1 text-center font-semibold text-neutral-300">Topic-wise / Paper / Subject / Model</div>
-                        <div className="ml-2 text-center text-neutral-600">↓</div>
-                        <div className="rounded bg-ink/10 px-2 py-1 text-center font-semibold text-neutral-300">Subject (topic-wise only)</div>
-                        <div className="ml-2 text-center text-neutral-600">↓</div>
-                        <div className="rounded bg-ink/10 px-2 py-1 text-center font-semibold text-neutral-300">Exam</div>
-                      </div>
-                    </div>
-                    <p className="mt-2 text-[10px] leading-tight text-neutral-500">Topic-wise → 8 subjects; finals list exams directly</p>
-                    {form.contentLayout === "flow-5" && (
-                      <div className="absolute right-2 top-2">
-                        <svg className="h-5 w-5 text-primary-400" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                        </svg>
-                      </div>
-                    )}
-                  </button>
-                </div>
+                  ) : structureLoading ? (
+                    <p className="rounded-xl border border-dashed border-ink/15 px-4 py-8 text-center text-xs text-neutral-400">
+                      Loading course structure…
+                    </p>
+                  ) : (
+                    <LayerStructureBuilder
+                      value={structure}
+                      onChange={setStructure}
+                      disabled={busy}
+                    />
+                  )
+                ) : (
+                  <div className="rounded-2xl border border-primary-500/40 bg-primary-600/5 p-4">
+                    <p className="text-xs font-bold uppercase tracking-wide text-primary-600">
+                      Course Content Structure
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-neutral-400">
+                      This existing course keeps its historical content structure unchanged. New courses use only the Dynamic Layer-Based Course Structure builder.
+                    </p>
+                  </div>
+                )}
               </div>
               <div className="sm:col-span-2">
                 <label className={labelClass} htmlFor="ccm-cd-desc">Course Description (detailed)</label>
@@ -1173,7 +1071,7 @@ export default function CategoryCourseManager({
             </div>
 
             <div className="mt-6 flex gap-3">
-              <button type="button" onClick={handleSave} disabled={busy || routineUploading} className={buttonPrimaryClass}>
+              <button type="button" onClick={handleSave} disabled={busy || routineUploading || structureLoading || Boolean(structureError)} className={buttonPrimaryClass}>
                 {busy ? "Saving…" : editingSlug ? "Update Course" : "Create Course"}
               </button>
               <button type="button" onClick={() => setShowForm(false)} className={buttonSecondaryClass}>

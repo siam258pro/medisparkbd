@@ -7,6 +7,7 @@ import { CourseSubjectsView } from "@/components/dashboard/CourseLevels";
 import DirectContentView from "@/components/dashboard/CourseContentCards";
 import { Flow4DirectCourseView } from "@/components/dashboard/Flow4Student";
 import { Flow5CourseView } from "@/components/dashboard/Flow5Exams";
+import DynamicCourseContent from "@/components/dashboard/DynamicCourseContent";
 import { AccessLoading } from "@/components/auth/AccessGuard";
 
 type CourseMeta = { contentLayout?: string; name?: string; slug?: string };
@@ -47,11 +48,17 @@ export default function EnrolledCourseRouter({ slug }: { slug: string }) {
 
   useEffect(() => {
     if (authLoading || !user) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
   }, [authLoading, user, load]);
 
   if (authLoading || state === "loading" || layout === null) {
     return <AccessLoading label="Loading course…" />;
+  }
+
+  // Dynamic Layer-Based structure (new courses).
+  if (layout === "dynamic") {
+    return <DynamicCourseContent slug={slug} />;
   }
 
   // Flow-5: NEW Exam Flow — Course → 4 Exam Cards (existing flows untouched)

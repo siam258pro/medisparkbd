@@ -69,7 +69,13 @@ export function normalizeCatalogCategory(value: unknown): CatalogCourseCategory 
  * Backward-compatible: old values 'auto'/'direct'/'paper'/'subject' are
  * mapped to the corresponding flow on read.
  */
-export type CourseContentLayout = "flow-1" | "flow-2" | "flow-3" | "flow-4" | "flow-5";
+export type CourseContentLayout =
+  | "dynamic"
+  | "flow-1"
+  | "flow-2"
+  | "flow-3"
+  | "flow-4"
+  | "flow-5";
 
 /** Flow metadata for display and hierarchy preview. */
 export type FlowMeta = {
@@ -109,6 +115,8 @@ export const CONTENT_FLOWS: FlowMeta[] = [
 /** Map legacy content_layout values to the new flow system. */
 function normalizeContentLayoutRaw(value: unknown): CourseContentLayout {
   const v = String(value ?? "").trim().toLowerCase();
+  // Dynamic Layer-Based structure (new courses).
+  if (v === "dynamic") return "dynamic";
   // Direct mapping for known values.
   if (v === "flow-1" || v === "flow-2" || v === "flow-3" || v === "flow-5") return v;
   // Legacy flow-4 (unused) → migrate to flow-5 (Course Flow 4).
@@ -328,7 +336,7 @@ async function ensureTables(): Promise<void> {
   // Widens the ENUM to accept both old and new values during migration,
   // then narrows to only the new flow values once legacy rows are converted.
   try {
-    await ensureColumn("catalog_courses", "content_layout", "`content_layout` ENUM('auto','direct','paper','subject','flow-1','flow-2','flow-3','flow-4','flow-5') NOT NULL DEFAULT 'auto' AFTER availability");
+    await ensureColumn("catalog_courses", "content_layout", "`content_layout` ENUM('auto','direct','paper','subject','flow-1','flow-2','flow-3','flow-4','flow-5','dynamic') NOT NULL DEFAULT 'dynamic' AFTER availability");
   } catch {
     // Best effort — column may already exist.
   }
@@ -349,7 +357,7 @@ async function ensureTables(): Promise<void> {
     // Narrow the ENUM to only flow values (including flow-4 for the new Course Content → Subject → Content flow
     // and flow-5 for the Exam Flow). Existing rows keep their current layout.
     await exec(
-      `ALTER TABLE catalog_courses MODIFY COLUMN content_layout ENUM('flow-1','flow-2','flow-3','flow-4','flow-5') NOT NULL DEFAULT 'flow-1'`,
+      `ALTER TABLE catalog_courses MODIFY COLUMN content_layout ENUM('dynamic','flow-1','flow-2','flow-3','flow-4','flow-5') NOT NULL DEFAULT 'dynamic'`,
     );
   } catch {
     // Best effort — migration may have already run.
@@ -357,7 +365,7 @@ async function ensureTables(): Promise<void> {
   // Ensure flow-4/flow-5 are accepted even if the ENUM was previously narrowed to fewer values.
   try {
     await exec(
-      `ALTER TABLE catalog_courses MODIFY COLUMN content_layout ENUM('flow-1','flow-2','flow-3','flow-4','flow-5') NOT NULL DEFAULT 'flow-1'`,
+      `ALTER TABLE catalog_courses MODIFY COLUMN content_layout ENUM('dynamic','flow-1','flow-2','flow-3','flow-4','flow-5') NOT NULL DEFAULT 'dynamic'`,
     );
   } catch {
     // Best effort.
@@ -709,12 +717,23 @@ export async function saveCatalogCourse(
   // unpublished → published transition, never on plain edits.
   let wasPublished = false;
   let prevRoutineUrls: string[] = [];
+  let prevCourse: CatalogCourse | null = null;
   try {
     const prev = await fetchCatalogCourse(slug);
+    prevCourse = prev;
     wasPublished = prev?.status === "published";
     prevRoutineUrls = prev?.routineUrls ?? [];
   } catch {
     // No previous row (new course) or transient read failure.
+  }
+
+  // Content structure policy: every NEW course uses the dynamic layer-based
+  // system. Existing legacy courses keep their historical layout untouched.
+  let contentLayout = normalizeContentLayout(input.contentLayout);
+  if (!prevCourse) {
+    contentLayout = "dynamic";
+  } else if (prevCourse.contentLayout !== "dynamic") {
+    contentLayout = prevCourse.contentLayout;
   }
 
   await exec(
@@ -765,7 +784,7 @@ export async function saveCatalogCourse(
       input.couponEnabled ? 1 : 0,
       input.featured ? 1 : 0,
       qaAccess,
-      normalizeContentLayout(input.contentLayout),
+      contentLayout,
       input.totalClasses != null && input.totalClasses !== "" ? Math.max(0, Number(input.totalClasses) || 0) : null,
       input.totalExams != null && input.totalExams !== "" ? Math.max(0, Number(input.totalExams) || 0) : null,
       input.courseDetails ? JSON.stringify(input.courseDetails) : null,
@@ -829,7 +848,7 @@ export async function saveCatalogCourse(
       couponEnabled: Boolean(input.couponEnabled),
       featured: Boolean(input.featured),
       qaAccess: Boolean(qaAccess),
-      contentLayout: normalizeContentLayout(input.contentLayout),
+      contentLayout,
       totalClasses: input.totalClasses != null && input.totalClasses !== "" ? Math.max(0, Number(input.totalClasses) || 0) : undefined,
       totalExams: input.totalExams != null && input.totalExams !== "" ? Math.max(0, Number(input.totalExams) || 0) : undefined,
       courseDetails: (input.courseDetails as CourseDetails | undefined) ?? undefined,

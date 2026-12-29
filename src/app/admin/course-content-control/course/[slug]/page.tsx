@@ -5,6 +5,7 @@ import { use, useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { AccessLoading } from "@/components/auth/AccessGuard";
 import LegacyCourseContent from "@/components/admin/LegacyCourseContent";
+import DynamicStructureManager from "@/components/admin/DynamicStructureManager";
 import { FLOW5_FORMATS, type Flow5Format } from "@/lib/flow5-shared";
 
 type FlowExam = { examFormat?: string | null; topicSubject?: string | null };
@@ -79,6 +80,10 @@ export default function CourseSubjectsPage({ params }: { params: Promise<{ slug:
   }, [authLoading, user, layout, slug]);
 
   if (authLoading || layoutLoading || !user) return <AccessLoading label="Loading course…" />;
+  // Dynamic Layer-Based structure (all newly created courses).
+  if (layout === "dynamic") {
+    return <DynamicStructureManager slug={slug} />;
+  }
   // Non Flow-5 courses keep their own flows (1-3) unchanged.
   if (layout !== "flow-5") {
     return <LegacyCourseContent slug={slug} />;

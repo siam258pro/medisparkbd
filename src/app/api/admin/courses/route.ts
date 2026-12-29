@@ -12,6 +12,7 @@ import {
   setCatalogCourseFlags,
   syncCatalogCategoryIds,
 } from "@/lib/courses-admin";
+import { saveCourseStructure } from "@/lib/course-structure";
 
 export const dynamic = "force-dynamic";
 
@@ -98,6 +99,13 @@ export async function POST(request: NextRequest) {
   }
   try {
     const course = await saveCatalogCourse(body, admin.uid);
+    // New dynamic layer-based structure submitted with the course form.
+    if (Array.isArray(body.layers)) {
+      await saveCourseStructure(course.slug, {
+        layers: body.layers,
+        options: body.options,
+      });
+    }
     await logAdminAction(admin, "course.save", `slug=${course.slug}`, request);
     return NextResponse.json({ course });
   } catch (error) {
