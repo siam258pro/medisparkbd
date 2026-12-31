@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Navbar from "@/components/Navbar";
 import BottomNav from "@/components/BottomNav";
 import Footer from "@/components/Footer";
+import FloatingSocialButtons from "@/components/FloatingSocialButtons";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { LogoProvider } from "@/components/LogoProvider";
 import { WebsiteSettingsProvider } from "@/components/WebsiteSettingsProvider";
@@ -213,6 +214,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                           <HideOnAdmin>
                             <Footer />
                             <BottomNav />
+                            <FloatingSocialButtons />
                           </HideOnAdmin>
                         </NavHistoryProvider>
                       </ExamLockProvider>
