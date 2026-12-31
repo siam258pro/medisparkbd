@@ -88,7 +88,7 @@ export default async function HomeControlPage() {
       case "our-success":
         return <OurSuccess />;
       case "mentors":
-        return <Mentors {...textProps} />;
+        return <Mentors />;
       case "reviews":
         return <StudentReviews reviews={publishedReviews} {...textProps} />;
       case "faq":
