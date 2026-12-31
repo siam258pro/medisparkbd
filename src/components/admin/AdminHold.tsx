@@ -257,6 +257,7 @@ export function useIsAdmin(): boolean {
           const res = await fetch("/api/admin", {
             headers: { Authorization: `Bearer ${await user.getIdToken()}` },
             cache: "no-store",
+            signal: AbortSignal.timeout(15_000),
           });
           if (!cancelled) setIsAdmin(res.ok);
         } catch {

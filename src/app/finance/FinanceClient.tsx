@@ -179,6 +179,7 @@ export default function FinanceClient() {
         const res = await fetch("/api/admin", {
           headers: { Authorization: `Bearer ${token}` },
           cache: "no-store",
+          signal: AbortSignal.timeout(15_000),
         });
         const data = (await res.json().catch(() => null)) as {
           isAdmin?: boolean;

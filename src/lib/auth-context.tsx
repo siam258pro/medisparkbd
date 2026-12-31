@@ -174,6 +174,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setAuthLoading(false);
       return;
     }
+    // Watchdog: Firebase auth restoration normally settles quickly, but a
+    // blocked persistence/network layer must never leave the whole app (and
+    // Admin Panel) stuck on an infinite loader.
+    let authSettled = false;
+    const authWatchdog = setTimeout(() => {
+      if (!authSettled) setAuthLoading(false);
+    }, 15_000);
+
     // Pre-set persistence once on mount — NOT on click — so the popup call
     // stays a direct user gesture (await before signInWithPopup breaks the
     // gesture chain and causes browsers to block the popup as "popup-blocked").
@@ -182,6 +190,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
 
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+      authSettled = true;
+      clearTimeout(authWatchdog);
       const gen = ++genRef.current;
       setUser(firebaseUser);
       setAuthLoading(false);
@@ -262,6 +272,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     return () => {
       cancelled = true;
+      clearTimeout(authWatchdog);
       unsubscribe();
     };
   }, [loadUserData]);
