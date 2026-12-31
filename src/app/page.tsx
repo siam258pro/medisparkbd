@@ -17,7 +17,6 @@ import { fetchPublishedReviewRecords } from "@/lib/reviews-store";
 import { fetchPublishedFaqs } from "@/lib/faq-store";
 import { fetchActiveJerseys } from "@/lib/content-admin";
 import { fetchBannerSlides } from "@/lib/banner-slides";
-import { getWebsiteSettingsWithFallback } from "@/lib/website-settings";
 import type { StudentReview } from "@/lib/reviews";
 import type { HomepageSection } from "@/lib/homepage-sections-constants";
 import type { ReactNode } from "react";
@@ -52,14 +51,13 @@ function renderSection(section: HomepageSection) {
 }
 
 export default async function HomePage() {
-  const [sections, heroSettings, reviewRecords, publishedFaqs, activeJerseys, bannerSlides, websiteSettings] = await Promise.all([
+  const [sections, heroSettings, reviewRecords, publishedFaqs, activeJerseys, bannerSlides] = await Promise.all([
     fetchHomepageSections(),
     fetchHeroSettings(),
     fetchPublishedReviewRecords(),
     fetchPublishedFaqs(),
     fetchActiveJerseys(),
     fetchBannerSlides(),
-    getWebsiteSettingsWithFallback(),
   ]);
   const activeSections = sections.filter((section) => section.isActive);
 
@@ -99,11 +97,7 @@ export default async function HomePage() {
       if (!heroSettings.isActive) return null;
       return (
         <Suspense key={section.key} fallback={<HeroSkeleton />}>
-          <Hero
-            hero={heroSettings}
-            logoUrl={websiteSettings.faviconUrl}
-            logoUpdatedAt={websiteSettings.faviconUpdatedAt}
-          />
+          <Hero hero={heroSettings} />
         </Suspense>
       );
     }

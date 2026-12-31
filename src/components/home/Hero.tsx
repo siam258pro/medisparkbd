@@ -1,9 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import type { SVGProps } from "react";
 import type { HeroSettings } from "@/lib/hero-constants";
 import { DEFAULT_HERO_SETTINGS } from "@/lib/hero-constants";
 import InstallAppButton from "@/components/pwa/InstallAppButton";
+import { useLogo } from "@/components/LogoProvider";
+import { useTheme } from "@/components/ThemeProvider";
 
 const BANGLA_SUBHEADING =
   "MBBS Academic Learning-এর প্রতিটি ধাপে আপনার শেখার বিশ্বস্ত সঙ্গী।";
@@ -18,24 +22,22 @@ function SparkIcon(props: SVGProps<SVGSVGElement>) {
 
 export default function Hero({
   hero = DEFAULT_HERO_SETTINGS,
-  logoUrl = null,
-  logoUpdatedAt = null,
 }: {
   hero?: HeroSettings;
-  logoUrl?: string | null;
-  logoUpdatedAt?: number | null;
-}) {
+} = {}) {
+  const { logo, light, dark } = useLogo();
+  const { theme } = useTheme();
+  const themedLogo = theme === "light" ? (light ?? logo) : (dark ?? logo);
+  const logoSrc =
+    themedLogo.updatedAt > 0 && !themedLogo.url.includes("v=")
+      ? `${themedLogo.url}${themedLogo.url.includes("?") ? "&" : "?"}v=${themedLogo.updatedAt}`
+      : themedLogo.url;
   const headlineLines = hero.headline
     .replace(/\r/g, "")
     .split("\n")
     .filter((line) => line.trim().length > 0);
   const primaryHref = hero.buttonLink || DEFAULT_HERO_SETTINGS.buttonLink;
   const primaryLabel = hero.buttonText || DEFAULT_HERO_SETTINGS.buttonText;
-  const logoSrc = logoUrl
-    ? logoUrl.includes("v=")
-      ? logoUrl
-      : `${logoUrl}${logoUrl.includes("?") ? "&" : "?"}v=${logoUpdatedAt ?? 1}`
-    : null;
 
   return (
     <section className="relative overflow-hidden bg-dark-950">
