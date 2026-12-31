@@ -87,6 +87,21 @@ export function isLiveMode(
   return !isPracticeMode(exam);
 }
 
+/**
+ * Strict Free Exam visibility: only a published, non-practice exam whose
+ * existing status is exactly "Live" and whose Start/End window is currently
+ * live. Upcoming, scheduled, closed, completed, expired, practice, draft and
+ * unpublished exams are excluded by the shared lifecycle logic.
+ */
+export function isLiveFreeExam(
+  exam: PhaseInput,
+  nowMs: number = Date.now(),
+): boolean {
+  if (exam.published === false || exam.status !== "Live") return false;
+  if (isPracticeMode(exam)) return false;
+  return getPublicLivePhase(exam, nowMs) === "live";
+}
+
 // ── Category resolution ────────────────────────────────────────────────
 
 /** Resolve a Course Control category (slug/name) to its Public Exam key. */

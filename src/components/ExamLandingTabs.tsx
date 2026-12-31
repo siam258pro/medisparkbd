@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import ExamCategoryCards, { type CategoryCardItem } from "@/components/ExamCategoryCards";
+import FreeExamExplorer from "@/components/FreeExamExplorer";
 import EnrolledExamCourseSelection from "@/components/EnrolledExamCourseSelection";
+import type { PublicExam } from "@/lib/public-exams";
 
 type LandingTab = "free" | "enrolled";
 
@@ -15,17 +16,19 @@ const tabButtonClass = (active: boolean) =>
 
 /**
  * Main Website Exams navigation — two-segment structure:
- * "Free Exams" (default) keeps the existing public category cards;
- * "Courses Exams" hosts the existing enrolled-course exam flow.
- * Structural reorganization only — both systems are reused unchanged.
+ * "Free Exams" (default) directly shows Live Free Exam cards with the
+ * All / MBBS Academic / Medical Admission filter bar;
+ * "Courses Exams" hosts the existing enrolled-course exam flow unchanged.
  */
 export default function ExamLandingTabs({
-  initialCategories,
+  initialMbbsExams,
+  initialMedicalExams,
+  serverNowMs = 0,
   initialTab = "free",
 }: {
-  initialCategories?: CategoryCardItem[] | null;
-  initialCounts?: Record<string, number> | null;
-  initialPracticeCounts?: Record<string, number> | null;
+  initialMbbsExams?: PublicExam[];
+  initialMedicalExams?: PublicExam[];
+  serverNowMs?: number;
   initialTab?: LandingTab;
 }) {
   const [tab, setTab] = useState<LandingTab>(initialTab);
@@ -63,7 +66,11 @@ export default function ExamLandingTabs({
 
       {tab === "free" ? (
         <div role="tabpanel" aria-label="Free Exams">
-          <ExamCategoryCards initialCategories={initialCategories} />
+          <FreeExamExplorer
+            initialMbbsExams={initialMbbsExams ?? []}
+            initialMedicalExams={initialMedicalExams ?? []}
+            serverNowMs={serverNowMs}
+          />
         </div>
       ) : (
         <div role="tabpanel" aria-label="Courses Exams">
