@@ -28,10 +28,16 @@ export default function AdminAccessDeniedPage() {
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <Link
-          href="/admin"
+          href="/"
           className="rounded-xl bg-primary-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-primary-900/30 transition hover:bg-primary-700 active:scale-[0.98]"
         >
-          Back to Admin Home
+          Back to Website
+        </Link>
+        <Link
+          href="/login"
+          className="rounded-xl border border-[#eaeaea] px-6 py-3 text-sm font-bold text-[#111113] transition hover:border-[#d61532]/50 admin-dark:border-[#2a2a2f] admin-dark:text-white"
+        >
+          Sign in with another account
         </Link>
       </div>
     </section>

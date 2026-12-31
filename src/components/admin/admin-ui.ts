@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getAuth, onIdTokenChanged, type User } from "firebase/auth";
 import { useAuth } from "@/lib/auth-context";
 
@@ -8,6 +8,12 @@ export type AdminGate = {
   /** Admin verified AND an ID token is minted — safe to fire authorized fetches. */
   ready: boolean;
   denied: boolean;
+  /** Still resolving the signed-in user's admin status. */
+  loading: boolean;
+  /** Verification failed for a transport/server/session reason (retryable). */
+  error: string | null;
+  /** Re-run admin verification (clears a previous failure). */
+  retry: () => void;
   token: string | null;
   /** Auth headers for admin API calls. */
   headers: Record<string, string>;
@@ -26,15 +32,48 @@ type GateResult = {
   token: string | null;
 };
 
+type GateCheck =
+  | { status: "ok"; gate: GateResult }
+  | { status: "denied"; gate: GateResult }
+  | { status: "error"; message: string };
+
 // Cross-instance gate cache: every useAdminGate hook (shell + page + widgets)
 // shares one in-flight request and one cached result, so client-side
 // navigation never refires /api/admin and never flashes a loader.
 const GATE_CACHE_TTL_MS = 5 * 60_000;
+const GATE_TOKEN_TIMEOUT_MS = 15_000;
+const GATE_REQUEST_TIMEOUT_MS = 15_000;
 const GATE_SESSION_PREFIX = "medispark:admin-gate:";
 
 let memoryGate: { uid: string; result: GateResult; at: number } | null = null;
-let gateInFlight: { uid: string; promise: Promise<GateResult | null> } | null =
-  null;
+let gateInFlight: { uid: string; promise: Promise<GateCheck> } | null = null;
+
+function withTimeout<T>(promise: Promise<T>, ms: number, message: string): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(message)), ms);
+    promise.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (error) => {
+        clearTimeout(timer);
+        reject(error);
+      },
+    );
+  });
+}
+
+function gateErrorMessage(error: unknown, fallback: string): string {
+  if (error instanceof Error && error.message) {
+    if (/timeout|timed out/i.test(error.message)) return error.message;
+    if (/network|failed to fetch|load failed/i.test(error.message)) {
+      return "Could not reach the server to verify admin access. Check your connection and try again.";
+    }
+    return error.message;
+  }
+  return fallback;
+}
 
 function readSessionGate(uid: string): GateResult | null {
   try {
@@ -92,48 +131,114 @@ function clearMemoryGate(uid?: string): void {
 function applyGateResult(uid: string, result: GateResult): void {
   memoryGate = { uid, result, at: Date.now() };
   try {
-    if (typeof window !== "undefined" && window.sessionStorage && result.isAdmin) {
-      window.sessionStorage.setItem(
-        GATE_SESSION_PREFIX + uid,
-        JSON.stringify({
-          at: Date.now(),
-          role: result.role,
-          permissions: result.permissions,
-        }),
-      );
+    if (typeof window !== "undefined" && window.sessionStorage) {
+      const key = GATE_SESSION_PREFIX + uid;
+      if (result.isAdmin) {
+        window.sessionStorage.setItem(
+          key,
+          JSON.stringify({
+            at: Date.now(),
+            role: result.role,
+            permissions: result.permissions,
+          }),
+        );
+      } else {
+        // Never leave a stale admin role cached after a confirmed denial.
+        window.sessionStorage.removeItem(key);
+      }
     }
   } catch {
     // Cache is best-effort (private mode etc.).
   }
 }
 
-async function fetchSharedGate(user: User): Promise<GateResult | null> {
+async function fetchSharedGate(user: User): Promise<GateCheck> {
   const uid = user.uid;
   if (gateInFlight && gateInFlight.uid === uid) return gateInFlight.promise;
-  const promise = (async (): Promise<GateResult | null> => {
+  const promise = (async (): Promise<GateCheck> => {
+    let idToken: string;
     try {
-      const idToken = await user.getIdToken();
+      idToken = await withTimeout(
+        user.getIdToken(),
+        GATE_TOKEN_TIMEOUT_MS,
+        "Timed out while preparing your admin session. Please try again.",
+      );
+    } catch (error) {
+      return {
+        status: "error",
+        message: gateErrorMessage(
+          error,
+          "Could not prepare your admin session. Please sign in again.",
+        ),
+      };
+    }
+
+    const controller = new AbortController();
+    const requestTimer = setTimeout(
+      () => controller.abort(),
+      GATE_REQUEST_TIMEOUT_MS,
+    );
+    try {
       const response = await fetch("/api/admin", {
         headers: { Authorization: `Bearer ${idToken}` },
         cache: "no-store",
+        signal: controller.signal,
       });
       const data = (await response.json().catch(() => null)) as
-        | { isAdmin?: boolean; role?: string; permissions?: string[] }
+        | { isAdmin?: boolean; role?: string; permissions?: string[]; error?: string }
         | null;
-      if (response.ok && data?.isAdmin) {
+
+      if (response.ok && data?.isAdmin === true) {
         return {
-          uid,
-          isAdmin: true,
-          role: data.role ?? "admin",
-          permissions: Array.isArray(data.permissions)
-            ? data.permissions.map(String)
-            : [],
-          token: idToken,
+          status: "ok",
+          gate: {
+            uid,
+            isAdmin: true,
+            role: data.role ?? "admin",
+            permissions: Array.isArray(data.permissions)
+              ? data.permissions.map(String)
+              : [],
+            token: idToken,
+          },
         };
       }
-      return { uid, isAdmin: false, role: "admin", permissions: [], token: idToken };
-    } catch {
-      return null;
+      if (response.ok && data?.isAdmin === false) {
+        return {
+          status: "denied",
+          gate: { uid, isAdmin: false, role: "admin", permissions: [], token: idToken },
+        };
+      }
+
+      if (response.status === 401 || response.status === 403) {
+        return {
+          status: "error",
+          message:
+            "Your session could not be verified. It may have expired — please sign in again.",
+        };
+      }
+      return {
+        status: "error",
+        message:
+          typeof data?.error === "string" && data.error.trim().length > 0
+            ? data.error
+            : `Admin verification failed (server returned ${response.status}). Please try again.`,
+      };
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") {
+        return {
+          status: "error",
+          message: "Admin verification timed out. Check your connection and try again.",
+        };
+      }
+      return {
+        status: "error",
+        message: gateErrorMessage(
+          error,
+          "Could not reach the server to verify admin access. Check your connection and try again.",
+        ),
+      };
+    } finally {
+      clearTimeout(requestTimer);
     }
   })();
   gateInFlight = { uid, promise };
@@ -149,13 +254,24 @@ export function useAdminGate(): AdminGate {
   const [isAdmin, setIsAdmin] = useState<boolean | null>(() =>
     user ? readCachedGate(user.uid)?.isAdmin ?? null : null,
   );
-  const [token, setToken] = useState<string | null>(null);
+  const [token, setToken] = useState<string | null>(() =>
+    user ? readCachedGate(user.uid)?.token ?? null : null,
+  );
   const [role, setRole] = useState<string | null>(() =>
     user ? (readCachedGate(user.uid)?.role ?? null) : null,
   );
   const [permissions, setPermissions] = useState<string[]>(() =>
     user ? (readCachedGate(user.uid)?.permissions ?? []) : [],
   );
+  const [error, setError] = useState<string | null>(null);
+  const [retryNonce, setRetryNonce] = useState(0);
+
+  const retry = useCallback(() => {
+    if (user) clearMemoryGate(user.uid);
+    setError(null);
+    setIsAdmin((prev) => (prev === false ? null : prev));
+    setRetryNonce((n) => n + 1);
+  }, [user]);
 
   // Admin check — shared across every hook instance: one network request per
   // user, cached for 5 minutes so page-to-page navigation is instant.
@@ -166,19 +282,19 @@ export function useAdminGate(): AdminGate {
     // New user (login switch): drop stale state, resolve below.
     if (lastUidRef.current !== null && lastUidRef.current !== uid) {
       clearMemoryGate(lastUidRef.current);
-       
       setIsAdmin(null);
       setRole(null);
       setPermissions([]);
       setToken(null);
+      setError(null);
     }
     lastUidRef.current = uid;
     let cancelled = false;
-    let retryTimer: ReturnType<typeof setTimeout> | null = null;
 
     const applyResult = (result: GateResult) => {
       if (result.uid !== uid) return;
       applyGateResult(uid, result);
+      setError(null);
       if (result.token) {
         setToken((prev) => (prev === result.token ? prev : result.token));
       }
@@ -188,71 +304,77 @@ export function useAdminGate(): AdminGate {
         setPermissions(result.permissions);
       } else {
         setIsAdmin(false);
+        setRole(null);
+        setPermissions([]);
+      }
+    };
+
+    const applyCheck = (check: GateCheck, showError: boolean) => {
+      if (cancelled) return;
+      if (check.status === "ok" || check.status === "denied") {
+        applyResult(check.gate);
+        return;
+      }
+      if (showError) {
+        setIsAdmin(null);
+        setRole(null);
+        setPermissions([]);
+        setError(check.message);
       }
     };
 
     const cached = readCachedGate(uid);
     if (cached) {
-      // Paint instantly from cache.
+      // Paint instantly from cache while the server check confirms it.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsAdmin(cached.isAdmin);
       if (cached.isAdmin) {
         setRole(cached.role);
         setPermissions(cached.permissions);
       }
-      if (!cached.fresh) {
-        // Stale cache: revalidate silently in the background.
-        void fetchSharedGate(user).then((result) => {
-          if (!cancelled && result) applyResult(result);
-        });
-      } else if (cached.token) {
+      if (cached.token) {
         setToken((prev) => (prev === cached.token ? prev : cached.token));
       } else {
         // Fresh role cache but no token yet — mint one silently.
-        void user
-          .getIdToken()
+        void withTimeout(
+          user.getIdToken(),
+          GATE_TOKEN_TIMEOUT_MS,
+          "Timed out while preparing your admin session. Please try again.",
+        )
           .then((t) => {
-            if (!cancelled) setToken((prev) => (prev === t ? prev : t));
+            if (!cancelled) {
+              setToken((prev) => (prev === t ? prev : t));
+              setError(null);
+            }
           })
-          .catch(() => undefined);
-        // ...and ALWAYS re-check role/permissions server-side so a
-        // full-page refresh picks up recent permission changes
-        // (grant/revoke, logout/login, another device) instead of trusting
-        // the 5-minute session cache blindly. Instant paint is preserved;
-        // the UI self-corrects when the fresh result lands. Concurrent
-        // hook instances share one in-flight request (see fetchSharedGate).
-        if (cached.isAdmin) {
-          void fetchSharedGate(user).then((result) => {
-            if (!cancelled && result) applyResult(result);
+          .catch((err) => {
+            if (cancelled) return;
+            setError(
+              gateErrorMessage(
+                err,
+                "Could not prepare your admin session. Please sign in again.",
+              ),
+            );
           });
-        }
+      }
+      // Always re-check role/permissions server-side when coming from the
+      // session cache (or when the cached role had no token), so permission
+      // changes are picked up. Keep the cached UI on background failure.
+      if (cached.isAdmin && (!cached.token || !cached.fresh)) {
+        void fetchSharedGate(user).then((check) => {
+          applyCheck(check, !cached.token);
+        });
       }
       return () => {
         cancelled = true;
       };
     }
 
-    void (async () => {
-      const result = await fetchSharedGate(user);
-      if (cancelled) return;
-      if (result) {
-        applyResult(result);
-      } else {
-        // Network/exception = unknown, never denied: keep isAdmin null and
-        // retry once; the next mount retries again.
-        retryTimer = setTimeout(() => {
-          if (cancelled) return;
-          void fetchSharedGate(user).then((r) => {
-            if (!cancelled && r) applyResult(r);
-          });
-        }, 5000);
-      }
-    })();
+    void fetchSharedGate(user).then((check) => applyCheck(check, true));
     return () => {
       cancelled = true;
-      if (retryTimer) clearTimeout(retryTimer);
     };
-     
-  }, [user, authLoading]);
+  }, [user, authLoading, retryNonce]);
 
   // Signed out: drop any previous user's gate state so a stale `ready`
   // can never leak into the logged-out UI.
@@ -265,6 +387,7 @@ export function useAdminGate(): AdminGate {
       setRole(null);
       setPermissions([]);
       setToken(null);
+      setError(null);
       try {
         if (typeof window !== "undefined" && window.sessionStorage) {
           const keys: string[] = [];
@@ -304,7 +427,10 @@ export function useAdminGate(): AdminGate {
   // "Try Again" → false-empty flash cycle. Waiting for the (locally cached,
   // ~instant) token keeps the fast shell while guaranteeing every gated fetch
   // is actually authorized.
-  const ready = !authLoading && isAdmin === true && token !== null;
+  const ready =
+    !authLoading && isAdmin === true && token !== null && error === null;
+  const loading =
+    authLoading || (!!user && !denied && !error && !ready);
 
   const headers = useMemo<Record<string, string>>(
     () => (token ? { Authorization: `Bearer ${token}` } : ({} as Record<string, string>)),
@@ -314,6 +440,9 @@ export function useAdminGate(): AdminGate {
   return {
     ready,
     denied,
+    loading,
+    error,
+    retry,
     token,
     headers,
     role,

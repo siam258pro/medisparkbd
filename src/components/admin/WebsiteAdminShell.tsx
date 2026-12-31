@@ -71,6 +71,33 @@ function WebsiteAdminShellInner({
   }, [menuOpen, pathname]);
 
   if (!gate.ready) {
+    if (gate.error) {
+      return (
+        <div data-admin-theme={theme} className="flex min-h-screen items-center justify-center bg-[#f6f6f8] px-4 admin-dark:bg-[#09090b]">
+          <div className="max-w-md rounded-2xl border border-[#eaeaea] bg-white p-8 text-center shadow-lg admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]">
+            <p className="font-bold text-[#c8102e] admin-dark:text-[#f4a3ae]">
+              Couldn&apos;t verify admin access
+            </p>
+            <p className="mt-1 text-sm text-slate-500 admin-dark:text-[#a1a1aa]">
+              {gate.error}
+            </p>
+            <button
+              type="button"
+              onClick={gate.retry}
+              className="mt-6 inline-block rounded-xl bg-[#c8102e] px-6 py-3 font-semibold text-white shadow-md transition hover:bg-[#a60d26] admin-dark:bg-[#d61532] admin-dark:hover:bg-[#c8102e]"
+            >
+              Try again
+            </button>
+            <Link
+              href="/"
+              className="mt-3 block text-sm font-semibold text-slate-500 underline underline-offset-2 hover:text-[#c8102e]"
+            >
+              Back to Website
+            </Link>
+          </div>
+        </div>
+      );
+    }
     return gate.denied ? (
       <div data-admin-theme={theme} className="flex min-h-screen items-center justify-center bg-[#f6f6f8] px-4 admin-dark:bg-[#09090b]">
         <div className="max-w-md rounded-2xl border border-[#eaeaea] bg-white p-8 text-center shadow-lg admin-dark:border-[#2a2a2f] admin-dark:bg-[#141416]">

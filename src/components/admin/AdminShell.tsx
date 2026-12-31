@@ -31,6 +31,7 @@ import { AdminThemeProvider, useAdminTheme } from "@/components/admin/AdminTheme
 import AdminThemeToggle from "@/components/admin/AdminThemeToggle";
 import AdminToastProvider from "@/components/admin/AdminToastProvider";
 import AdminSearch from "@/components/admin/AdminSearch";
+import AdminCenterLoader from "@/components/admin/AdminCenterLoader";
 import { hasControlAccess, useAdminGate } from "@/components/admin/admin-ui";
 import { useAuth } from "@/lib/auth-context";
 import { useOverlayBackClose } from "@/components/navigation/useOverlayBackClose";
@@ -118,7 +119,8 @@ function AdminShellInner({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const { theme } = useAdminTheme();
   const gate = useAdminGate();
-  const { user, logout: signOut } = useAuth();
+  const { user, authLoading, logout: signOut } = useAuth();
+  const loggingOutRef = useRef(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 32);
@@ -244,6 +246,7 @@ function loadReadIds(): number[] {
 
   useEffect(() => {
     if (!gate.ready) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadRecent();
     const timer = window.setInterval(() => void loadRecent(), 30_000);
     const onFocus = () => void loadRecent();
@@ -339,6 +342,7 @@ function loadReadIds(): number[] {
     } catch {
       // Logging the logout is best-effort — always sign out.
     }
+    loggingOutRef.current = true;
     await signOut();
     router.replace("/");
   };
@@ -386,6 +390,106 @@ function loadReadIds(): number[] {
         .find((item) => pathname === item.href || pathname.startsWith(item.href + "/")),
     [pathname],
   );
+
+  const accessDeniedRoute = pathname === "/admin/access-denied";
+  const signedOut = !authLoading && !user;
+  const signedInNonAdmin = !authLoading && !!user && gate.denied;
+
+  useEffect(() => {
+    if (!signedOut || loggingOutRef.current) return;
+    const next = pathname && pathname.startsWith("/admin") ? pathname : "/admin";
+    router.replace(`/login?next=${encodeURIComponent(next)}`);
+  }, [signedOut, pathname, router]);
+
+  useEffect(() => {
+    if (!signedInNonAdmin || accessDeniedRoute) return;
+    router.replace("/admin/access-denied");
+  }, [signedInNonAdmin, accessDeniedRoute, router]);
+
+  // The dedicated access-denied page must render without recursively guarding
+  // itself (and without flashing the admin shell).
+  if (accessDeniedRoute) {
+    return (
+      <div data-admin-theme={theme} className="min-h-screen bg-[var(--admin-bg)]">
+        {children}
+      </div>
+    );
+  }
+
+  // Signed-out visitors and signed-in non-admins are redirected; show a clear
+  // transient state instead of an admin loader that never resolves.
+  if (signedOut || signedInNonAdmin) {
+    return (
+      <div
+        data-admin-theme={theme}
+        className="flex min-h-screen items-center justify-center bg-[var(--admin-bg)] px-4"
+      >
+        <div
+          role="status"
+          aria-live="polite"
+          className="rounded-2xl border border-[var(--admin-card-border)] bg-[var(--admin-card)] px-6 py-4 text-sm font-semibold text-[var(--admin-text)] shadow-sm"
+        >
+          {signedOut
+            ? "Redirecting to login…"
+            : "You do not have admin access. Redirecting…"}
+        </div>
+      </div>
+    );
+  }
+
+  if (gate.error) {
+    return (
+      <div
+        data-admin-theme={theme}
+        className="flex min-h-screen items-center justify-center bg-[var(--admin-bg)] px-4"
+      >
+        <div className="w-full max-w-md rounded-2xl border border-[var(--admin-card-border)] bg-[var(--admin-card)] p-8 text-center shadow-sm">
+          <p className="text-lg font-extrabold text-[var(--admin-text)]">
+            Couldn&apos;t verify admin access
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-neutral-500 admin-dark:text-neutral-400">
+            {gate.error}
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={gate.retry}
+              className="rounded-xl bg-primary-600 px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-primary-700 active:scale-[0.98]"
+            >
+              Try again
+            </button>
+            <Link
+              href="/"
+              className="rounded-xl border border-[var(--admin-card-border)] px-5 py-2.5 text-sm font-bold text-[var(--admin-text)] transition hover:border-primary-500/50"
+            >
+              Back to Website
+            </Link>
+          </div>
+          {user && (
+            <button
+              type="button"
+              onClick={() => void handleLogout()}
+              className="mt-4 text-xs font-semibold text-neutral-500 underline underline-offset-2 hover:text-primary-600"
+            >
+              Sign out
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  if (gate.loading || !gate.ready) {
+    return (
+      <div
+        data-admin-theme={theme}
+        className="flex min-h-screen items-center justify-center bg-[var(--admin-bg)]"
+      >
+        <AdminCenterLoader label="Checking administrator access…" />
+      </div>
+    );
+  }
+
   const displayTitle = activeNavItem ? activeNavItem.label : active.title;
   const displayBreadcrumbs =
     activeNavItem && activeNavItem.href !== "/admin"
