@@ -373,39 +373,41 @@ function EmbeddedCourseExams() {
           </div>
         ) : (
           <div className="space-y-8">
-            <div
-              role="group"
-              aria-label="Filter live exams by enrolled course"
-              className="flex gap-2 overflow-x-auto pb-1"
-            >
-              <button
-                key="all"
-                type="button"
-                aria-pressed={selected === "all"}
-                onClick={() => setSelected("all")}
-                className={`shrink-0 rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wide touch-manipulation select-none transition-colors duration-75 ease-out active:scale-[0.97] sm:text-sm ${
-                  selected === "all"
-                    ? "bg-ink text-dark-950 shadow"
-                    : "text-neutral-300 hover:bg-ink/5 hover:text-heading"
-                }`}
+            <div className="-mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:overflow-visible sm:px-0">
+              <div
+                role="group"
+                aria-label="Filter live exams by enrolled course"
+                className="flex flex-nowrap gap-2.5 sm:flex-wrap"
               >
-                All Enrolled Courses
-              </button>
-              {(filterCourses ?? []).map((course) => (
                 <button
-                  key={course.id}
+                  key="all"
                   type="button"
-                  aria-pressed={selected === course.id}
-                  onClick={() => setSelected(course.id)}
-                  className={`shrink-0 rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wide touch-manipulation select-none transition-colors duration-75 ease-out active:scale-[0.97] sm:text-sm ${
-                    selected === course.id
-                      ? "bg-ink text-dark-950 shadow"
-                      : "text-neutral-300 hover:bg-ink/5 hover:text-heading"
+                  aria-pressed={selected === "all"}
+                  onClick={() => setSelected("all")}
+                  className={`shrink-0 rounded-full px-5 py-2.5 text-sm font-bold transition ${
+                    selected === "all"
+                      ? "bg-primary-600 text-white shadow-md shadow-primary-900/25 hover:bg-primary-700"
+                      : "border border-ink/15 bg-ink/5 font-semibold text-neutral-400 hover:border-primary-500/60 hover:text-heading"
                   }`}
                 >
-                  {course.name}
+                  All Enrolled Courses
                 </button>
-              ))}
+                {(filterCourses ?? []).map((course) => (
+                  <button
+                    key={course.id}
+                    type="button"
+                    aria-pressed={selected === course.id}
+                    onClick={() => setSelected(course.id)}
+                    className={`shrink-0 rounded-full px-5 py-2.5 text-sm font-bold transition ${
+                      selected === course.id
+                        ? "bg-primary-600 text-white shadow-md shadow-primary-900/25 hover:bg-primary-700"
+                        : "border border-ink/15 bg-ink/5 font-semibold text-neutral-400 hover:border-primary-500/60 hover:text-heading"
+                    }`}
+                  >
+                    {course.name}
+                  </button>
+                ))}
+              </div>
             </div>
             {loadError && (
               <div role="alert" className="rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-center">
