@@ -1,5 +1,7 @@
 "use client";
 
+import { useAdminStatus } from "@/components/admin/admin-ui";
+
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { AccessLoading, AccessMessage } from "@/components/auth/AccessGuard";
@@ -54,9 +56,7 @@ export default function PromotionManager({
   const { user, authLoading } = useAuth();
   const toast = useAdminToast();
 
-  const [adminStatus, setAdminStatus] = useState<
-    "checking" | "admin" | "denied"
-  >("checking");
+  const adminStatus = useAdminStatus();
   const [items, setItems] = useState<Draft[] | null>(null);
   const [initialLoading, setInitialLoading] = useState(true);
   const [busyIds, setBusyIds] = useState<Set<string>>(new Set());
@@ -75,29 +75,6 @@ export default function PromotionManager({
     endAt: "",
   });
 
-  // Admin check
-  useEffect(() => {
-    if (authLoading || !user) return;
-    let cancelled = false;
-    user
-      .getIdToken()
-      .then((token) =>
-        fetch("/api/admin", {
-          headers: { Authorization: `Bearer ${token}` },
-          cache: "no-store",
-        }),
-      )
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: { isAdmin?: boolean } | null) => {
-        if (!cancelled) setAdminStatus(data?.isAdmin ? "admin" : "denied");
-      })
-      .catch(() => {
-        if (!cancelled) setAdminStatus("denied");
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [user, authLoading]);
 
   // Load promotions
   useEffect(() => {

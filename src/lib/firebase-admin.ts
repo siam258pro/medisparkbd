@@ -115,9 +115,33 @@ export async function verifyFirebaseToken(
           : "Set FIREBASE_SERVICE_ACCOUNT_JSON or FIREBASE_PROJECT_ID/FIREBASE_CLIENT_EMAIL/FIREBASE_PRIVATE_KEY."),
     );
   }
+  const VERIFY_TIMEOUT_MS = 8_000;
+  let timer: ReturnType<typeof setTimeout> | null = null;
   try {
-    return await getFirebaseAdminAuth().verifyIdToken(token, true);
-  } catch {
+    const verified = await Promise.race([
+      getFirebaseAdminAuth().verifyIdToken(token, true),
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(
+          () =>
+            reject(
+              new Error(
+                `Firebase token verification timed out after ${VERIFY_TIMEOUT_MS}ms`,
+              ),
+            ),
+          VERIFY_TIMEOUT_MS,
+        );
+      }),
+    ]);
+    return verified;
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      /token verification timed out/i.test(error.message)
+    ) {
+      throw error;
+    }
     return null;
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 }

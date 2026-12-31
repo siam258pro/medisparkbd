@@ -1,5 +1,7 @@
 "use client";
 
+import { useAdminStatus } from "@/components/admin/admin-ui";
+
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { AccessLoading, AccessMessage } from "@/components/auth/AccessGuard";
@@ -17,7 +19,7 @@ const inputClass =
  */
 export default function CourseFiltersManager() {
   const { user, authLoading } = useAuth();
-  const [status, setStatus] = useState<"checking" | "admin" | "denied">("checking");
+  const status = useAdminStatus();
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [scope, setScope] = useState<Scope>("ssc");
@@ -46,29 +48,6 @@ export default function CourseFiltersManager() {
     }
   }, [user]);
 
-  // Admin check
-  useEffect(() => {
-    if (authLoading || !user) return;
-    let cancelled = false;
-    user
-      .getIdToken()
-      .then((token) =>
-        fetch("/api/admin", {
-          headers: { Authorization: `Bearer ${token}` },
-          cache: "no-store",
-        }),
-      )
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: { isAdmin?: boolean } | null) => {
-        if (!cancelled) setStatus(data?.isAdmin ? "admin" : "denied");
-      })
-      .catch(() => {
-        if (!cancelled) setStatus("denied");
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [user, authLoading]);
 
   useEffect(() => {
     if (status === "admin") void load();

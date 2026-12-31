@@ -1,5 +1,7 @@
 "use client";
 
+import { useAdminStatus } from "@/components/admin/admin-ui";
+
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { AccessLoading, AccessMessage } from "@/components/auth/AccessGuard";
@@ -72,34 +74,8 @@ export default function SeoSettingsPage() {
     setOgImageFile(file);
     setNotice({ kind: "success", text: `Selected: ${file.name} (${(file.size / 1024).toFixed(0)} KB) — click Save to upload.` });
   }
-  const [adminStatus, setAdminStatus] = useState<
-    "checking" | "admin" | "denied"
-  >("checking");
+  const adminStatus = useAdminStatus();
 
-  // Admin check
-  useEffect(() => {
-    if (authLoading || !user) return;
-    let cancelled = false;
-    user
-      .getIdToken()
-      .then((token) =>
-        fetch("/api/admin", {
-          headers: { Authorization: `Bearer ${token}` },
-          cache: "no-store",
-        }),
-      )
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: { isAdmin?: boolean } | null) => {
-        if (cancelled) return;
-        setAdminStatus(data?.isAdmin ? "admin" : "denied");
-      })
-      .catch(() => {
-        if (!cancelled) setAdminStatus("denied");
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [user, authLoading]);
 
   // Load SEO settings
   useEffect(() => {

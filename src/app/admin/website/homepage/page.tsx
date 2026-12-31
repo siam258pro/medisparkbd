@@ -1,5 +1,7 @@
 "use client";
 
+import { useAdminStatus } from "@/components/admin/admin-ui";
+
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { AccessLoading, AccessMessage } from "@/components/auth/AccessGuard";
@@ -14,36 +16,13 @@ import {
 export default function HomepageManagementPage() {
   const { user, authLoading } = useAuth();
   const toast = useAdminToast();
-  const [adminStatus, setAdminStatus] = useState<"checking" | "admin" | "denied">("checking");
+  const adminStatus = useAdminStatus();
   const [loading, setLoading] = useState(true);
   const [sections, setSections] = useState<HomepageSection[] | null>(null);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<{ kind: "success" | "error"; text: string } | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
 
-  // Admin check
-  useEffect(() => {
-    if (authLoading || !user) return;
-    let cancelled = false;
-    user
-      .getIdToken()
-      .then((token) =>
-        fetch("/api/admin", {
-          headers: { Authorization: `Bearer ${token}` },
-          cache: "no-store",
-        }),
-      )
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: { isAdmin?: boolean } | null) => {
-        if (!cancelled) setAdminStatus(data?.isAdmin ? "admin" : "denied");
-      })
-      .catch(() => {
-        if (!cancelled) setAdminStatus("denied");
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [user, authLoading]);
 
   // Load sections
   useEffect(() => {

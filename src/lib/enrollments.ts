@@ -35,7 +35,12 @@ export function isActiveEnrollment(enrollment: Enrollment): boolean {
 }
 
 async function authHeaders(user: User): Promise<Record<string, string>> {
-  const token = await user.getIdToken();
+  const token = await Promise.race([
+    user.getIdToken(),
+    new Promise<never>((_, reject) =>
+      setTimeout(() => reject(new Error("auth token timed out")), 10_000),
+    ),
+  ]);
   return {
     "Content-Type": "application/json",
     Authorization: `Bearer ${token}`,
@@ -48,6 +53,7 @@ export async function fetchEnrollments(user: User): Promise<Enrollment[]> {
   const response = await fetch("/api/enrollments", {
     headers: await authHeaders(user),
     cache: "no-store",
+    signal: AbortSignal.timeout(15_000),
   });
   if (!response.ok) throw new Error(`enrollments fetch failed: ${response.status}`);
   const data = (await response.json()) as { enrollments?: unknown };

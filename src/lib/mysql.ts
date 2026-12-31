@@ -19,6 +19,31 @@ export const isMysqlConfigured =
 
 let pool: mysql.Pool | null = null;
 
+const QUERY_TIMEOUT_MS = (() => {
+  const configured = Number(process.env.MYSQL_QUERY_TIMEOUT_MS);
+  return Number.isFinite(configured) && configured >= 1000
+    ? configured
+    : 12_000;
+})();
+
+function withDbTimeout<T>(promise: Promise<T>, label: string): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      reject(new Error(`Database ${label} timed out after ${QUERY_TIMEOUT_MS}ms`));
+    }, QUERY_TIMEOUT_MS + 500);
+    promise.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (error) => {
+        clearTimeout(timer);
+        reject(error);
+      },
+    );
+  });
+}
+
 export function getMysqlPool(): mysql.Pool | null {
   if (!isMysqlConfigured) return null;
   if (!pool) {
@@ -155,7 +180,10 @@ export async function query<T>(
       // prepare). Against remote Azure MySQL every prepared statement costs
       // an extra PREPARE round-trip over WAN latency — query() halves the
       // round-trips per statement. Placeholders are still safely escaped.
-      const [rows] = await client.query(sql, params as never);
+      const [rows] = await withDbTimeout(
+        client.query({ sql, values: params as never, timeout: QUERY_TIMEOUT_MS }),
+        "query",
+      );
       if (cacheable) {
         cacheSet(key, rows, Date.now() + ttl);
       } else if (!upper.startsWith("SELECT")) {
@@ -198,7 +226,14 @@ export async function exec(
   if (!client) throw new Error("Database is not configured.");
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
-      const [result] = await client.query<mysql.ResultSetHeader>(sql, params as never);
+      const [result] = await withDbTimeout(
+        client.query<mysql.ResultSetHeader>({
+          sql,
+          values: params as never,
+          timeout: QUERY_TIMEOUT_MS,
+        }),
+        "query",
+      );
       // Invalidate relevant cache on write
       const tableMatch = sql.match(/\b(INSERT|UPDATE|DELETE|REPLACE)\s+(?:INTO\s+)?`?(\w+)`?/i);
       if (tableMatch) invalidateQueryCache(tableMatch[2]);
@@ -253,7 +288,10 @@ export async function withTransaction<T>(
   if (!client) {
     throw new Error("Database is not configured.");
   }
-  const connection = await client.getConnection();
+  const connection = await withDbTimeout(
+    client.getConnection(),
+    "connection acquisition",
+  );
   try {
     await connection.beginTransaction();
     const result = await work(connection);

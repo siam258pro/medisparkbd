@@ -1,5 +1,7 @@
 "use client";
 
+import { useAdminStatus } from "@/components/admin/admin-ui";
+
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useAuth } from "@/lib/auth-context";
@@ -20,7 +22,7 @@ type BannerDraft = {
 export default function HeroBannerManagementPage() {
   const { user, authLoading } = useAuth();
   const toast = useAdminToast();
-  const [adminStatus, setAdminStatus] = useState<"checking" | "admin" | "denied">("checking");
+  const adminStatus = useAdminStatus();
   const [loading, setLoading] = useState(true);
   const [banners, setBanners] = useState<BannerDraft[] | null>(null);
   const [saving, setSaving] = useState(false);
@@ -39,29 +41,6 @@ export default function HeroBannerManagementPage() {
   const [replaceFiles, setReplaceFiles] = useState<Record<string, File>>({});
   const replaceRefs = useRef<Record<string, HTMLInputElement | null>>({});
 
-  // Admin check
-  useEffect(() => {
-    if (authLoading || !user) return;
-    let cancelled = false;
-    user
-      .getIdToken()
-      .then((token) =>
-        fetch("/api/admin", {
-          headers: { Authorization: `Bearer ${token}` },
-          cache: "no-store",
-        }),
-      )
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: { isAdmin?: boolean } | null) => {
-        if (!cancelled) setAdminStatus(data?.isAdmin ? "admin" : "denied");
-      })
-      .catch(() => {
-        if (!cancelled) setAdminStatus("denied");
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [user, authLoading]);
 
   // Load all banners (including inactive)
   useEffect(() => {

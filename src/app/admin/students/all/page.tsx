@@ -1,5 +1,7 @@
 "use client";
 
+import { useAdminStatus } from "@/components/admin/admin-ui";
+
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
@@ -21,7 +23,7 @@ const STATUS_TABS: Array<{ value: StatusFilter; label: string }> = [
 export default function AllStudentsPage() {
   const { user, authLoading } = useAuth();
   const toast = useAdminToast();
-  const [adminStatus, setAdminStatus] = useState<"checking" | "admin" | "denied">("checking");
+  const adminStatus = useAdminStatus();
   const [students, setStudents] = useState<AdminStudent[] | null>(null);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
@@ -31,29 +33,6 @@ export default function AllStudentsPage() {
   const [confirmTarget, setConfirmTarget] = useState<{ student: AdminStudent; active: boolean } | null>(null);
   const [toggling, setToggling] = useState(false);
 
-  // Admin check
-  useEffect(() => {
-    if (authLoading || !user) return;
-    let cancelled = false;
-    user
-      .getIdToken()
-      .then((token) =>
-        fetch("/api/admin", {
-          headers: { Authorization: `Bearer ${token}` },
-          cache: "no-store",
-        }),
-      )
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: { isAdmin?: boolean } | null) => {
-        if (!cancelled) setAdminStatus(data?.isAdmin ? "admin" : "denied");
-      })
-      .catch(() => {
-        if (!cancelled) setAdminStatus("denied");
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [user, authLoading]);
 
   const loadStudents = useCallback(
     async (searchTerm: string, status: StatusFilter) => {

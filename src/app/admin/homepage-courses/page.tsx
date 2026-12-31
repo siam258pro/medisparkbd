@@ -1,5 +1,7 @@
 "use client";
 
+import { useAdminStatus } from "@/components/admin/admin-ui";
+
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { AccessLoading, AccessMessage } from "@/components/auth/AccessGuard";
@@ -33,7 +35,7 @@ function slugBadgeColor(slug: HomepageCourseSlug): string {
 
 export default function HomepageCoursesAdminPage() {
   const { user, authLoading } = useAuth();
-  const [adminStatus, setAdminStatus] = useState<"checking" | "admin" | "denied">("checking");
+  const adminStatus = useAdminStatus();
   const [loading, setLoading] = useState(true);
   const [cards, setCards] = useState<CardForm[]>([]);
   const [fileBySlug, setFileBySlug] = useState<Record<string, File | null>>({});
@@ -43,30 +45,6 @@ export default function HomepageCoursesAdminPage() {
   const [globalNotice, setGlobalNotice] = useState<Notice | null>(null);
   const inputRefs = useRef<Record<string, HTMLInputElement | null>>({});
 
-  // Admin check
-  useEffect(() => {
-    if (authLoading || !user) return;
-    let cancelled = false;
-    user
-      .getIdToken()
-      .then((token) =>
-        fetch("/api/admin", {
-          headers: { Authorization: `Bearer ${token}` },
-          cache: "no-store",
-        }),
-      )
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: { isAdmin?: boolean } | null) => {
-        if (cancelled) return;
-        setAdminStatus(data?.isAdmin ? "admin" : "denied");
-      })
-      .catch(() => {
-        if (!cancelled) setAdminStatus("denied");
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [user, authLoading]);
 
   // Load cards
   useEffect(() => {

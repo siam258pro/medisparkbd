@@ -451,6 +451,18 @@ export function useAdminGate(): AdminGate {
 }
 
 /**
+ * Shared admin status for legacy admin pages/components. Reuses the same
+ * cross-instance gate as AdminShell (one request, bounded timeout, retryable
+ * error state) instead of firing a second unbounded `/api/admin` request.
+ */
+export function useAdminStatus(): "checking" | "admin" | "denied" {
+  const gate = useAdminGate();
+  if (gate.ready) return "admin";
+  if (gate.denied || gate.error) return "denied";
+  return "checking";
+}
+
+/**
  * Canonical authorization re-exports — the single source of truth lives in
  * `src/lib/admin-access.ts` (dependency-free, safe for client bundles).
  * Do NOT redefine the role matrix or the control map here.

@@ -1,5 +1,7 @@
 "use client";
 
+import { useAdminStatus } from "@/components/admin/admin-ui";
+
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useLogo } from "@/components/LogoProvider";
@@ -16,33 +18,8 @@ const ACCEPTED =
 
 function useAdminGate() {
   const { user, authLoading } = useAuth();
-  const [adminStatus, setAdminStatus] = useState<
-    "checking" | "admin" | "denied"
-  >("checking");
+  const adminStatus = useAdminStatus();
 
-  useEffect(() => {
-    if (authLoading || !user) return;
-    let cancelled = false;
-    user
-      .getIdToken()
-      .then((token) =>
-        fetch("/api/admin", {
-          headers: { Authorization: `Bearer ${token}` },
-          cache: "no-store",
-        }),
-      )
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: { isAdmin?: boolean } | null) => {
-        if (cancelled) return;
-        setAdminStatus(data?.isAdmin ? "admin" : "denied");
-      })
-      .catch(() => {
-        if (!cancelled) setAdminStatus("denied");
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [user, authLoading]);
 
   const adminCheck = !authLoading && !user ? "denied" : adminStatus;
 

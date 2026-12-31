@@ -111,10 +111,16 @@ function friendlyRedirectError(code: string, fallback: string): string {
 async function fetchProfile(user: User): Promise<StudentProfile | null> {
   // Throws on token/network failure so callers can keep old state;
   // returns null only for a genuine 404 / missing profile.
-  const token = await user.getIdToken();
+  const token = await Promise.race([
+    user.getIdToken(),
+    new Promise<never>((_, reject) =>
+      setTimeout(() => reject(new Error("profile token timed out")), 10_000),
+    ),
+  ]);
   const response = await fetch("/api/me", {
     headers: { Authorization: `Bearer ${token}` },
     cache: "no-store",
+    signal: AbortSignal.timeout(15_000),
   });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`profile fetch failed: ${response.status}`);

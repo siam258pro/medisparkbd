@@ -1,5 +1,7 @@
 "use client";
 
+import { useAdminStatus } from "@/components/admin/admin-ui";
+
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { AccessLoading, AccessMessage } from "@/components/auth/AccessGuard";
@@ -53,9 +55,7 @@ function formatDate(value: number | null): string {
 export default function StudentEnrollmentsPage() {
   const { user, authLoading } = useAuth();
   const toast = useAdminToast();
-  const [adminStatus, setAdminStatus] = useState<
-    "checking" | "admin" | "denied"
-  >("checking");
+  const adminStatus = useAdminStatus();
 
   const [enrollments, setEnrollments] = useState<AdminEnrollment[] | null>(null);
   const [search, setSearch] = useState("");
@@ -76,29 +76,6 @@ export default function StudentEnrollmentsPage() {
   // Assign-course dropdown options — live DB catalog only, never placeholders.
   const [courseOptions, setCourseOptions] = useState<CourseOption[]>([]);
 
-  // Admin check
-  useEffect(() => {
-    if (authLoading || !user) return;
-    let cancelled = false;
-    user
-      .getIdToken()
-      .then((token) =>
-        fetch("/api/admin", {
-          headers: { Authorization: `Bearer ${token}` },
-          cache: "no-store",
-        }),
-      )
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: { isAdmin?: boolean } | null) => {
-        if (!cancelled) setAdminStatus(data?.isAdmin ? "admin" : "denied");
-      })
-      .catch(() => {
-        if (!cancelled) setAdminStatus("denied");
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [user, authLoading]);
 
   const loadEnrollments = useCallback(
     async (searchTerm: string, status: StatusFilter) => {
