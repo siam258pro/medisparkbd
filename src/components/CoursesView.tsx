@@ -1,10 +1,10 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import CategoryCard from "@/components/CategoryCard";
 import ContextCard from "./ContextCard";
 import BatchCourseList from "@/components/BatchCourseList";
+import CourseCard from "@/components/CourseCard";
 import {
   batchFilterOptions,
   getPayableFee,
@@ -12,15 +12,6 @@ import {
   type BatchFilterOption,
   type Course,
 } from "@/lib/courses";
-
-type CategoryRecord = {
-  id: string;
-  slug: string;
-  name: string;
-  description: string | null;
-  imageUrl: string | null;
-  href: string | null;
-};
 
 const CATEGORY_TYPES = {
   "mbbs-academic": "MBBS Academic",
@@ -32,85 +23,77 @@ const CATEGORY_TYPES = {
 } as const;
 
 type CategoryParam = keyof typeof CATEGORY_TYPES;
-type CategoryIconParam = "mbbs" | "hsc" | "ssc" | "medical" | "varsity";
 
-const iconProps = {
-  className: "h-8 w-8",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.8,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-  viewBox: "0 0 24 24",
-};
+const PROGRAM_FILTERS = ["All", "MBBS Academic", "Medical Admission"] as const;
+type ProgramFilter = (typeof PROGRAM_FILTERS)[number];
 
-const CATEGORY_ICONS: Record<CategoryIconParam, React.ReactNode> = {
-  mbbs: (
-    <svg {...iconProps}>
-      <path d="M11 2v2" />
-      <path d="M5 2v2" />
-      <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" />
-      <path d="M8 15a6 6 0 0 0 12 0v-3" />
-      <circle cx="20" cy="10" r="2" />
-    </svg>
-  ),
-  ssc: (
-    <svg {...iconProps}>
-      <path d="M14 22v-4a2 2 0 1 0-4 0v4" />
-      <path d="m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10" />
-      <path d="M18 5v17" />
-      <path d="m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6" />
-      <path d="M6 5v17" />
-      <circle cx="12" cy="9" r="2" />
-    </svg>
-  ),
-  hsc: (
-    <svg {...iconProps}>
-      <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
-      <path d="M22 10v6" />
-      <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
-    </svg>
-  ),
-  medical: (
-    <svg {...iconProps}>
-      <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
-      <path d="M8 15v1a6 6 0 0 0 6 6a6 6 0 0 0 6-6v-4" />
-      <circle cx="20" cy="10" r="2" />
-    </svg>
-  ),
-  varsity: (
-    <svg {...iconProps}>
-      <line x1="3" x2="21" y1="22" y2="22" />
-      <line x1="6" x2="6" y1="18" y2="11" />
-      <line x1="10" x2="10" y1="18" y2="11" />
-      <line x1="14" x2="14" y1="18" y2="11" />
-      <line x1="18" x2="18" y1="18" y2="11" />
-      <polygon points="12 2 20 7 4 7" />
-    </svg>
-  ),
-};
+function ProgramExplorer({ courses }: { courses: Course[] }) {
+  const [activeFilter, setActiveFilter] = useState<ProgramFilter>("All");
+  const visibleCourses =
+    activeFilter === "All"
+      ? courses
+      : courses.filter((course) => course.category === activeFilter);
 
-/** Icon per category slug — used when a DB category has no image. */
-function iconForSlug(slug: string): React.ReactNode {
-  const lower = slug.toLowerCase();
-  const key = (Object.keys(CATEGORY_ICONS) as CategoryIconParam[]).find((param) =>
-    lower.includes(param),
+  return (
+    <>
+      <ContextCard
+        title="Explore Our Programs"
+        instruction="সব কোর্স একসাথে দেখুন অথবা প্রোগ্রাম অনুযায়ী ফিল্টার করুন।"
+      />
+
+      <div className="-mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:overflow-visible sm:px-0">
+        <div
+          role="group"
+          aria-label="Filter courses by program"
+          className="flex flex-nowrap gap-2.5 sm:flex-wrap"
+        >
+          {PROGRAM_FILTERS.map((option) => {
+            const active = activeFilter === option;
+            return (
+              <button
+                key={option}
+                type="button"
+                onClick={() => setActiveFilter(option)}
+                aria-pressed={active}
+                className={`shrink-0 rounded-full px-5 py-2.5 text-sm font-bold transition ${
+                  active
+                    ? "bg-primary-600 text-white shadow-md shadow-primary-900/25 hover:bg-primary-700"
+                    : "border border-ink/15 bg-ink/5 font-semibold text-neutral-400 hover:border-primary-500/60 hover:text-heading"
+                }`}
+              >
+                {option}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {visibleCourses.length === 0 ? (
+        <div className="mt-5 rounded-2xl border border-dashed border-ink/15 bg-dark-900/60 p-12 text-center">
+          <p className="font-semibold text-heading">No courses found</p>
+          <p className="mt-1 text-sm text-neutral-400">
+            Courses for this program are coming soon.
+          </p>
+        </div>
+      ) : (
+        <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {visibleCourses.map((course) => (
+            <CourseCard key={course.slug} course={course} />
+          ))}
+        </div>
+      )}
+    </>
   );
-  return CATEGORY_ICONS[key ?? "hsc"];
 }
 
 function CoursesViewInner({
   courses,
-  categories,
   sscFilterOptions,
   hscFilterOptions,
-  counts,
 }: {
   courses: Course[];
-  categories: CategoryRecord[];
   sscFilterOptions?: BatchFilterOption[];
   hscFilterOptions?: BatchFilterOption[];
-  counts?: Record<string, number>;
 }) {
   // DB-managed filters (Admin -> Course Control -> Filter) with built-in fallback.
   const optionsFor = (scope: "ssc" | "hsc") =>
@@ -160,41 +143,10 @@ function CoursesViewInner({
     );
   }
 
-  return <DefaultGrid categories={categories} counts={counts} />;
-}
-
-
-function DefaultGrid({
-  categories,
-  counts,
-}: {
-  categories: CategoryRecord[];
-  counts?: Record<string, number>;
-}) {
   return (
     <main className="flex-1 bg-dark-950">
       <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-        <ContextCard
-          title="Explore Our Programs"
-          instruction="তোমার পছন্দের কোর্স ক্যাটাগরিটি নির্বাচন করো"
-        />
-
-        {/* Managed from Admin -> Courses -> Categories (course_categories table). */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-          {categories.map((category) => (
-            <CategoryCard
-              key={category.id}
-              href={category.href || "/courses"}
-              title={category.name}
-              description={category.description ?? ""}
-              image={category.imageUrl}
-              icon={iconForSlug(category.slug)}
-              categoryId={category.id}
-              categorySlug={category.slug}
-              initialCount={counts?.[category.id] ?? 0}
-            />
-          ))}
-        </div>
+        <ProgramExplorer courses={courses} />
       </section>
     </main>
   );
@@ -202,25 +154,27 @@ function DefaultGrid({
 
 export default function CoursesView({
   courses,
-  categories,
   sscFilterOptions,
   hscFilterOptions,
-  counts,
 }: {
   courses: Course[];
-  categories: CategoryRecord[];
   sscFilterOptions?: BatchFilterOption[];
   hscFilterOptions?: BatchFilterOption[];
-  counts?: Record<string, number>;
 }) {
   return (
-    <Suspense fallback={<DefaultGrid categories={categories} counts={counts} />}>
+    <Suspense
+      fallback={
+        <main className="flex-1 bg-dark-950">
+          <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+            <ProgramExplorer courses={courses} />
+          </section>
+        </main>
+      }
+    >
       <CoursesViewInner
         courses={courses}
-        categories={categories}
         sscFilterOptions={sscFilterOptions}
         hscFilterOptions={hscFilterOptions}
-        counts={counts}
       />
     </Suspense>
   );
