@@ -3,7 +3,6 @@ import BannerSlider from "@/components/home/BannerSlider";
 import Hero from "@/components/home/Hero";
 import FeaturedCourses from "@/components/home/FeaturedCourses";
 import WhyMediSpark from "@/components/home/WhyMediSpark";
-import GlanceSection from "@/components/home/GlanceSection";
 import OurSuccess from "@/components/home/OurSuccess";
 import JerseyGallery from "@/components/home/JerseyGallery";
 import Mentors from "@/components/home/Mentors";
@@ -40,9 +39,7 @@ function renderSection(section: HomepageSection) {
     case "featured-courses":
       return <FeaturedCourses key={section.key} {...textProps} />;
     case "why-medispark":
-      return <WhyMediSpark key={section.key} {...textProps} />;
-    case "glance":
-      return <GlanceSection key={section.key} />;
+      return <WhyMediSpark key={section.key} />;
     case "our-success":
       return <OurSuccess key={section.key} />;
     case "mentors":
@@ -86,7 +83,7 @@ export default async function HomePage() {
 
   // Jersey visibility is driven by Admin → Content → Jersey (MySQL `jerseys`
   // table): the section renders only while an active jersey with an image
-  // exists, and always sits exactly between Glance and Mentors.
+  // exists, and sits immediately before Mentors.
   const jerseySection = sections.find((section) => section.key === "jersey");
   const showJersey = Boolean(jerseySection?.isActive) && activeJerseys.length > 0;
 
@@ -145,10 +142,6 @@ export default async function HomePage() {
     />
   );
 
-  const glanceActive = activeSections.some(
-    (section) => section.key === "glance",
-  );
-
   // Join With Us Now! — immediately after FAQ, before Footer (admin-managed social_links)
   // Description is admin-editable via homepage_sections (Admin → Website → Homepage); heading is fixed per design spec
   const joinSectionDef = sections.find((s) => s.key === "join-with-us");
@@ -167,14 +160,8 @@ export default async function HomePage() {
         .filter((section) => section.key !== "jersey")
         .flatMap((section) => {
           const nodes = [renderHomeSection(section)];
-          // Exact order: Glance → Jersey → Mentors.
-          if (showJersey && section.key === "glance") {
-            nodes.push(jerseyNode);
-          } else if (
-            showJersey &&
-            !glanceActive &&
-            section.key === "mentors"
-          ) {
+          // Exact order: Jersey → Mentors.
+          if (showJersey && section.key === "mentors") {
             nodes.unshift(jerseyNode);
           }
           // Required order: FAQ → Join With Us Now! → Footer
@@ -183,12 +170,9 @@ export default async function HomePage() {
           }
           return nodes;
         })}
-      {/* Fallback: both neighbours disabled but jersey still published. */}
+      {/* Fallback: Mentors disabled but jersey still published. */}
       {showJersey &&
-        !activeSections.some(
-          (section) =>
-            section.key === "glance" || section.key === "mentors",
-        ) &&
+        !activeSections.some((section) => section.key === "mentors") &&
         jerseyNode}
       {/* If FAQ is disabled/hidden, still show Join With Us before Footer */}
       {!activeSections.some((s) => s.key === "faq") && joinNode}

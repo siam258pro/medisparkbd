@@ -6,7 +6,15 @@ import { AccessLoading } from "@/components/auth/AccessGuard";
 import { useAdminToast } from "@/components/admin/AdminToastProvider";
 import type { HomeCard } from "@/lib/home-cards";
 
-const WHY_ICONS = ["book", "exam", "chat", "chart", "video", "mentor"] as const;
+const WHY_ICONS = [
+  "users",
+  "book",
+  "document",
+  "exam",
+  "chat",
+  "chart",
+  "gift",
+] as const;
 const SUCCESS_ICONS = [
   "graduation",
   "exam",
@@ -75,6 +83,7 @@ export default function HomePageCardsManager() {
 
   useEffect(() => {
     if (authLoading || !user) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
   }, [authLoading, user, load]);
 

@@ -13,9 +13,8 @@ export const HOME_CARD_SECTIONS = ["why", "success"] as const;
 export type HomeCardSection = (typeof HOME_CARD_SECTIONS)[number];
 
 export const WHY_ICONS = [
-  "teacher",
+  "users",
   "book",
-  "video",
   "exam",
   "chat",
   "document",
@@ -43,72 +42,57 @@ export type HomeCard = {
   isActive: boolean;
 };
 
-const SEED_WHY_CARDS: Array<Omit<HomeCard, "key" | "section" | "isActive">> = [
+export const WHY_CARD_DEFINITIONS = [
   {
+    key: "students-guided",
+    title: "Students Guided",
+    description:
+      "এরও অধিক শিক্ষার্থী আমাদের সাথে যুক্ত হয়ে তাদের স্বপ্ন পূরণের পথে এগিয়ে যাচ্ছে।",
+    icon: "users",
+  },
+  {
+    key: "structured-courses",
     title: "Structured Courses",
     description:
       "পরিকল্পিতভাবে সাজানো কোর্সের মাধ্যমে প্রতিটি বিষয় ধাপে ধাপে শিখতে পারবে।",
-    value: null,
     icon: "book",
-    order: 1,
   },
   {
-    title: "Experienced Teachers Panel",
-    description:
-      "অভিজ্ঞ শিক্ষকদের guidance ও support-এর মাধ্যমে পড়াশোনার সঠিক direction ধরে রাখতে পারবে।",
-    value: null,
-    icon: "teacher",
-    order: 2,
-  },
-  {
-    title: "Live & Recorded Classes",
-    description:
-      "Live class-এ অংশ নেওয়ার পাশাপাশি recorded class দেখে যেকোনো সময় আবার revise করতে পারবে।",
-    value: null,
-    icon: "video",
-    order: 3,
-  },
-  {
+    key: "study-materials",
     title: "Study Materials",
     description:
       "প্রয়োজনীয় notes, study materials ও resources এক জায়গা থেকে পেতে পারবে।",
-    value: null,
     icon: "document",
-    order: 4,
   },
   {
+    key: "live-practice-exams",
     title: "Live & Practice Exams",
     description:
       "Live ও Practice Exam-এর মাধ্যমে নিয়মিত পরীক্ষা দিয়ে তোমার প্রস্তুতি আরও শক্তিশালী করতে পারবে।",
-    value: null,
     icon: "exam",
-    order: 5,
   },
   {
+    key: "expert-q-a-support",
     title: "Expert Q&A Support",
     description:
       "যেকোনো প্রশ্ন করে expert guidance-এর মাধ্যমে তোমার confusion দূর করতে পারবে।",
-    value: null,
     icon: "chat",
-    order: 6,
   },
   {
+    key: "track-your-progress",
     title: "Track Your Progress",
     description:
       "তোমার learning progress ও exam performance সহজেই দেখতে পারবে।",
-    value: null,
     icon: "chart",
-    order: 7,
   },
   {
+    key: "win-a-gift",
     title: "Win a Gift",
     description:
       "তোমাদের উৎসাহিত করতে বিভিন্ন পরীক্ষায় ভালো ফলাফল করলে আমরা আকর্ষণীয় gift দিয়ে থাকি।",
-    value: null,
     icon: "gift",
-    order: 8,
   },
-];
+] as const;
 
 const SEED_SUCCESS_CARDS: Array<
   Omit<HomeCard, "key" | "section" | "isActive">
@@ -184,29 +168,54 @@ async function ensureTable(): Promise<void> {
   );
 }
 
-/** Create the table + seed the approved default cards once. */
-export async function ensureHomeCards(): Promise<void> {
+let ensureHomeCardsPromise: Promise<void> | null = null;
+
+async function initializeHomeCards(): Promise<void> {
   await ensureTable();
   const rows = await query<{ total: number }[]>(
     "SELECT COUNT(*) AS total FROM home_cards",
   );
-  if ((rows[0]?.total ?? 0) > 0) return;
-  for (const card of SEED_WHY_CARDS) {
+  if ((rows[0]?.total ?? 0) === 0) {
+    for (const card of SEED_SUCCESS_CARDS) {
+      await exec(
+        `INSERT IGNORE INTO home_cards
+          (card_key, section, title, description, value, icon, sort_order, is_active)
+         VALUES (?, 'success', ?, ?, ?, ?, ?, 1)`,
+        [slugify(card.title), card.title, card.description, card.value, card.icon, card.order],
+      );
+    }
+  }
+
+  // Keep the Why MediSpark section locked to the seven canonical benefits.
+  // Insert missing cards with their defaults, preserve admin-edited text/icons
+  // on existing rows, and drop retired or extra "why" cards.
+  const keys = WHY_CARD_DEFINITIONS.map((card) => card.key);
+  const placeholders = keys.map(() => "?").join(", ");
+  await exec(
+    `DELETE FROM home_cards WHERE section = 'why' AND card_key NOT IN (${placeholders})`,
+    keys,
+  );
+  for (let index = 0; index < WHY_CARD_DEFINITIONS.length; index += 1) {
+    const card = WHY_CARD_DEFINITIONS[index];
     await exec(
-      `INSERT IGNORE INTO home_cards
+      `INSERT INTO home_cards
         (card_key, section, title, description, value, icon, sort_order, is_active)
-       VALUES (?, 'why', ?, ?, ?, ?, ?, 1)`,
-      [slugify(card.title), card.title, card.description, card.value, card.icon, card.order],
+       VALUES (?, 'why', ?, ?, NULL, ?, ?, 1)
+       ON DUPLICATE KEY UPDATE section = 'why', sort_order = VALUES(sort_order)`,
+      [card.key, card.title, card.description, card.icon, index + 1],
     );
   }
-  for (const card of SEED_SUCCESS_CARDS) {
-    await exec(
-      `INSERT IGNORE INTO home_cards
-        (card_key, section, title, description, value, icon, sort_order, is_active)
-       VALUES (?, 'success', ?, ?, ?, ?, ?, 1)`,
-      [slugify(card.title), card.title, card.description, card.value, card.icon, card.order],
-    );
+}
+
+/** Create the table, seed defaults, and keep the Why section canonical. */
+export async function ensureHomeCards(): Promise<void> {
+  if (!ensureHomeCardsPromise) {
+    ensureHomeCardsPromise = initializeHomeCards().catch((error) => {
+      ensureHomeCardsPromise = null;
+      throw error;
+    });
   }
+  return ensureHomeCardsPromise;
 }
 
 function slugify(value: string): string {
