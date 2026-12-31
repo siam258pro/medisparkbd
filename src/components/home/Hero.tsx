@@ -18,8 +18,12 @@ function SparkIcon(props: SVGProps<SVGSVGElement>) {
 
 export default function Hero({
   hero = DEFAULT_HERO_SETTINGS,
+  logoUrl = null,
+  logoUpdatedAt = null,
 }: {
   hero?: HeroSettings;
+  logoUrl?: string | null;
+  logoUpdatedAt?: number | null;
 }) {
   const headlineLines = hero.headline
     .replace(/\r/g, "")
@@ -27,6 +31,11 @@ export default function Hero({
     .filter((line) => line.trim().length > 0);
   const primaryHref = hero.buttonLink || DEFAULT_HERO_SETTINGS.buttonLink;
   const primaryLabel = hero.buttonText || DEFAULT_HERO_SETTINGS.buttonText;
+  const logoSrc = logoUrl
+    ? logoUrl.includes("v=")
+      ? logoUrl
+      : `${logoUrl}${logoUrl.includes("?") ? "&" : "?"}v=${logoUpdatedAt ?? 1}`
+    : null;
 
   return (
     <section className="relative overflow-hidden bg-dark-950">
@@ -50,15 +59,38 @@ export default function Hero({
       <div className="pointer-events-none absolute right-0 top-0 hidden h-full w-40 opacity-50 lg:block bg-dna" />
 
       <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
-        <div className="max-w-xl">
-          {/* Copy column */}
-          <div className="animate-fade-up text-center lg:text-left">
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary-600/25 bg-primary-600/[0.07] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-primary-400">
+        <div className="animate-fade-up">
+          {/* Logo zone: spans exactly from the top of the hero (bottom of the
+              sliding banner) to the top of the headline. The invisible badge
+              preserves the original line-box height so the headline never moves. */}
+          <div className="relative">
+            <span
+              aria-hidden="true"
+              className="invisible inline-flex items-center gap-2 rounded-full border border-primary-600/25 bg-primary-600/[0.07] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-primary-400"
+            >
               <SparkIcon className="h-3.5 w-3.5" />
               MediSpark Academy
             </span>
+            {logoSrc && (
+              <div className="pointer-events-none absolute inset-x-0 -top-14 bottom-[-1.5rem] flex items-center justify-center sm:-top-20 lg:-top-24">
+                <div className="flex h-2/3 w-full items-center justify-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={logoSrc}
+                    alt="MediSpark Academy"
+                    className="h-full w-full object-contain"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            )}
+          </div>
 
-            <h1 className="mt-6 font-display text-[2.25rem] font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl lg:text-[3.25rem] xl:text-[3.5rem]">
+          <div className="max-w-xl">
+            <div className="text-center lg:text-left">
+              <h1 className="mt-6 font-display text-[2.25rem] font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl lg:text-[3.25rem] xl:text-[3.5rem]">
               {headlineLines.map((line, index) => {
                 const isAccentLine =
                   headlineLines.length > 1 && index === headlineLines.length - 1;
@@ -110,8 +142,8 @@ export default function Hero({
               </div>
               <InstallAppButton />
             </div>
+            </div>
           </div>
-
         </div>
       </div>
     </section>

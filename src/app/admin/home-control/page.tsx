@@ -15,6 +15,7 @@ import HomeControlBar from "@/components/admin/HomeControlBar";
 import HeroTextEditor from "@/components/admin/HeroTextEditor";
 import { fetchHomepageSections } from "@/lib/homepage-sections";
 import { fetchHeroSettings } from "@/lib/hero-settings";
+import { getWebsiteSettingsWithFallback } from "@/lib/website-settings";
 import { fetchPublishedReviewRecords } from "@/lib/reviews-store";
 import { fetchPublishedFaqs } from "@/lib/faq-store";
 import { fetchActiveJerseys } from "@/lib/content-admin";
@@ -33,13 +34,14 @@ export const dynamic = "force-dynamic";
  * controls its visibility on the live public website.
  */
 export default async function HomeControlPage() {
-  const [sections, heroSettings, reviewRecords, publishedFaqs, activeJerseys] =
+  const [sections, heroSettings, reviewRecords, publishedFaqs, activeJerseys, websiteSettings] =
     await Promise.all([
       fetchHomepageSections(),
       fetchHeroSettings(),
       fetchPublishedReviewRecords(),
       fetchPublishedFaqs(),
       fetchActiveJerseys(),
+      getWebsiteSettingsWithFallback(),
     ]);
 
   const publishedReviews: StudentReview[] = reviewRecords.map((record, index) => ({
@@ -73,7 +75,13 @@ export default async function HomeControlPage() {
       case "banner":
         return <BannerSlider />;
       case "hero":
-        return heroSettings.isActive ? <Hero hero={heroSettings} /> : null;
+        return heroSettings.isActive ? (
+          <Hero
+            hero={heroSettings}
+            logoUrl={websiteSettings.faviconUrl}
+            logoUpdatedAt={websiteSettings.faviconUpdatedAt}
+          />
+        ) : null;
       case "featured-courses":
         return <FeaturedCourses {...textProps} />;
       case "why-medispark":
