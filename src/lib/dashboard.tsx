@@ -116,16 +116,6 @@ export function renderDashboardIcon(name: string): ReactNode {
 
 export const dashboardSections: DashboardSection[] = [
   {
-    title: "My Enrolled Courses",
-    description: "Access your enrolled courses",
-    href: "/dashboard/enrolled-courses",
-    icon: (
-      <svg {...iconProps}>
-        <path d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
-      </svg>
-    ),
-  },
-  {
     title: "Exam Results",
     description: "Track your exam performance",
     href: "/dashboard/exam-result",
@@ -155,17 +145,6 @@ export const dashboardSections: DashboardSection[] = [
     icon: (
       <svg {...iconProps}>
         <path d="M5 4.5 19 12 5 19.5z" />
-      </svg>
-    ),
-  },
-  {
-    title: "Recently Viewed",
-    description: "Revisit your recent activity",
-    href: "/dashboard/recently-viewed",
-    icon: (
-      <svg {...iconProps}>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 7v5l3 3" />
       </svg>
     ),
   },
@@ -210,11 +189,6 @@ export const dashboardSubUnits: Record<string, DashboardSubItem[]> = {
     { title: "Current Subject", description: "Where you are inside the course" },
     { title: "Current Chapter", description: "The chapter in progress" },
     { title: "Last Viewed Class", description: "Resume exactly where you stopped" },
-  ],
-  "/dashboard/recently-viewed": [
-    { title: "Recently Viewed Courses", description: "Courses you opened lately" },
-    { title: "Recently Viewed Classes", description: "Classes you watched lately" },
-    { title: "Recently Viewed Materials", description: "Materials you opened lately" },
   ],
   "/dashboard/course-progress": [
     { title: "Overall Progress", description: "Your total preparation at a glance" },

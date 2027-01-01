@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import ProfileCard from "@/components/dashboard/ProfileCard";
 import DashboardSectionCard from "@/components/dashboard/DashboardSectionCard";
 import AccessPermissionModal from "@/components/dashboard/AccessPermissionModal";
+import EnrolledCoursesList from "@/components/dashboard/EnrolledCoursesList";
 import {
   dashboardSections,
   renderDashboardIcon,
@@ -21,11 +22,19 @@ const ENROLLMENT_FREE_SECTIONS = new Set([
   "/dashboard/exam-result",
 ]);
 
-/** Full-row cards at the top of My Dashboard, in this exact order. */
-const FULL_ROW_HREFS = [
-  "/dashboard/enrolled-courses",
+/** Required square-card order on My Dashboard. */
+const SQUARE_CARD_HREFS = [
   "/dashboard/exam-result",
+  "/dashboard/favourites",
+  "/dashboard/continue-learning",
+  "/dashboard/course-progress",
 ];
+
+/** Cards that are never rendered in the square-card grid. */
+const HIDDEN_CARD_HREFS = new Set([
+  "/dashboard/enrolled-courses",
+  "/dashboard/recently-viewed",
+]);
 
 function cardToSection(card: DashboardCard): DashboardSection {
   return {
@@ -91,13 +100,13 @@ export default function DashboardHome({
       ? cards.map(cardToSection)
       : dashboardSections
   )
-    .slice()
-    // Stable sort: My Enrolled Courses first, Exam Result second, the
-    // remaining cards keep their existing relative order.
+    .filter((section) => !HIDDEN_CARD_HREFS.has(section.href))
+    // Keep the four required cards first in their exact order; any custom
+    // admin cards follow in their existing relative order.
     .sort((a, b) => {
       const rank = (href: string) => {
-        const index = FULL_ROW_HREFS.indexOf(href);
-        return index === -1 ? FULL_ROW_HREFS.length : index;
+        const index = SQUARE_CARD_HREFS.indexOf(href);
+        return index === -1 ? SQUARE_CARD_HREFS.length : index;
       };
       return rank(a.href) - rank(b.href);
     });
@@ -125,7 +134,6 @@ export default function DashboardHome({
               <DashboardSectionCard
                 key={section.href}
                 section={section}
-                wide={FULL_ROW_HREFS.includes(section.href)}
                 locked={locked}
                 onLockedClick={() => setPermissionOpen(true)}
               />
@@ -144,6 +152,34 @@ export default function DashboardHome({
               </AdminHold>
             );
           })}
+        </div>
+
+        <div className="mt-8">
+          <div className="relative flex w-full items-center gap-4 rounded-2xl border border-primary-600/25 bg-gradient-to-r from-primary-600/[0.07] via-dark-900 to-dark-900 p-5 text-left shadow-sm sm:gap-5 sm:p-6">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-600/10 text-primary-500 sm:h-14 sm:w-14 sm:rounded-2xl">
+              <svg
+                className="h-6 w-6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.8}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                viewBox="0 0 24 24"
+              >
+                <path d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+              </svg>
+            </span>
+            <div className="min-w-0 flex-1">
+              <h2 className="font-display text-base font-bold leading-snug text-heading sm:text-lg">
+                My Enrolled Courses
+              </h2>
+              <p className="mt-1 text-xs leading-relaxed text-neutral-300 sm:text-sm">
+                Your enrolled courses and learning access.
+              </p>
+            </div>
+          </div>
+
+          <EnrolledCoursesList embedded />
         </div>
       </section>
 

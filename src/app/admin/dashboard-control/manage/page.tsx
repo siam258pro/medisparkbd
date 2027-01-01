@@ -226,8 +226,8 @@ export default function DashboardCardManagerPage() {
       <h1 className="text-2xl font-extrabold text-[#111113] admin-dark:text-white">Dashboard Control</h1>
       <p className="mt-1 text-sm text-slate-500 admin-dark:text-slate-400">
         Manage the cards every student sees on their dashboard — Favorites,
-        Recently Viewed and any approved custom card. Changes appear on the
-        student dashboard immediately.
+        Continue Learning, Exam Results, Course Progress and any approved
+        custom card. Changes appear on the student dashboard immediately.
       </p>
 
       {/* + Add Card */}

@@ -97,7 +97,12 @@ function EnrolledCourseCard({ course }: { course: EnrolledCourseSummary }) {
   );
 }
 
-export default function EnrolledCoursesList() {
+export default function EnrolledCoursesList({
+  embedded = false,
+}: {
+  /** Render inside the Student Dashboard under its section heading. */
+  embedded?: boolean;
+} = {}) {
   const { user, authLoading, enrollments } = useAuth();
   const [courses, setCourses] = useState<EnrolledCourseSummary[] | null>(null);
   const [state, setState] = useState<LoadState>("loading");
@@ -137,6 +142,16 @@ export default function EnrolledCoursesList() {
   }, [authLoading, user, load]);
 
   if (authLoading || !user || state === "loading") {
+    if (embedded) {
+      return (
+        <div className="mt-4 flex flex-col items-center rounded-2xl border border-ink/10 bg-dark-900 p-8 shadow-sm">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary-500 border-t-transparent" />
+          <p className="mt-3 text-sm font-semibold text-neutral-400">
+            Loading your enrolled courses...
+          </p>
+        </div>
+      );
+    }
     return (
       <section className="mx-auto flex max-w-6xl flex-col items-center px-4 py-24 sm:px-6">
         <div className="h-10 w-10 animate-spin rounded-full border-2 border-primary-500 border-t-transparent" />
@@ -148,22 +163,26 @@ export default function EnrolledCoursesList() {
   }
 
   if (state === "error") {
+    const errorCard = (
+      <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-8 text-center">
+        <p className="font-bold text-red-300">Something went wrong</p>
+        <p className="mx-auto mt-1 max-w-md text-sm text-red-200/70">
+          We could not load your enrolled courses. Please check your connection
+          and try again.
+        </p>
+        <button
+          type="button"
+          onClick={() => void load()}
+          className="mt-6 rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
+        >
+          Try Again
+        </button>
+      </div>
+    );
+    if (embedded) return <div className="mt-4">{errorCard}</div>;
     return (
       <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-        <div className="mt-8 rounded-2xl border border-red-500/30 bg-red-500/10 p-8 text-center">
-          <p className="font-bold text-red-300">Something went wrong</p>
-          <p className="mx-auto mt-1 max-w-md text-sm text-red-200/70">
-            We could not load your enrolled courses. Please check your connection
-            and try again.
-          </p>
-          <button
-            type="button"
-            onClick={() => void load()}
-            className="mt-6 rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98]"
-          >
-            Try Again
-          </button>
-        </div>
+        <div className="mt-8">{errorCard}</div>
       </section>
     );
   }
@@ -174,16 +193,24 @@ export default function EnrolledCoursesList() {
     (enrollment) => enrollment.enrollmentStatus === "pending",
   ).length;
 
-  return (
-    <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+  const content = (
+    <>
       {pendingCount > 0 && (
-        <p className="mt-6 rounded-xl border border-yellow-500/30 bg-yellow-500/10 p-3 text-xs leading-relaxed text-yellow-200/80">
+        <p
+          className={`rounded-xl border border-yellow-500/30 bg-yellow-500/10 p-3 text-xs leading-relaxed text-yellow-200/80 ${
+            embedded ? "mt-4" : "mt-6"
+          }`}
+        >
           You have {pendingCount} pending enrollment request{pendingCount === 1 ? "" : "s"} waiting for payment/approval.
         </p>
       )}
 
       {visible.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-dashed border-ink/15 bg-dark-900/60 p-12 text-center">
+        <div
+          className={`rounded-2xl border border-dashed border-ink/15 bg-dark-900/60 p-12 text-center ${
+            embedded ? "mt-4" : "mt-8"
+          }`}
+        >
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -206,12 +233,23 @@ export default function EnrolledCoursesList() {
           </p>
         </div>
       ) : (
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-3 ${
+            embedded ? "mt-4" : "mt-8"
+          }`}
+        >
           {visible.map((course) => (
             <EnrolledCourseCard key={course.slug} course={course} />
           ))}
         </div>
       )}
+    </>
+  );
+
+  if (embedded) return <div className="mt-2">{content}</div>;
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+      {content}
     </section>
   );
 }
