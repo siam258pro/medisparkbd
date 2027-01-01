@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { AccessLoading } from "@/components/auth/AccessGuard";
+import QaSubjectIcon from "@/components/QaSubjectIcon";
 import {
   structureContentTypeLabel,
   type StudentCourseStructure,
@@ -13,8 +14,7 @@ import {
 type Option = StudentCourseStructure["options"][number];
 type LoadState = "loading" | "ready" | "error" | "forbidden";
 
-function optionIcon(option: Option): string {
-  if (option.optionType === "layer") return "📁";
+function contentOptionIcon(option: Option): string {
   switch (option.contentType) {
     case "exam":
       return "📝";
@@ -220,7 +220,7 @@ export default function DynamicCourseContent({ slug }: { slug: string }) {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {currentOptions.map((option, index) => {
             const isLayer = option.optionType === "layer";
-            const nextLayer = layers[depth + 1];
+            const isSubjectCard = depth === 0 && isLayer;
             return (
               <button
                 key={option.id}
@@ -234,30 +234,70 @@ export default function DynamicCourseContent({ slug }: { slug: string }) {
                     );
                   }
                 }}
-                className="group flex flex-col items-start rounded-2xl border border-ink/10 bg-dark-900/80 p-5 text-left shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-0.5 hover:border-primary-500/50 hover:shadow-primary-900/25 active:scale-[0.99]"
+                className={
+                  isSubjectCard
+                    ? "group relative flex h-full min-h-[170px] flex-col items-start rounded-2xl border border-[#f3d7dd] bg-white p-5 text-left shadow-[0_10px_28px_-14px_rgba(200,16,46,0.24)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary-300 hover:shadow-[0_18px_38px_-16px_rgba(200,16,46,0.32)] active:translate-y-0 active:scale-[0.98] active:shadow-[0_6px_16px_-10px_rgba(200,16,46,0.26)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+                    : "group flex flex-col items-start rounded-2xl border border-ink/10 bg-dark-900/80 p-5 text-left shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-0.5 hover:border-primary-500/50 hover:shadow-primary-900/25 active:scale-[0.99]"
+                }
               >
                 <div className="flex w-full items-start justify-between gap-2">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-600/15 text-lg transition group-hover:bg-primary-600">
-                    {optionIcon(option)}
-                  </span>
-                  <span className="rounded-full bg-ink/5 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-neutral-400">
-                    {isLayer
-                      ? nextLayer?.name || "Folder"
-                      : structureContentTypeLabel(option.contentType)}
-                  </span>
+                  {isSubjectCard ? (
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary-100 bg-primary-50 text-primary-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] transition duration-300 group-hover:scale-[1.04] group-hover:border-primary-600 group-hover:bg-primary-600 group-hover:text-white">
+                      <QaSubjectIcon name={option.title} className="h-6 w-6" />
+                    </span>
+                  ) : (
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-600/15 text-lg transition group-hover:bg-primary-600">
+                      {contentOptionIcon(option)}
+                    </span>
+                  )}
+                  {!isLayer ? (
+                    <span className="rounded-full bg-ink/5 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-neutral-400">
+                      {structureContentTypeLabel(option.contentType)}
+                    </span>
+                  ) : null}
                 </div>
-                <h2 className="mt-4 text-base font-bold leading-snug text-heading transition group-hover:text-primary-400">
+                <h2
+                  className={
+                    isSubjectCard
+                      ? "mt-4 font-display text-[17px] font-extrabold leading-snug tracking-tight text-[#21191b] transition-colors duration-300 group-hover:text-primary-700 sm:text-lg"
+                      : "mt-4 text-base font-bold leading-snug text-heading transition group-hover:text-primary-400"
+                  }
+                >
                   {option.title}
                 </h2>
                 {option.description ? (
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-neutral-400">
+                  <p
+                    className={
+                      isSubjectCard
+                        ? "mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#7a666a] sm:text-[13px]"
+                        : "mt-1 line-clamp-2 text-xs leading-relaxed text-neutral-400"
+                    }
+                  >
                     {option.description}
                   </p>
                 ) : null}
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-primary-500">
-                  {isLayer ? "Open" : "Start Learning"}
-                  <span className="transition group-hover:translate-x-0.5">→</span>
-                </span>
+                {isSubjectCard ? (
+                  <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[13px] font-bold text-primary-600 transition-colors duration-300 group-hover:text-primary-700">
+                    Open
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full border border-primary-200 bg-primary-50 text-primary-600 transition duration-300 group-hover:translate-x-0.5 group-hover:border-primary-600 group-hover:bg-primary-600 group-hover:text-white group-active:scale-90">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        className="h-3.5 w-3.5"
+                        aria-hidden="true"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="m9 18 6-6-6-6" />
+                      </svg>
+                    </span>
+                  </span>
+                ) : (
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-primary-500">
+                    {isLayer ? "Open" : "Start Learning"}
+                    <span className="transition group-hover:translate-x-0.5">→</span>
+                  </span>
+                )}
               </button>
             );
           })}
