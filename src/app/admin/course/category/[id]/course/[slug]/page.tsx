@@ -90,6 +90,9 @@ export default async function AdminCourseDetailsPage({
 
   const payable = course.discountFee ?? course.fee;
   const categoryBase = `/admin/course/category/${encodeURIComponent(category.id)}`;
+  const mbbsCategory =
+    category.slug.toLowerCase().includes("mbbs") ||
+    category.name.toLowerCase().includes("mbbs");
 
   return (
     <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
@@ -134,7 +137,9 @@ export default async function AdminCourseDetailsPage({
         <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-xs font-semibold text-slate-500 sm:grid-cols-4">
           {[
             ["Category", category.name],
-            ["Batch", course.batchId.toUpperCase()],
+            mbbsCategory
+              ? ["Phase", course.phase ?? "—"]
+              : ["Batch", course.batchId.toUpperCase()],
             ["Regular Fee", `৳ ${course.fee.toLocaleString("en-IN")}`],
             [
               "Discount Fee",

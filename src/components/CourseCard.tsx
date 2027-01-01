@@ -19,7 +19,10 @@ export default function CourseCard({ course }: { course: Course }) {
   const discounted = hasDiscount(course);
   const showCoupon = course.couponEnabled && discounted;
   const categoryLabel = course.category;
-  const batchLabel = batchLabelText(course);
+  const batchLabel =
+    course.category === "MBBS Academic"
+      ? (course.phase ?? "")
+      : batchLabelText(course);
   // Admin-managed Course Features (stored with the course, in admin order).
   const features = Array.isArray(course.examFeatures)
     ? course.examFeatures.filter((f) => typeof f === "string" && f.trim().length > 0)

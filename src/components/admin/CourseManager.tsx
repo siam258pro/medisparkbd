@@ -106,6 +106,34 @@ function defaultBatchFor(category: CatalogCourseCategory): string {
   }
 }
 
+function courseBatchOptions(category: CatalogCourseCategory) {
+  if (category === "MBBS Academic") return [];
+  if (category === "Medical Admission") {
+    return [
+      { value: "hsc-29", label: "HSC 29" },
+      { value: "hsc-28", label: "HSC 28" },
+      { value: "hsc-27", label: "HSC 27" },
+      { value: "hsc-26", label: "HSC 26" },
+    ];
+  }
+  return [
+    { value: "hsc-29", label: "HSC 29" },
+    { value: "hsc-28", label: "HSC 28" },
+    { value: "hsc-27", label: "HSC 27" },
+    { value: "hsc-26", label: "HSC 26" },
+    { value: "ssc-29", label: "SSC 29" },
+    { value: "ssc-28", label: "SSC 28" },
+    { value: "ssc-27", label: "SSC 27" },
+    { value: "ssc-26", label: "SSC 26" },
+  ];
+}
+
+function catalogBatchLabel(value: string): string {
+  const match = /^(ssc|hsc)-(\d{2})$/i.exec(value.trim());
+  if (match) return `${match[1].toUpperCase()} ${match[2]}`;
+  return value.toUpperCase();
+}
+
 function normalizeLayout(value: unknown): CourseContentLayout {
   const v = String(value ?? "").trim();
   if (v === "dynamic") return "dynamic";
@@ -134,8 +162,8 @@ function toForm(course: CatalogCourse): FormState {
     qaAccess: course.qaAccess !== false,
     phase:
       course.category === "MBBS Academic"
-        ? (course.phase ?? "First Phase")
-        : (course.phase ?? null),
+        ? (course.phase ?? null)
+        : null,
     contentLayout: normalizeLayout(course.contentLayout),
     courseDuration: details?.duration ?? "",
     courseDescription: details?.description ?? "",
@@ -229,7 +257,7 @@ export default function CourseManager({
           ...EMPTY_FORM,
           category,
           batchId: defaultBatchFor(category),
-          phase: category === "MBBS Academic" ? "First Phase" : null,
+          phase: null,
         });
         setEditingSlug(null);
         setShowForm(true);
@@ -283,7 +311,7 @@ export default function CourseManager({
       ...EMPTY_FORM,
       category,
       batchId: defaultBatchFor(category),
-      phase: category === "MBBS Academic" ? "First Phase" : null,
+      phase: null,
     });
     setStructure(makeDefaultStructure(1));
     setStructureLoading(false);
@@ -348,9 +376,23 @@ export default function CourseManager({
     }
   }
 
+  function handleCategoryChange(nextCategory: CatalogCourseCategory) {
+    setForm((prev) => ({
+      ...prev,
+      category: nextCategory,
+      batchId: defaultBatchFor(nextCategory),
+      phase: null,
+    }));
+  }
+
   async function handleSave() {
     if (!(editingSlug && form.contentLayout !== "dynamic") && structureError) {
       setNotice({ kind: "error", text: structureError });
+      return;
+    }
+    const isMbbs = form.category === "MBBS Academic";
+    if (isMbbs && !form.phase) {
+      setNotice({ kind: "error", text: "Please select a phase for MBBS Academic courses." });
       return;
     }
     setBusy(true);
@@ -366,27 +408,30 @@ export default function CourseManager({
         description: form.courseDescription.trim() || undefined,
         teachers: teachers.length > 0 ? teachers : undefined,
       };
+      const payload: Record<string, unknown> = {
+        ...form,
+        phase: isMbbs ? form.phase : null,
+        ...(editingSlug && form.contentLayout !== "dynamic"
+          ? { contentLayout: form.contentLayout }
+          : {
+              contentLayout: "dynamic",
+              layers: structure.layers,
+              options: structure.options,
+            }),
+        fee: Number(form.fee) || 0,
+        discountFee:
+          form.discountFee.trim() === "" ? null : Number(form.discountFee),
+        features: form.courseFeatures.split("\n").map((s) => s.trim()).filter(Boolean),
+        examFeatures: form.examFeatures.split("\n").map((s) => s.trim()).filter(Boolean),
+        mentorIds,
+        courseDetails,
+        routineUrls: form.routineUrls,
+      };
+      if (isMbbs) delete payload.batchId;
       const response = await fetch("/api/admin/courses", {
         method: "POST",
         headers: { "Content-Type": "application/json", ...gate.headers },
-        body: JSON.stringify({
-          ...form,
-          ...(editingSlug && form.contentLayout !== "dynamic"
-            ? { contentLayout: form.contentLayout }
-            : {
-                contentLayout: "dynamic",
-                layers: structure.layers,
-                options: structure.options,
-              }),
-          fee: Number(form.fee) || 0,
-          discountFee:
-            form.discountFee.trim() === "" ? null : Number(form.discountFee),
-          features: form.courseFeatures.split("\n").map((s) => s.trim()).filter(Boolean),
-          examFeatures: form.examFeatures.split("\n").map((s) => s.trim()).filter(Boolean),
-          mentorIds,
-          courseDetails,
-          routineUrls: form.routineUrls,
-        }),
+        body: JSON.stringify(payload),
       });
       const data = (await response.json().catch(() => null)) as {
         error?: string;
@@ -640,8 +685,11 @@ export default function CourseManager({
                     {course.shortDescription ?? "—"}
                   </p>
                   <p className="mt-2 text-xs font-semibold text-slate-500">
-                    {course.category} · {course.batchId.toUpperCase()} · ৳{" "}
-                    {(course.discountFee ?? course.fee).toLocaleString("en-IN")}
+                    {course.category} ·{" "}
+                    {course.category === "MBBS Academic"
+                      ? (course.phase ?? "No phase")
+                      : catalogBatchLabel(course.batchId)}{" "}
+                    · ৳ {(course.discountFee ?? course.fee).toLocaleString("en-IN")}
                   </p>
                 </div>
                 <div className="flex shrink-0 gap-2">
@@ -748,20 +796,27 @@ export default function CourseManager({
               </div>
               <div>
                 <label className={labelClass} htmlFor="cm-category">Course Category</label>
-                <select id="cm-category" className={inputClass} value={form.category} disabled>
+                <select id="cm-category" className={inputClass} value={form.category}
+                  disabled={Boolean(categoryFilter)}
+                  onChange={(e) => handleCategoryChange(e.target.value as CatalogCourseCategory)}>
                   <option value="MBBS Academic">MBBS Academic</option>
                   <option value="Medical Admission">Medical Admission</option>
                   <option value="HSC Academic">HSC Academic</option>
                   <option value="SSC Academic">SSC Academic</option>
                   <option value="Varsity Admission">Varsity Admission</option>
                 </select>
-                <p className="mt-1 text-[11px] text-slate-500">Locked — category cannot be changed from this form.</p>
+                <p className="mt-1 text-[11px] text-slate-500">
+                  {categoryFilter
+                    ? "Locked — category cannot be changed from this form."
+                    : "Changing category updates the batch/phase requirements."}
+                </p>
               </div>
               {form.category === "MBBS Academic" ? (
               <div>
                 <label className={labelClass} htmlFor="cm-phase">Phase</label>
                 <select id="cm-phase" className={inputClass} value={form.phase ?? ""}
                   onChange={(e) => setForm({ ...form, phase: e.target.value as CoursePhase })}>
+                  <option value="" disabled>Select Phase</option>
                   {COURSE_PHASES.map((phase) => (
                     <option key={phase} value={phase}>{phase}</option>
                   ))}
@@ -769,18 +824,17 @@ export default function CourseManager({
                 <p className="mt-1 text-[11px] text-slate-500">Required for MBBS Academic courses.</p>
               </div>
               ) : null}
+              {courseBatchOptions(form.category).length > 0 ? (
               <div>
                 <label className={labelClass} htmlFor="cm-batch">Course Batch</label>
                 <select id="cm-batch" className={inputClass} value={form.batchId}
                   onChange={(e) => setForm({ ...form, batchId: e.target.value })}>
-                  <option value="hsc-28">HSC 28</option>
-                  <option value="hsc-27">HSC 27</option>
-                  <option value="hsc-26">HSC 26</option>
-                  <option value="ssc-28">SSC 28</option>
-                  <option value="ssc-27">SSC 27</option>
-                  <option value="ssc-26">SSC 26</option>
+                  {courseBatchOptions(form.category).map((option) => (
+                    <option key={option.value} value={option.value}>{option.label}</option>
+                  ))}
                 </select>
               </div>
+              ) : null}
               <div>
                 <label className={labelClass} htmlFor="cm-name">Course Name</label>
                 <input id="cm-name" className={inputClass} value={form.name}

@@ -715,7 +715,31 @@ export async function saveCatalogCourse(
     }
   }
 
-  const batchId = asString(input.batchId, "hsc-28") || "hsc-28";
+  // Previous publish state for the automatic "New Course Published"
+  // notification (Notification Control → All Students). Fires only on the
+  // unpublished → published transition, never on plain edits.
+  let wasPublished = false;
+  let prevRoutineUrls: string[] = [];
+  let prevCourse: CatalogCourse | null = null;
+  try {
+    const prev = await fetchCatalogCourse(slug);
+    prevCourse = prev;
+    wasPublished = prev?.status === "published";
+    prevRoutineUrls = prev?.routineUrls ?? [];
+  } catch {
+    // No previous row (new course) or transient read failure.
+  }
+
+  const isMbbsAcademic = category === "MBBS Academic";
+  // Category-scoped requirements: MBBS Academic stores a phase and never an
+  // HSC batch; every other category (Medical Admission included) keeps the
+  // existing batch requirement and never stores a phase.
+  const phase = isMbbsAcademic
+    ? normalizeCoursePhase(input.phase) ?? "First Phase"
+    : null;
+  const batchId = isMbbsAcademic
+    ? prevCourse?.batchId || "hsc-29"
+    : asString(input.batchId, "hsc-28") || "hsc-28";
   const fee = Math.max(0, Number(input.fee) || 0);
   const discountRaw = input.discountFee;
   const discountFee =
@@ -736,22 +760,6 @@ export async function saveCatalogCourse(
   routineUrls = Array.from(new Set(routineUrls)).slice(0, 20);
 
   const qaAccess = input.qaAccess !== undefined ? (input.qaAccess ? 1 : 0) : 1;
-  const phase = normalizeCoursePhase(input.phase) ?? (category === "MBBS Academic" ? "First Phase" : null);
-
-  // Previous publish state for the automatic "New Course Published"
-  // notification (Notification Control → All Students). Fires only on the
-  // unpublished → published transition, never on plain edits.
-  let wasPublished = false;
-  let prevRoutineUrls: string[] = [];
-  let prevCourse: CatalogCourse | null = null;
-  try {
-    const prev = await fetchCatalogCourse(slug);
-    prevCourse = prev;
-    wasPublished = prev?.status === "published";
-    prevRoutineUrls = prev?.routineUrls ?? [];
-  } catch {
-    // No previous row (new course) or transient read failure.
-  }
 
   // Content structure policy: every NEW course uses the dynamic layer-based
   // system. Existing legacy courses keep their historical layout untouched.
@@ -876,6 +884,7 @@ export async function saveCatalogCourse(
       couponEnabled: Boolean(input.couponEnabled),
       featured: Boolean(input.featured),
       qaAccess: Boolean(qaAccess),
+      phase,
       contentLayout,
       totalClasses: input.totalClasses != null && input.totalClasses !== "" ? Math.max(0, Number(input.totalClasses) || 0) : undefined,
       totalExams: input.totalExams != null && input.totalExams !== "" ? Math.max(0, Number(input.totalExams) || 0) : undefined,

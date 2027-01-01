@@ -134,7 +134,13 @@ function CoursesViewInner({
       <main className="flex-1 bg-dark-950">
         <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
           <BatchCourseList
-            options={category === "ssc" ? optionsFor("ssc") : optionsFor("hsc")}
+            options={
+              courseType === "MBBS Academic"
+                ? undefined
+                : category === "ssc"
+                  ? optionsFor("ssc")
+                  : optionsFor("hsc")
+            }
             courses={typeCourses}
             phaseOptions={courseType === "MBBS Academic" ? COURSE_PHASE_FILTER_OPTIONS : undefined}
           />

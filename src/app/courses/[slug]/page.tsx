@@ -50,7 +50,10 @@ export default async function CourseDetailsPage({
   const payableFee = getPayableFee(course);
   const discounted = hasDiscount(course);
   const details = course.courseDetails;
-  const batchLabel = batchLabelText(course.batchId);
+  const batchLabel =
+    course.category === "MBBS Academic"
+      ? (course.phase ?? "")
+      : batchLabelText(course.batchId);
 
   // Mentors assigned specifically to THIS course (course_mentors bridge),
   // resolved against the existing Mentor records — assignment order kept.

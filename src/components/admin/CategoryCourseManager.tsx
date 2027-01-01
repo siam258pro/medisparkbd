@@ -23,6 +23,7 @@ import {
   type CourseStructureDraft,
 } from "@/lib/course-structure-shared";
 import type { CatalogCourse, CourseContentLayout, CourseDetails } from "@/lib/courses-admin";
+import { COURSE_PHASES, type CoursePhase } from "@/lib/courses";
 
 export type CategoryCourse = CatalogCourse & {
   totalClasses?: number;
@@ -51,6 +52,7 @@ const EMPTY_FORM = {
   featured: false,
   qaAccess: true,
   contentLayout: "dynamic" as CourseContentLayout,
+  phase: null as CoursePhase | null,
   courseDuration: "",
   courseDescription: "",
   courseFeatures: "",
@@ -91,6 +93,7 @@ export default function CategoryCourseManager({
   const [notice, setNotice] = useState<Notice | null>(null);
   const [search, setSearch] = useState("");
   const [batchFilter, setBatchFilter] = useState("all");
+  const [phaseFilter, setPhaseFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState<"all" | "published" | "unpublished">("all");
   const [featuredFilter, setFeaturedFilter] = useState<"all" | "featured" | "normal">("all");
   const [routineUploading, setRoutineUploading] = useState(false);
@@ -99,6 +102,10 @@ export default function CategoryCourseManager({
   const [structure, setStructure] = useState<CourseStructureDraft>(() => makeDefaultStructure(1));
   const [structureLoading, setStructureLoading] = useState(false);
   const [structureError, setStructureError] = useState<string | null>(null);
+
+  const mbbsCategory =
+    category.slug.toLowerCase().includes("mbbs") ||
+    category.name.toLowerCase().includes("mbbs");
 
   // Deep links: ?edit=<slug> opens that course's edit form, ?add=1 opens add.
   const searchParams = useSearchParams();
@@ -198,6 +205,7 @@ export default function CategoryCourseManager({
     setForm({
       ...EMPTY_FORM,
       batchId: defaultBatchFor(category.slug),
+      phase: null,
     });
     setStructure(makeDefaultStructure(1));
     setStructureLoading(false);
@@ -236,6 +244,7 @@ export default function CategoryCourseManager({
       featured: course.featured,
       qaAccess: course.qaAccess !== false,
       contentLayout: normalizeLayout(course.contentLayout),
+      phase: mbbsCategory ? (course.phase ?? null) : null,
       courseDuration: details?.duration ?? "",
       courseDescription: details?.description ?? "",
       courseFeatures: (course.features ?? []).join("\n"),
@@ -298,6 +307,10 @@ export default function CategoryCourseManager({
       setNotice({ kind: "error", text: structureError });
       return;
     }
+    if (mbbsCategory && !form.phase) {
+      setNotice({ kind: "error", text: "Please select a phase for MBBS Academic courses." });
+      return;
+    }
     setBusy(true);
     setNotice(null);
     try {
@@ -311,29 +324,32 @@ export default function CategoryCourseManager({
         description: form.courseDescription.trim() || undefined,
         teachers: teachers.length > 0 ? teachers : undefined,
       };
+      const payload: Record<string, unknown> = {
+        ...form,
+        // Mandatory relationship — the open category owns this course.
+        categoryId: category.id,
+        phase: mbbsCategory ? form.phase : null,
+        ...(editingSlug && form.contentLayout !== "dynamic"
+          ? { contentLayout: form.contentLayout }
+          : {
+              contentLayout: "dynamic",
+              layers: structure.layers,
+              options: structure.options,
+            }),
+        features: form.courseFeatures.split("\n").map((s) => s.trim()).filter(Boolean),
+        examFeatures: form.examFeatures.split("\n").map((s) => s.trim()).filter(Boolean),
+        mentorIds,
+        fee: Number(form.fee) || 0,
+        discountFee:
+          form.discountFee.trim() === "" ? null : Number(form.discountFee),
+        courseDetails,
+        routineUrls: form.routineUrls,
+      };
+      if (mbbsCategory) delete payload.batchId;
       const response = await fetch("/api/admin/courses", {
         method: "POST",
         headers: { "Content-Type": "application/json", ...gate.headers },
-        body: JSON.stringify({
-          ...form,
-          // Mandatory relationship — the open category owns this course.
-          categoryId: category.id,
-          ...(editingSlug && form.contentLayout !== "dynamic"
-            ? { contentLayout: form.contentLayout }
-            : {
-                contentLayout: "dynamic",
-                layers: structure.layers,
-                options: structure.options,
-              }),
-          features: form.courseFeatures.split("\n").map((s) => s.trim()).filter(Boolean),
-          examFeatures: form.examFeatures.split("\n").map((s) => s.trim()).filter(Boolean),
-          mentorIds,
-          fee: Number(form.fee) || 0,
-          discountFee:
-            form.discountFee.trim() === "" ? null : Number(form.discountFee),
-          courseDetails,
-          routineUrls: form.routineUrls,
-        }),
+        body: JSON.stringify(payload),
       });
       const data = (await response.json().catch(() => null)) as {
         error?: string;
@@ -513,7 +529,9 @@ export default function CategoryCourseManager({
   const term = search.trim().toLowerCase();  const filtered = (courses ?? []).filter((course) => {
     if (term && !`${course.name} ${course.slug}`.toLowerCase().includes(term))
       return false;
-    if (batchFilter !== "all" && course.batchId !== batchFilter) return false;
+    if (mbbsCategory) {
+      if (phaseFilter !== "all" && (course.phase ?? "") !== phaseFilter) return false;
+    } else if (batchFilter !== "all" && course.batchId !== batchFilter) return false;
     if (statusFilter !== "all" && course.status !== statusFilter) return false;
     if (featuredFilter === "featured" && !course.featured) return false;
     if (featuredFilter === "normal" && course.featured) return false;
@@ -554,16 +572,30 @@ export default function CategoryCourseManager({
           placeholder={`Search ${category.name} courses…`}
           className={inputClass}
         />
-        <select value={batchFilter} onChange={(e) => setBatchFilter(e.target.value)} className={inputClass} aria-label="Batch filter">
-          {(batchOptions.length > 0
-            ? batchOptions
-            : [{ id: "all", label: "All Batches" }]
-          ).map((option) => (
-            <option key={option.id} value={option.id}>
-              {option.label ?? option.id}
-            </option>
-          ))}
-        </select>
+        {mbbsCategory ? (
+          <select
+            value={phaseFilter}
+            onChange={(e) => setPhaseFilter(e.target.value)}
+            className={inputClass}
+            aria-label="Phase filter"
+          >
+            <option value="all">All Phases</option>
+            {COURSE_PHASES.map((phase) => (
+              <option key={phase} value={phase}>{phase}</option>
+            ))}
+          </select>
+        ) : (
+          <select value={batchFilter} onChange={(e) => setBatchFilter(e.target.value)} className={inputClass} aria-label="Batch filter">
+            {(batchOptions.length > 0
+              ? batchOptions
+              : [{ id: "all", label: "All Batches" }]
+            ).map((option) => (
+              <option key={option.id} value={option.id}>
+                {option.label ?? option.id}
+              </option>
+            ))}
+          </select>
+        )}
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
@@ -662,8 +694,10 @@ export default function CategoryCourseManager({
                       </span>
                     </div>
                     <p className="mt-1 text-xs font-semibold text-slate-500">
-                      Batch {course.batchId.toUpperCase()} · Regular ৳{" "}
-                      {course.fee.toLocaleString("en-IN")}
+                      {mbbsCategory
+                        ? (course.phase ?? "No phase")
+                        : `Batch ${course.batchId.toUpperCase()}`}{" "}
+                      · Regular ৳ {course.fee.toLocaleString("en-IN")}
                       {course.discountFee != null &&
                         ` · Discount ৳ ${course.discountFee.toLocaleString("en-IN")}`}
                     </p>
@@ -793,20 +827,34 @@ export default function CategoryCourseManager({
                   preview
                 />
               </div>
-              <div>
-                <label className={labelClass} htmlFor="ccm-batch">Course Batch</label>
-                <select id="ccm-batch" className={inputClass} value={form.batchId}
-                  onChange={(e) => setForm({ ...form, batchId: e.target.value })}>
-                  <option value="hsc-29">HSC 29</option>
-                  <option value="hsc-28">HSC 28</option>
-                  <option value="hsc-27">HSC 27</option>
-                  <option value="hsc-26">HSC 26</option>
-                  <option value="ssc-29">SSC 29</option>
-                  <option value="ssc-28">SSC 28</option>
-                  <option value="ssc-27">SSC 27</option>
-                  <option value="ssc-26">SSC 26</option>
-                </select>
-              </div>
+              {mbbsCategory ? (
+                <div>
+                  <label className={labelClass} htmlFor="ccm-phase">Phase</label>
+                  <select id="ccm-phase" className={inputClass} value={form.phase ?? ""}
+                    onChange={(e) => setForm({ ...form, phase: e.target.value as CoursePhase })}>
+                    <option value="" disabled>Select Phase</option>
+                    {COURSE_PHASES.map((phase) => (
+                      <option key={phase} value={phase}>{phase}</option>
+                    ))}
+                  </select>
+                  <p className="mt-1 text-[11px] text-slate-500">Required for MBBS Academic courses.</p>
+                </div>
+              ) : (
+                <div>
+                  <label className={labelClass} htmlFor="ccm-batch">Course Batch</label>
+                  <select id="ccm-batch" className={inputClass} value={form.batchId}
+                    onChange={(e) => setForm({ ...form, batchId: e.target.value })}>
+                    <option value="hsc-29">HSC 29</option>
+                    <option value="hsc-28">HSC 28</option>
+                    <option value="hsc-27">HSC 27</option>
+                    <option value="hsc-26">HSC 26</option>
+                    <option value="ssc-29">SSC 29</option>
+                    <option value="ssc-28">SSC 28</option>
+                    <option value="ssc-27">SSC 27</option>
+                    <option value="ssc-26">SSC 26</option>
+                  </select>
+                </div>
+              )}
               <div>
                 <label className={labelClass} htmlFor="ccm-name">Course Name</label>
                 <input id="ccm-name" className={inputClass} value={form.name}
