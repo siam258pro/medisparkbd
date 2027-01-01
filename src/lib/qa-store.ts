@@ -7,7 +7,11 @@ import type {
 } from "@/lib/qa";
 import { fetchActiveCourseCategories, type CourseCategory } from "@/lib/course-categories-store";
 import { autoQaSubjectIcon, isQaIconKey } from "@/lib/qa-icons";
-import { CANONICAL_QA_SUBJECTS } from "@/lib/qa-subjects";
+import {
+  CANONICAL_QA_SUBJECTS,
+  GUIDELINE_SUBJECT_ID,
+  isGuidelineSubjectName,
+} from "@/lib/qa-subjects";
 
 const SUBJECT_SEED_MIGRATION = "canonical-subjects-v1";
 
@@ -570,13 +574,33 @@ export async function fetchQaAskOptions(uid: string): Promise<QaAskOptions> {
             ORDER BY a.course_slug ASC, s.sort_order ASC, s.name ASC`,
           slugs,
         );
-        subjects = subjectRows.map((row) => ({
-          id: row.id,
-          name: row.name,
-          courseId: row.course_slug,
-        }));
+        subjects = subjectRows
+          .filter(
+            (row) =>
+              row.id !== GUIDELINE_SUBJECT_ID &&
+              !isGuidelineSubjectName(row.name),
+          )
+          .map((row) => ({
+            id: row.id,
+            name: row.name,
+            courseId: row.course_slug,
+          }));
       } catch {
         subjects = [];
+      }
+      // Guideline is a global Q&A subject available for every Q&A-enabled
+      // enrolled course, so it is always offered alongside course subjects.
+      const guideline = (await fetchQaBrowseSubjects()).find(
+        (subject) => subject.id === GUIDELINE_SUBJECT_ID,
+      );
+      if (guideline) {
+        for (const slug of slugs) {
+          subjects.push({
+            id: guideline.id,
+            name: guideline.name,
+            courseId: slug,
+          });
+        }
       }
     }
 

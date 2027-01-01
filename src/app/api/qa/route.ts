@@ -10,6 +10,7 @@ import {
   insertQaQuestion,
 } from "@/lib/qa-store";
 import { cachedJson } from "@/lib/api-cache";
+import { GUIDELINE_SUBJECT_ID } from "@/lib/qa-subjects";
 
 export const dynamic = "force-dynamic";
 
@@ -169,15 +170,25 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // (3) Subject belongs to the submitted course.
-    const subjectRows = await query<{ found: number }[]>(
-      `SELECT 1 AS found
-         FROM course_subject_assignments a
-         JOIN course_subjects s ON s.id = a.subject_id AND s.is_active = 1
-        WHERE a.course_slug = ? AND s.id = ? LIMIT 1`,
-      [courseId, subjectId],
-    );
-    if (subjectRows.length === 0) {
+    // (3) Subject belongs to the submitted course. Guideline is a global
+    // Q&A subject available for every Q&A-enabled enrolled course.
+    let subjectAllowed = false;
+    if (subjectId === GUIDELINE_SUBJECT_ID) {
+      const qaSubjects = await fetchQaBrowseSubjects();
+      subjectAllowed = qaSubjects.some(
+        (subject) => subject.id === GUIDELINE_SUBJECT_ID,
+      );
+    } else {
+      const subjectRows = await query<{ found: number }[]>(
+        `SELECT 1 AS found
+           FROM course_subject_assignments a
+           JOIN course_subjects s ON s.id = a.subject_id AND s.is_active = 1
+          WHERE a.course_slug = ? AND s.id = ? LIMIT 1`,
+        [courseId, subjectId],
+      );
+      subjectAllowed = subjectRows.length > 0;
+    }
+    if (!subjectAllowed) {
       return NextResponse.json(
         { error: "The selected subject does not belong to the selected course." },
         { status: 400 },

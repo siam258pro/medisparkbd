@@ -7,7 +7,6 @@ import QaSubjectPicker from "@/components/QaSubjectPicker";
 import type { SubjectStats } from "@/components/QaSubjectPicker";
 import QaQuestionItem from "@/components/QaQuestionItem";
 import QaAskForm, { type QaAskPayload } from "@/components/QaAskForm";
-import QaGuideline from "@/components/QaGuideline";
 import ContextCard from "./ContextCard";
 import PermissionGuidanceCard, {
   type PermissionGuidance,
@@ -275,10 +274,6 @@ export default function QaExplorer({
   const subjectStats = useMemo(
     () =>
       subjects.reduce<Record<string, SubjectStats>>((stats, subject) => {
-        if (subject.id === "guideline") {
-          stats[subject.id] = { total: null, answered: null };
-          return stats;
-        }
         const subjectQuestions = questions.filter(
           (question) => question.subjectId === subject.id
         );
@@ -296,8 +291,6 @@ export default function QaExplorer({
   const selectedSubject = subjects.find(
     (subject) => subject.id === selectedSubjectId
   );
-
-  const isGuideline = selectedSubjectId === "guideline";
 
   const [qaFavIds, setQaFavIds] = useState<Set<string>>(new Set());
 
@@ -552,8 +545,6 @@ export default function QaExplorer({
           stats={subjectStats}
           onSelect={handleSelectSubject}
         />
-      ) : isGuideline ? (
-        <QaGuideline />
       ) : visibleQuestions.length > 0 ? (
         <div className="flex flex-col gap-6">
           {visibleQuestions.map((question) => (
