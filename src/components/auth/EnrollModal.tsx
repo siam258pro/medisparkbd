@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
 import { useOverlayBackClose } from "@/components/navigation/useOverlayBackClose";
@@ -10,6 +11,7 @@ import { enrollInCourse } from "@/lib/enrollments";
 import { BD_PHONE_MESSAGE, isValidTxnId, normalizeBdPhone, TXN_ID_MESSAGE } from "@/lib/form-validation";
 import { formatFee, getPayableFee } from "@/lib/courses";
 import type { Course } from "@/lib/courses";
+import { PAYMENT_APP_LOGOS, openPaymentApp } from "@/lib/payment-app-links";
 
 const primaryButtonClass =
   "w-full rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60";
@@ -542,62 +544,128 @@ export default function EnrollModal({
                 </p>
                 <div className="grid gap-2">
                   {hasBkash && (
-                    <label
-                      className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 transition ${
+                    <div
+                      onClick={() => setPaymentMethod("bkash")}
+                      className={`flex cursor-pointer flex-wrap items-center gap-3 rounded-xl border p-3 transition ${
                         paymentMethod === "bkash"
                           ? "border-pink-500/60 bg-pink-500/10"
                           : "border-ink/15 bg-dark-900 hover:border-pink-500/30"
                       }`}
                     >
                       <input
+                        id="enroll-payment-bkash"
                         type="radio"
                         name="paymentMethod"
                         value="bkash"
                         checked={paymentMethod === "bkash"}
                         onChange={() => setPaymentMethod("bkash")}
-                        className="h-4 w-4 accent-pink-500"
+                        className="h-4 w-4 shrink-0 accent-pink-500"
                       />
-                      {/* bKash logo */}
-                      <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none">
-                        <rect width="24" height="24" rx="4" fill="#E2136E" opacity="0.15" />
-                        <text x="4" y="16" fontSize="9" fontWeight="bold" fill="#E2136E">b</text>
-                      </svg>
-                      <div className="flex-1">
-                        <span className="text-sm font-bold text-pink-300">{paymentCard?.bkashLabel || "bKash"}</span>
-                      </div>
-                      <span className="rounded-lg border border-pink-500/20 bg-pink-500/10 px-3 py-1 font-mono text-sm font-bold text-heading">
+                      <Image
+                        src={PAYMENT_APP_LOGOS.bkash}
+                        alt="bKash logo"
+                        width={36}
+                        height={36}
+                        className="h-9 w-9 shrink-0 rounded-lg object-contain"
+                      />
+                      <label
+                        htmlFor="enroll-payment-bkash"
+                        className="min-w-0 flex-1 cursor-pointer"
+                      >
+                        <span className="block truncate text-sm font-bold text-pink-300">
+                          {paymentCard?.bkashLabel || "bKash"}
+                        </span>
+                      </label>
+                      <span className="shrink-0 rounded-lg border border-pink-500/20 bg-pink-500/10 px-3 py-1 font-mono text-xs font-bold text-heading sm:text-sm">
                         {paymentCard.bkashNumber}
                       </span>
-                    </label>
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          openPaymentApp("bkash");
+                        }}
+                        className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#E2136E] px-3 py-1.5 text-[11px] font-bold text-white shadow-md shadow-[#E2136E]/25 transition hover:bg-[#c2105f] active:scale-[0.97] sm:text-xs"
+                      >
+                        <svg
+                          className="h-3.5 w-3.5"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path d="M15 3h6v6" />
+                          <path d="M10 14 21 3" />
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        </svg>
+                        Open bKash
+                      </button>
+                    </div>
                   )}
                   {hasNagad && (
-                    <label
-                      className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 transition ${
+                    <div
+                      onClick={() => setPaymentMethod("nagad")}
+                      className={`flex cursor-pointer flex-wrap items-center gap-3 rounded-xl border p-3 transition ${
                         paymentMethod === "nagad"
                           ? "border-orange-500/60 bg-orange-500/10"
                           : "border-ink/15 bg-dark-900 hover:border-orange-500/30"
                       }`}
                     >
                       <input
+                        id="enroll-payment-nagad"
                         type="radio"
                         name="paymentMethod"
                         value="nagad"
                         checked={paymentMethod === "nagad"}
                         onChange={() => setPaymentMethod("nagad")}
-                        className="h-4 w-4 accent-orange-500"
+                        className="h-4 w-4 shrink-0 accent-orange-500"
                       />
-                      {/* Nagad logo */}
-                      <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none">
-                        <rect width="24" height="24" rx="4" fill="#F6921E" opacity="0.15" />
-                        <text x="4" y="16" fontSize="9" fontWeight="bold" fill="#F6921E">N</text>
-                      </svg>
-                      <div className="flex-1">
-                        <span className="text-sm font-bold text-orange-300">{paymentCard?.nagadLabel || "Nagad"}</span>
-                      </div>
-                      <span className="rounded-lg border border-orange-500/20 bg-orange-500/10 px-3 py-1 font-mono text-sm font-bold text-heading">
+                      <Image
+                        src={PAYMENT_APP_LOGOS.nagad}
+                        alt="Nagad logo"
+                        width={36}
+                        height={36}
+                        className="h-9 w-9 shrink-0 rounded-lg object-contain"
+                      />
+                      <label
+                        htmlFor="enroll-payment-nagad"
+                        className="min-w-0 flex-1 cursor-pointer"
+                      >
+                        <span className="block truncate text-sm font-bold text-orange-300">
+                          {paymentCard?.nagadLabel || "Nagad"}
+                        </span>
+                      </label>
+                      <span className="shrink-0 rounded-lg border border-orange-500/20 bg-orange-500/10 px-3 py-1 font-mono text-xs font-bold text-heading sm:text-sm">
                         {paymentCard.nagadNumber}
                       </span>
-                    </label>
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          openPaymentApp("nagad");
+                        }}
+                        className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#F6921E] px-3 py-1.5 text-[11px] font-bold text-white shadow-md shadow-[#F6921E]/25 transition hover:bg-[#de8416] active:scale-[0.97] sm:text-xs"
+                      >
+                        <svg
+                          className="h-3.5 w-3.5"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path d="M15 3h6v6" />
+                          <path d="M10 14 21 3" />
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        </svg>
+                        Open Nagad
+                      </button>
+                    </div>
                   )}
                 </div>
                 {paymentCard.instructionsEnabled !== false && paymentCard.instructions && (
