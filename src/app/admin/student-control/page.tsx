@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/auth-context";
 import { AccessLoading } from "@/components/auth/AccessGuard";
 import StudentContactButtons from "@/components/admin/StudentContactButtons";
 import { buildVCard } from "@/lib/student-contact";
+import { resolveStudentLevel } from "@/lib/student-categories";
 
 type Student = {
   uid: string;
@@ -17,6 +18,7 @@ type Student = {
   isActive?: boolean;
   institution?: string;
   hscBatch?: string;
+  studentLevel?: string;
 };
 
 type CourseOption = {
@@ -26,6 +28,14 @@ type CourseOption = {
 };
 
 type Tab = "all" | "enrolled" | "active" | "inactive";
+
+type LevelFilter = "all" | "MBBS Academic" | "Medical Admission";
+
+const LEVEL_FILTERS: Array<{ key: LevelFilter; label: string }> = [
+  { key: "all", label: "All Students" },
+  { key: "MBBS Academic", label: "MBBS Academic" },
+  { key: "Medical Admission", label: "Medical Admission" },
+];
 
 const TABS: Array<{ key: Tab; label: string }> = [
   { key: "all", label: "All Students" },
@@ -37,6 +47,7 @@ const TABS: Array<{ key: Tab; label: string }> = [
 export default function StudentControlPage() {
   const { user, authLoading } = useAuth();
   const [tab, setTab] = useState<Tab>("all");
+  const [levelFilter, setLevelFilter] = useState<LevelFilter>("all");
   const [students, setStudents] = useState<Student[] | null>(null);
   const [enrolledUids, setEnrolledUids] = useState<Map<string, number> | null>(
     null,
@@ -174,6 +185,13 @@ export default function StudentControlPage() {
       if (!activeMembers) return [];
       list = list.filter((student) => activeMembers.has(student.uid));
     }
+    if (levelFilter !== "all") {
+      list = list.filter(
+        (student) =>
+          resolveStudentLevel(student.studentLevel, student.hscBatch) ===
+          levelFilter,
+      );
+    }
     switch (tab) {
       case "active":
         list = list.filter((student) => student.isActive !== false);
@@ -204,7 +222,7 @@ export default function StudentControlPage() {
       list = [...list].sort((a, b) => timeFor(b.uid) - timeFor(a.uid));
     }
     return list;
-  }, [students, tab, enrolledUids, courseSlug, activeMembers, courseData]);
+  }, [students, tab, levelFilter, enrolledUids, courseSlug, activeMembers, courseData]);
 
   // Phone-number list derived from the current view (tab + course filter).
   const phoneRows = useMemo(() => {
@@ -322,6 +340,30 @@ export default function StudentControlPage() {
         Registered MediSpark students and their account status.
       </p>
 
+      {/* Student Level Filter */}
+      <div className="mt-6">
+        <p className="mb-2 text-xs font-bold uppercase tracking-widest text-neutral-500">
+          Student Level
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {LEVEL_FILTERS.map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              onClick={() => setLevelFilter(item.key)}
+              aria-pressed={levelFilter === item.key}
+              className={`rounded-xl border px-4 py-2 text-sm font-semibold transition ${
+                levelFilter === item.key
+                  ? "border-primary-500/60 bg-primary-600/15 text-primary-300"
+                  : "border-ink/15 bg-ink/5 text-neutral-300 hover:border-primary-500/50 hover:text-heading"
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
       {/* Course-wise Student Control */}
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <label htmlFor="student-control-course" className="text-xs font-bold uppercase tracking-widest text-neutral-500">
@@ -435,7 +477,7 @@ export default function StudentControlPage() {
             </p>
           )}
           <p className="mt-1 text-[11px] text-neutral-500">
-            Follows the current tab + course filter. Duplicates removed.
+            Follows the current tab + course + student level filter. Duplicates removed.
           </p>
           <details className="mt-2 rounded-lg bg-sky-500/5 px-3 py-2 text-[11px] leading-relaxed text-neutral-400">
             <summary className="cursor-pointer font-bold text-sky-400">
