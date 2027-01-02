@@ -67,11 +67,11 @@ export default async function Mentors() {
 
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-transparent"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-black/90 via-black/45 to-transparent"
                   />
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary-600/35 via-primary-600/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-primary-600/30 via-primary-600/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                   />
 
                   <div className="relative flex h-full flex-col justify-end p-5 sm:p-6">
