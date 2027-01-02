@@ -6,6 +6,11 @@ import { useAuth } from "@/lib/auth-context";
 import { updateStudentProfile } from "@/lib/student-id";
 import { isValidPersonName, normalizeHttpUrl } from "@/lib/form-validation";
 import MediSparkLoader from "@/components/MediSparkLoader";
+import {
+  STUDENT_LEVELS,
+  isStudentLevel,
+  resolveStudentLevel,
+} from "@/lib/student-categories";
 
 const inputClass =
   "w-full rounded-xl border border-ink/15 bg-dark-950 px-4 py-3 text-sm text-heading placeholder-neutral-500 outline-none transition focus:border-primary-500/70 focus:ring-2 focus:ring-primary-500/20";
@@ -19,27 +24,8 @@ type InfoField = {
   label: string;
   value: string;
   href?: string;
+  onEdit?: () => void;
 };
-
-const STUDENT_LEVELS = [
-  "SSC Academic",
-  "HSC Academic",
-  "Medical Admission",
-  "Varsity Admission",
-] as const;
-
-function resolveStudentLevel(profile: {
-  studentLevel?: string;
-  hscBatch?: string;
-}): string {
-  if (profile.studentLevel && STUDENT_LEVELS.includes(profile.studentLevel as (typeof STUDENT_LEVELS)[number])) {
-    return profile.studentLevel;
-  }
-  const batch = (profile.hscBatch ?? "").toLowerCase();
-  if (batch.startsWith("ssc")) return "SSC Academic";
-  if (batch.startsWith("varsity")) return "Varsity Admission";
-  return "HSC Academic";
-}
 
 export default function StudentProfileView() {
   const router = useRouter();
@@ -49,6 +35,7 @@ export default function StudentProfileView() {
   const [editing, setEditing] = useState(false);
   const [fullName, setFullName] = useState("");
   const [institution, setInstitution] = useState("");
+  const [studentLevel, setStudentLevel] = useState("");
   const [facebookId, setFacebookId] = useState("");
   const [pictureUrl, setPictureUrl] = useState("");
   const [pictureFile, setPictureFile] = useState<File | null>(null);
@@ -70,6 +57,7 @@ export default function StudentProfileView() {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setFullName(profile.fullName);
       setInstitution(profile.institution);
+      setStudentLevel(resolveStudentLevel(profile.studentLevel, profile.hscBatch));
       setFacebookId(profile.facebookUrl ?? "");
       setPictureUrl(profile.profilePictureUrl);
     }
@@ -121,6 +109,10 @@ export default function StudentProfileView() {
       setError("Facebook link must be a valid URL (e.g. https://facebook.com/yourprofile).");
       return;
     }
+    if (!isStudentLevel(studentLevel)) {
+      setError("Please select a valid student level.");
+      return;
+    }
 
     setSaving(true);
     setError(null);
@@ -133,6 +125,7 @@ export default function StudentProfileView() {
           gender: profile.gender,
           institution: trimmedInstitution,
           hscBatch: profile.hscBatch,
+          studentLevel,
           contactNumber: profile.contactNumber,
           email: profile.email,
           facebookUrl: facebook,
@@ -153,9 +146,25 @@ export default function StudentProfileView() {
     }
   };
 
+  const startEditing = () => {
+    setFullName(profile.fullName);
+    setInstitution(profile.institution);
+    setStudentLevel(resolveStudentLevel(profile.studentLevel, profile.hscBatch));
+    setFacebookId(profile.facebookUrl ?? "");
+    setPictureUrl(profile.profilePictureUrl);
+    setPictureFile(null);
+    setError(null);
+    setSuccess(null);
+    setEditing(true);
+  };
+
   const infoFields: InfoField[] = [
     { label: "Student ID", value: profile.studentId },
-    { label: "Student Level", value: resolveStudentLevel(profile) },
+    {
+      label: "Student Level",
+      value: resolveStudentLevel(profile.studentLevel, profile.hscBatch),
+      onEdit: startEditing,
+    },
     { label: "Academic/Admission Batch", value: profile.hscBatch || "Not provided" },
     { label: "Institution", value: profile.institution },
     { label: "Contact Number", value: profile.contactNumber || "Not provided" },
@@ -214,16 +223,7 @@ export default function StudentProfileView() {
                 {!editing && (
                   <button
                     type="button"
-                    onClick={() => {
-                      setFullName(profile.fullName);
-                      setInstitution(profile.institution);
-                      setFacebookId(profile.facebookUrl ?? "");
-                      setPictureUrl(profile.profilePictureUrl);
-                      setPictureFile(null);
-                      setError(null);
-                      setSuccess(null);
-                      setEditing(true);
-                    }}
+                    onClick={startEditing}
                     className="rounded-xl border border-ink/15 bg-ink/5 px-4 py-2.5 text-sm font-semibold text-heading transition hover:border-primary-500/60 hover:bg-primary-600/15 hover:text-primary-400"
                   >
                     Edit Profile
@@ -242,7 +242,18 @@ export default function StudentProfileView() {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {infoFields.map((field) => (
                 <div key={field.label}>
-                  <p className={labelClass}>{field.label}</p>
+                  <div className="flex items-center justify-between gap-2">
+                    <p className={labelClass}>{field.label}</p>
+                    {field.onEdit && !editing && (
+                      <button
+                        type="button"
+                        onClick={field.onEdit}
+                        className="mb-1.5 text-xs font-semibold text-primary-400 transition hover:text-primary-300"
+                      >
+                        Edit
+                      </button>
+                    )}
+                  </div>
                   {field.href ? (
                     <a
                       href={field.href}
@@ -275,8 +286,8 @@ export default function StudentProfileView() {
               >
                 <h3 className="text-sm font-bold text-heading">Edit Profile</h3>
                 <p className="mt-1 text-xs text-neutral-500">
-                  You can update your profile picture, name, and institution.
-                  Other details are managed by your account.
+                  You can update your profile picture, name, institution, student
+                  level, and Facebook ID. Other details are managed by your account.
                 </p>
 
                 <div className="mt-4 flex flex-col items-start gap-3">
@@ -337,6 +348,24 @@ export default function StudentProfileView() {
                 </div>
 
                 <div className="mt-4">
+                  <label htmlFor="editStudentLevel" className={labelClass}>
+                    Student Level
+                  </label>
+                  <select
+                    id="editStudentLevel"
+                    value={studentLevel}
+                    onChange={(event) => setStudentLevel(event.target.value)}
+                    className={inputClass}
+                  >
+                    {STUDENT_LEVELS.map((level) => (
+                      <option key={level} value={level}>
+                        {level}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="mt-4">
                   <label htmlFor="editInstitution" className={labelClass}>
                     Institution
                   </label>
@@ -387,6 +416,7 @@ export default function StudentProfileView() {
                       setPictureFile(null);
                       setFullName(profile.fullName);
                       setInstitution(profile.institution);
+                      setStudentLevel(resolveStudentLevel(profile.studentLevel, profile.hscBatch));
                       setFacebookId(profile.facebookUrl ?? "");
                       setPictureUrl(profile.profilePictureUrl);
                     }}

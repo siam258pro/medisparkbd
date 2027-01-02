@@ -3,10 +3,8 @@
 // Stored in students.student_level.
 
 export const STUDENT_LEVELS = [
-  "SSC Academic",
-  "HSC Academic",
+  "MBBS Academic",
   "Medical Admission",
-  "Varsity Admission",
 ] as const;
 
 export type StudentLevel = (typeof STUDENT_LEVELS)[number];
@@ -15,16 +13,18 @@ export function isStudentLevel(value: unknown): value is StudentLevel {
   return (STUDENT_LEVELS as readonly string[]).includes(value as string);
 }
 
-/** Legacy rows may have no level yet — infer from the old HSC Batch. */
+/** Legacy rows may hold old level names — map them safely to the current two levels. */
 export function resolveStudentLevel(
   studentLevel: string | null | undefined,
   legacyBatch?: string,
-): string {
+): StudentLevel {
   if (isStudentLevel(studentLevel)) return studentLevel;
+  const level = (studentLevel ?? "").toLowerCase();
   const batch = (legacyBatch ?? "").toLowerCase();
-  if (batch.startsWith("ssc")) return "SSC Academic";
-  if (batch.startsWith("varsity")) return "Varsity Admission";
-  return "HSC Academic";
+  if (level.includes("admission") || batch.startsWith("varsity")) {
+    return "Medical Admission";
+  }
+  return "MBBS Academic";
 }
 
 /** "Academic Batch" vs "Admission Batch" depending on the level. */

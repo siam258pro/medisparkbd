@@ -20,6 +20,7 @@ import type {
   StudentProgressSummary,
 } from "@/lib/students-admin";
 import StudentContactButtons from "@/components/admin/StudentContactButtons";
+import { resolveStudentLevel } from "@/lib/student-categories";
 
 function formatDate(value: number | null): string {
   if (!value) return "—";
@@ -237,7 +238,7 @@ export default function StudentDetailsPage({
           <InfoRow label="Gender" value={student.gender || "—"} />
           <InfoRow label="Institution" value={student.institution || "—"} />
           <InfoRow label="HSC Batch" value={student.hscBatch || "—"} />
-          <InfoRow label="Student Level" value={student.studentLevel || "—"} />
+          <InfoRow label="Student Level" value={resolveStudentLevel(student.studentLevel, student.hscBatch)} />
           <InfoRow label="Sign-in Method" value={student.provider} />
           <InfoRow label="Registration Date" value={formatDate(student.createdAt)} />
           <InfoRow label="Facebook" value={student.facebookUrl || "—"} />

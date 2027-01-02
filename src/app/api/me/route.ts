@@ -11,6 +11,7 @@ import {
   normalizeBdPhone,
   normalizeHttpUrl,
 } from "@/lib/form-validation";
+import { isStudentLevel } from "@/lib/student-categories";
 
 export const dynamic = "force-dynamic";
 
@@ -117,13 +118,6 @@ const REQUIRED_FIELDS = [
   "contactNumber",
 ] as const;
 
-const STUDENT_LEVELS = [
-  "SSC Academic",
-  "HSC Academic",
-  "Medical Admission",
-  "Varsity Admission",
-] as const;
-
 async function uploadProfilePicture(picture: File) {
   const extension = picture.name.includes(".")
     ? `.${picture.name.split(".").pop()?.toLowerCase() ?? ""}`
@@ -208,12 +202,14 @@ export async function POST(request: NextRequest) {
       { status: 400 },
     );
   }
-  // Student level/category — defaults to HSC Academic for legacy clients.
   const rawStudentLevel = readField("studentLevel");
-  const studentLevel =
-    (STUDENT_LEVELS as readonly string[]).includes(rawStudentLevel)
-      ? rawStudentLevel
-      : "HSC Academic";
+  if (!isStudentLevel(rawStudentLevel)) {
+    return NextResponse.json(
+      { error: "Please select a valid student level." },
+      { status: 400 },
+    );
+  }
+  const studentLevel = rawStudentLevel;
 
   let profilePictureUrl = "";
   const picture = formData.get("picture");
@@ -370,6 +366,17 @@ export async function PATCH(request: NextRequest) {
       { status: 400 },
     );
   }
+  const rawStudentLevel = readField("studentLevel");
+  let studentLevel: string | null = null;
+  if (rawStudentLevel !== null && rawStudentLevel !== "") {
+    if (!isStudentLevel(rawStudentLevel)) {
+      return NextResponse.json(
+        { error: "Please select a valid student level." },
+        { status: 400 },
+      );
+    }
+    studentLevel = rawStudentLevel;
+  }
 
   const picture = formData.get("picture");
   if (picture instanceof File && picture.size > 0) {
@@ -394,9 +401,10 @@ export async function PATCH(request: NextRequest) {
   }
 
   try {
+    await ensureLevelColumn().catch(() => undefined);
     const result = await exec(
-      "UPDATE students SET full_name = ?, institution = ?, facebook_url = ?, updated_at = NOW() WHERE uid = ?",
-      [fullName, institution, facebookUrl, user.uid],
+      "UPDATE students SET full_name = ?, institution = ?, facebook_url = ?, student_level = COALESCE(?, student_level), updated_at = NOW() WHERE uid = ?",
+      [fullName, institution, facebookUrl, studentLevel, user.uid],
     );
     if (!result.affectedRows) {
       return NextResponse.json(
