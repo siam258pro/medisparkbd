@@ -32,6 +32,7 @@ const SEARCH_INDEX: SearchEntry[] = [
   { label: "Q&A Control", href: "/admin/qa-control", section: "Content" },
   { label: "Dashboard Control", href: "/admin/dashboard-control", section: "Website" },
   { label: "Student Control", href: "/admin/student-control", section: "Students" },
+  { label: "Brand Ambassador", href: "/admin/brand-ambassador", section: "Students" },
   { label: "Result Control", href: "/admin/result-control", section: "Results" },
   { label: "Result Board", href: "/admin/result-control/board", section: "Results" },
   { label: "Notification Control", href: "/admin/notification-control", section: "Content" },

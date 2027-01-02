@@ -56,6 +56,16 @@ export function StudentsIcon(props: IconProps) {
   );
 }
 
+export function BrandAmbassadorIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <circle cx="12" cy="9" r="5.5" />
+      <path d="m12 6.4.95 1.92 2.12.31-1.53 1.5.36 2.11L12 11.25l-1.9.99.36-2.11-1.53-1.5 2.12-.31Z" fill="currentColor" stroke="none" />
+      <path d="M8.3 13.6 7 22l5-2.7L17 22l-1.3-8.4" />
+    </svg>
+  );
+}
+
 export function EnrollmentsIcon(props: IconProps) {
   return (
     <svg {...base(props)}>

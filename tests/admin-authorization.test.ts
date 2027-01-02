@@ -186,6 +186,48 @@ describe("nested/dynamic route handling", () => {
   });
 });
 
+describe("brand ambassador control", () => {
+  it("maps the control and nested session routes to manageStudents", () => {
+    const resolved = resolveControlPermissions(
+      "/admin/brand-ambassador/2026-2027",
+    );
+    assert.ok(resolved);
+    assert.equal(resolved.control, "/admin/brand-ambassador");
+    assert.ok(resolved.required.includes("manageStudents"));
+  });
+
+  it("allows admin and moderator, denies teacher", () => {
+    assert.equal(
+      hasControlAccess(admin, ADMIN_PERMS, "/admin/brand-ambassador"),
+      true,
+    );
+    assert.equal(
+      hasControlAccess(moderator, MOD_PERMS, "/admin/brand-ambassador"),
+      true,
+    );
+    assert.equal(
+      hasControlAccess(
+        moderator,
+        MOD_PERMS,
+        "/admin/brand-ambassador/2026-2027",
+      ),
+      true,
+    );
+    assert.equal(
+      hasControlAccess(teacher, TEA_PERMS, "/admin/brand-ambassador"),
+      false,
+    );
+    assert.equal(
+      hasControlAccess(
+        teacher,
+        TEA_PERMS,
+        "/admin/brand-ambassador/2026-2027",
+      ),
+      false,
+    );
+  });
+});
+
 describe("fail closed", () => {
   it("unknown/unmapped controls are DENIED for non-admin roles", () => {
     for (const unknown of [

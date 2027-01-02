@@ -1,5 +1,6 @@
 import type { ComponentType, SVGProps } from "react";
 import {
+  BrandAmbassadorIcon,
   CoursesIcon,
   ExamsIcon,
   LockIcon,
@@ -108,6 +109,15 @@ export const adminCategories: AdminCategory[] = [
       { label: "Account Status", href: "/admin/students/account-status" },
       { label: "Student Activity", href: "/admin/students/activity" },
     ],
+  },
+  {
+    name: "Brand Ambassador",
+    href: "/admin/brand-ambassador",
+    description:
+      "Manage session-based brand ambassadors from registered MediSpark users.",
+    icon: BrandAmbassadorIcon,
+    permission: "manageStudents",
+    subsections: [],
   },
   {
     name: "Exams",

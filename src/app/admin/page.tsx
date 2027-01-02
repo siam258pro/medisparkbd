@@ -26,6 +26,7 @@ const CARDS: Array<{ href: string; icon: string; title: string }> = [
   { href: "/admin/qa-control", icon: "❓", title: "Q&A Control" },
   { href: "/admin/dashboard-control", icon: "📊", title: "Dashboard Control" },
   { href: "/admin/student-control", icon: "👨‍🎓", title: "Student Control" },
+  { href: "/admin/brand-ambassador", icon: "🎖️", title: "Brand Ambassador" },
   { href: "/admin/result-control", icon: "🏆", title: "Result Control" },
   { href: "/admin/notification-control", icon: "🔔", title: "Notification Control" },
   { href: "/admin/admin-center", icon: "🛡️", title: "Admin Center" },

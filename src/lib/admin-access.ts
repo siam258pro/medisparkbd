@@ -145,6 +145,9 @@ export const ADMIN_CONTROL_PERMISSIONS: Record<
   "/admin/qa-control": ["manageQa", "manageContent"],
   "/admin/dashboard-control": ["manageSystem", "manageContent"],
   "/admin/student-control": ["manageStudents"],
+  // Brand Ambassador management (session-based ambassador lists built from
+  // existing registered students). Shares the student-management grant.
+  "/admin/brand-ambassador": ["manageStudents"],
   "/admin/result-control": ["manageResults", "manageExams"],
   "/admin/notification-control": ["manageContent", "manageSystem"],
   "/admin/admin-center": ["manageAdmins"],
