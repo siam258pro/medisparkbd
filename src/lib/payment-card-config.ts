@@ -63,6 +63,9 @@ export type PaymentCardConfig = {
   submittingLabel: string;
 };
 
+export const LEGACY_PENDING_NOTE =
+  "Submit payment details — enrollment stays Pending Validation until admin verifies payment.";
+
 export const DEFAULT_PAYMENT_CARD: PaymentCardConfig = {
   bkashNumber: "",
   nagadNumber: "",

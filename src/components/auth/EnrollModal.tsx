@@ -12,6 +12,7 @@ import { BD_PHONE_MESSAGE, isValidTxnId, normalizeBdPhone, TXN_ID_MESSAGE } from
 import { formatFee, getPayableFee } from "@/lib/courses";
 import type { Course } from "@/lib/courses";
 import { PAYMENT_APP_LOGOS, openPaymentApp } from "@/lib/payment-app-links";
+import { LEGACY_PENDING_NOTE } from "@/lib/payment-card-config";
 
 const primaryButtonClass =
   "w-full rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-900/25 transition hover:bg-primary-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60";
@@ -559,23 +560,23 @@ export default function EnrollModal({
                         value="bkash"
                         checked={paymentMethod === "bkash"}
                         onChange={() => setPaymentMethod("bkash")}
+                        aria-label="bKash"
                         className="h-4 w-4 shrink-0 accent-pink-500"
-                      />
-                      <Image
-                        src={PAYMENT_APP_LOGOS.bkash}
-                        alt="bKash logo"
-                        width={32}
-                        height={32}
-                        className="h-7 w-7 shrink-0 rounded-lg object-contain sm:h-8 sm:w-8"
                       />
                       <label
                         htmlFor="enroll-payment-bkash"
-                        className="min-w-0 flex-1 cursor-pointer"
+                        className="relative flex shrink-0 cursor-pointer flex-col items-center"
                       >
-                        <span className="block truncate text-sm font-bold text-pink-300">
-                          {paymentCard?.bkashLabel || "bKash"}
-                        </span>
+                        <Image
+                          src={PAYMENT_APP_LOGOS.bkash}
+                          alt="bKash logo"
+                          width={32}
+                          height={32}
+                          className="h-7 w-7 rounded-lg object-contain sm:h-8 sm:w-8"
+                        />
+                        <span className="absolute left-1/2 top-full mt-0.5 -translate-x-1/2 whitespace-nowrap text-[9px] font-bold leading-none text-pink-300">বিকাশ</span>
                       </label>
+                      <div className="min-w-0 flex-1" />
                       <span className="shrink-0 whitespace-nowrap rounded-lg border border-pink-500/20 bg-pink-500/10 px-2 py-0.5 font-mono text-[13px] font-bold text-heading sm:px-3 sm:py-1 sm:text-base">
                         {paymentCard.bkashNumber}
                       </span>
@@ -621,23 +622,23 @@ export default function EnrollModal({
                         value="nagad"
                         checked={paymentMethod === "nagad"}
                         onChange={() => setPaymentMethod("nagad")}
+                        aria-label="Nagad"
                         className="h-4 w-4 shrink-0 accent-orange-500"
-                      />
-                      <Image
-                        src={PAYMENT_APP_LOGOS.nagad}
-                        alt="Nagad logo"
-                        width={32}
-                        height={32}
-                        className="h-7 w-7 shrink-0 rounded-lg object-contain sm:h-8 sm:w-8"
                       />
                       <label
                         htmlFor="enroll-payment-nagad"
-                        className="min-w-0 flex-1 cursor-pointer"
+                        className="relative flex shrink-0 cursor-pointer flex-col items-center"
                       >
-                        <span className="block truncate text-sm font-bold text-orange-300">
-                          {paymentCard?.nagadLabel || "Nagad"}
-                        </span>
+                        <Image
+                          src={PAYMENT_APP_LOGOS.nagad}
+                          alt="Nagad logo"
+                          width={32}
+                          height={32}
+                          className="h-7 w-7 rounded-lg object-contain sm:h-8 sm:w-8"
+                        />
+                        <span className="absolute left-1/2 top-full mt-0.5 -translate-x-1/2 whitespace-nowrap text-[9px] font-bold leading-none text-orange-300">নগদ</span>
                       </label>
+                      <div className="min-w-0 flex-1" />
                       <span className="shrink-0 whitespace-nowrap rounded-lg border border-orange-500/20 bg-orange-500/10 px-2 py-0.5 font-mono text-[13px] font-bold text-heading sm:px-3 sm:py-1 sm:text-base">
                         {paymentCard.nagadNumber}
                       </span>
@@ -676,10 +677,10 @@ export default function EnrollModal({
               </div>
             )}
 
-            {/* Payment proof — always horizontal, matching admin preview */}
-            <div className="mt-3 flex gap-2">
+            {/* Payment proof — full-width stacked fields */}
+            <div className="mt-3 flex flex-col gap-3">
                 {paymentCard?.txEnabled !== false && (
-                <div className="min-w-0 flex-1">
+                <div className="w-full min-w-0">
                   <label
                     htmlFor="enroll-txn"
                     className="text-[11px] font-semibold text-neutral-400 sm:text-xs"
@@ -705,7 +706,7 @@ export default function EnrollModal({
                 </div>
                 )}
                 {paymentCard?.senderEnabled !== false && (
-                <div className="min-w-0 flex-1">
+                <div className="w-full min-w-0">
                   <label
                     htmlFor="enroll-mobile"
                     className="text-[11px] font-semibold text-neutral-400 sm:text-xs"
@@ -733,7 +734,9 @@ export default function EnrollModal({
                 )}
             </div>
 
-            {paymentCard?.pendingNoteEnabled !== false && paymentCard?.pendingNote && (
+            {paymentCard?.pendingNoteEnabled !== false &&
+              paymentCard?.pendingNote &&
+              paymentCard.pendingNote.trim() !== LEGACY_PENDING_NOTE && (
             <p className="mt-3 text-xs leading-relaxed text-neutral-400">
               {paymentCard.pendingNote}
             </p>

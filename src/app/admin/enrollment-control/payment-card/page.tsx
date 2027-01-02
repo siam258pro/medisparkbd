@@ -8,6 +8,7 @@ import { useAdminToast } from "@/components/admin/AdminToastProvider";
 import {
   PaymentCardConfig,
   DEFAULT_PAYMENT_CARD,
+  LEGACY_PENDING_NOTE,
   PAYMENT_CARD_MAX,
 } from "@/lib/payment-card-config";
 import { BD_PHONE_MESSAGE, normalizeBdPhone } from "@/lib/form-validation";
@@ -604,17 +605,18 @@ function PreviewCard({ config }: { config: PaymentCardConfig | null }) {
                   }`}
                   onClick={() => setPreviewMethod("bkash")}
                 >
-                  <input type="radio" name="previewMethod" value="bkash" checked={previewMethod === "bkash"} onChange={() => setPreviewMethod("bkash")} className="h-4 w-4 shrink-0 accent-pink-500" />
-                  <Image
-                    src={PAYMENT_APP_LOGOS.bkash}
-                    alt="bKash logo"
-                    width={32}
-                    height={32}
-                    className="h-7 w-7 shrink-0 rounded-lg object-contain sm:h-8 sm:w-8"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-bold text-pink-300">{config.bkashLabel || "bKash"}</span>
+                  <input type="radio" name="previewMethod" value="bkash" checked={previewMethod === "bkash"} onChange={() => setPreviewMethod("bkash")} aria-label="bKash" className="h-4 w-4 shrink-0 accent-pink-500" />
+                  <div className="relative flex shrink-0 flex-col items-center">
+                    <Image
+                      src={PAYMENT_APP_LOGOS.bkash}
+                      alt="bKash logo"
+                      width={32}
+                      height={32}
+                      className="h-7 w-7 rounded-lg object-contain sm:h-8 sm:w-8"
+                    />
+                    <span className="absolute left-1/2 top-full mt-0.5 -translate-x-1/2 whitespace-nowrap text-[9px] font-bold leading-none text-pink-300">বিকাশ</span>
                   </div>
+                  <div className="min-w-0 flex-1" />
                   <span className="shrink-0 whitespace-nowrap rounded-lg border border-pink-500/20 bg-pink-500/10 px-2 py-0.5 font-mono text-[13px] font-bold text-heading sm:px-3 sm:py-1 sm:text-base">
                     {config.bkashNumber}
                   </span>
@@ -637,17 +639,18 @@ function PreviewCard({ config }: { config: PaymentCardConfig | null }) {
                   }`}
                   onClick={() => setPreviewMethod("nagad")}
                 >
-                  <input type="radio" name="previewMethod" value="nagad" checked={previewMethod === "nagad"} onChange={() => setPreviewMethod("nagad")} className="h-4 w-4 shrink-0 accent-orange-500" />
-                  <Image
-                    src={PAYMENT_APP_LOGOS.nagad}
-                    alt="Nagad logo"
-                    width={32}
-                    height={32}
-                    className="h-7 w-7 shrink-0 rounded-lg object-contain sm:h-8 sm:w-8"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-bold text-orange-300">{config.nagadLabel || "Nagad"}</span>
+                  <input type="radio" name="previewMethod" value="nagad" checked={previewMethod === "nagad"} onChange={() => setPreviewMethod("nagad")} aria-label="Nagad" className="h-4 w-4 shrink-0 accent-orange-500" />
+                  <div className="relative flex shrink-0 flex-col items-center">
+                    <Image
+                      src={PAYMENT_APP_LOGOS.nagad}
+                      alt="Nagad logo"
+                      width={32}
+                      height={32}
+                      className="h-7 w-7 rounded-lg object-contain sm:h-8 sm:w-8"
+                    />
+                    <span className="absolute left-1/2 top-full mt-0.5 -translate-x-1/2 whitespace-nowrap text-[9px] font-bold leading-none text-orange-300">নগদ</span>
                   </div>
+                  <div className="min-w-0 flex-1" />
                   <span className="shrink-0 whitespace-nowrap rounded-lg border border-orange-500/20 bg-orange-500/10 px-2 py-0.5 font-mono text-[13px] font-bold text-heading sm:px-3 sm:py-1 sm:text-base">
                     {config.nagadNumber}
                   </span>
@@ -671,10 +674,10 @@ function PreviewCard({ config }: { config: PaymentCardConfig | null }) {
           </div>
         )}
 
-        {/* ═══ Row 5 — Payment Information (always horizontal) ═══ */}
-        <div className="mt-3 flex gap-2">
+        {/* ═══ Row 5 — Payment Information (stacked full width) ═══ */}
+        <div className="mt-3 flex flex-col gap-3">
           {config.txEnabled !== false && (
-            <div className="min-w-0 flex-1">
+            <div className="w-full min-w-0">
               <label className="text-[11px] font-semibold text-neutral-400 sm:text-xs">
                 {config.txLabel || "Transaction ID"}
               </label>
@@ -684,7 +687,7 @@ function PreviewCard({ config }: { config: PaymentCardConfig | null }) {
             </div>
           )}
           {config.senderEnabled !== false && (
-            <div className="min-w-0 flex-1">
+            <div className="w-full min-w-0">
               <label className="text-[11px] font-semibold text-neutral-400 sm:text-xs">
                 {config.senderLabel || "Payment Number"}
               </label>
@@ -696,7 +699,9 @@ function PreviewCard({ config }: { config: PaymentCardConfig | null }) {
         </div>
 
         {/* Pending Note */}
-        {config.pendingNoteEnabled && config.pendingNote && (
+        {config.pendingNoteEnabled &&
+          config.pendingNote &&
+          config.pendingNote.trim() !== LEGACY_PENDING_NOTE && (
           <p className="mt-3 text-xs leading-relaxed text-neutral-400">
             {config.pendingNote}
           </p>
