@@ -546,7 +546,7 @@ export default function EnrollModal({
                   {hasBkash && (
                     <div
                       onClick={() => setPaymentMethod("bkash")}
-                      className={`flex cursor-pointer flex-wrap items-center gap-3 rounded-xl border p-3 transition ${
+                      className={`flex cursor-pointer flex-nowrap items-center gap-1.5 rounded-xl border p-3 transition sm:gap-2.5 ${
                         paymentMethod === "bkash"
                           ? "border-pink-500/60 bg-pink-500/10"
                           : "border-ink/15 bg-dark-900 hover:border-pink-500/30"
@@ -564,9 +564,9 @@ export default function EnrollModal({
                       <Image
                         src={PAYMENT_APP_LOGOS.bkash}
                         alt="bKash logo"
-                        width={36}
-                        height={36}
-                        className="h-9 w-9 shrink-0 rounded-lg object-contain"
+                        width={32}
+                        height={32}
+                        className="h-7 w-7 shrink-0 rounded-lg object-contain sm:h-8 sm:w-8"
                       />
                       <label
                         htmlFor="enroll-payment-bkash"
@@ -576,7 +576,7 @@ export default function EnrollModal({
                           {paymentCard?.bkashLabel || "bKash"}
                         </span>
                       </label>
-                      <span className="shrink-0 rounded-lg border border-pink-500/20 bg-pink-500/10 px-3 py-1 font-mono text-xs font-bold text-heading sm:text-sm">
+                      <span className="shrink-0 whitespace-nowrap rounded-lg border border-pink-500/20 bg-pink-500/10 px-2 py-0.5 font-mono text-[13px] font-bold text-heading sm:px-3 sm:py-1 sm:text-base">
                         {paymentCard.bkashNumber}
                       </span>
                       <button
@@ -608,7 +608,7 @@ export default function EnrollModal({
                   {hasNagad && (
                     <div
                       onClick={() => setPaymentMethod("nagad")}
-                      className={`flex cursor-pointer flex-wrap items-center gap-3 rounded-xl border p-3 transition ${
+                      className={`flex cursor-pointer flex-nowrap items-center gap-1.5 rounded-xl border p-3 transition sm:gap-2.5 ${
                         paymentMethod === "nagad"
                           ? "border-orange-500/60 bg-orange-500/10"
                           : "border-ink/15 bg-dark-900 hover:border-orange-500/30"
@@ -626,9 +626,9 @@ export default function EnrollModal({
                       <Image
                         src={PAYMENT_APP_LOGOS.nagad}
                         alt="Nagad logo"
-                        width={36}
-                        height={36}
-                        className="h-9 w-9 shrink-0 rounded-lg object-contain"
+                        width={32}
+                        height={32}
+                        className="h-7 w-7 shrink-0 rounded-lg object-contain sm:h-8 sm:w-8"
                       />
                       <label
                         htmlFor="enroll-payment-nagad"
@@ -638,7 +638,7 @@ export default function EnrollModal({
                           {paymentCard?.nagadLabel || "Nagad"}
                         </span>
                       </label>
-                      <span className="shrink-0 rounded-lg border border-orange-500/20 bg-orange-500/10 px-3 py-1 font-mono text-xs font-bold text-heading sm:text-sm">
+                      <span className="shrink-0 whitespace-nowrap rounded-lg border border-orange-500/20 bg-orange-500/10 px-2 py-0.5 font-mono text-[13px] font-bold text-heading sm:px-3 sm:py-1 sm:text-base">
                         {paymentCard.nagadNumber}
                       </span>
                       <button

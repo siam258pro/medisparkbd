@@ -597,7 +597,7 @@ function PreviewCard({ config }: { config: PaymentCardConfig | null }) {
             <div className="grid gap-2">
               {hasBkash && (
                 <label
-                  className={`flex cursor-pointer flex-wrap items-center gap-3 rounded-xl border p-3 transition ${
+                  className={`flex cursor-pointer flex-nowrap items-center gap-1.5 rounded-xl border p-3 transition sm:gap-2.5 ${
                     previewMethod === "bkash"
                       ? "border-pink-500/60 bg-pink-500/10"
                       : "border-ink/15 bg-dark-900 hover:border-pink-500/30"
@@ -608,14 +608,14 @@ function PreviewCard({ config }: { config: PaymentCardConfig | null }) {
                   <Image
                     src={PAYMENT_APP_LOGOS.bkash}
                     alt="bKash logo"
-                    width={36}
-                    height={36}
-                    className="h-9 w-9 shrink-0 rounded-lg object-contain"
+                    width={32}
+                    height={32}
+                    className="h-7 w-7 shrink-0 rounded-lg object-contain sm:h-8 sm:w-8"
                   />
                   <div className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-bold text-pink-300">{config.bkashLabel || "bKash"}</span>
                   </div>
-                  <span className="shrink-0 rounded-lg border border-pink-500/20 bg-pink-500/10 px-3 py-1 font-mono text-xs font-bold text-heading sm:text-sm">
+                  <span className="shrink-0 whitespace-nowrap rounded-lg border border-pink-500/20 bg-pink-500/10 px-2 py-0.5 font-mono text-[13px] font-bold text-heading sm:px-3 sm:py-1 sm:text-base">
                     {config.bkashNumber}
                   </span>
                   <div className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#E2136E] px-3 py-1.5 text-[11px] font-bold text-white shadow-md shadow-[#E2136E]/25 sm:text-xs">
@@ -630,7 +630,7 @@ function PreviewCard({ config }: { config: PaymentCardConfig | null }) {
               )}
               {hasNagad && (
                 <label
-                  className={`flex cursor-pointer flex-wrap items-center gap-3 rounded-xl border p-3 transition ${
+                  className={`flex cursor-pointer flex-nowrap items-center gap-1.5 rounded-xl border p-3 transition sm:gap-2.5 ${
                     previewMethod === "nagad"
                       ? "border-orange-500/60 bg-orange-500/10"
                       : "border-ink/15 bg-dark-900 hover:border-orange-500/30"
@@ -641,14 +641,14 @@ function PreviewCard({ config }: { config: PaymentCardConfig | null }) {
                   <Image
                     src={PAYMENT_APP_LOGOS.nagad}
                     alt="Nagad logo"
-                    width={36}
-                    height={36}
-                    className="h-9 w-9 shrink-0 rounded-lg object-contain"
+                    width={32}
+                    height={32}
+                    className="h-7 w-7 shrink-0 rounded-lg object-contain sm:h-8 sm:w-8"
                   />
                   <div className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-bold text-orange-300">{config.nagadLabel || "Nagad"}</span>
                   </div>
-                  <span className="shrink-0 rounded-lg border border-orange-500/20 bg-orange-500/10 px-3 py-1 font-mono text-xs font-bold text-heading sm:text-sm">
+                  <span className="shrink-0 whitespace-nowrap rounded-lg border border-orange-500/20 bg-orange-500/10 px-2 py-0.5 font-mono text-[13px] font-bold text-heading sm:px-3 sm:py-1 sm:text-base">
                     {config.nagadNumber}
                   </span>
                   <div className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#F6921E] px-3 py-1.5 text-[11px] font-bold text-white shadow-md shadow-[#F6921E]/25 sm:text-xs">
